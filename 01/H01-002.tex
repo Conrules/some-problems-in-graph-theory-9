@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H01-002}
+\hypersetup{pdftitle={Ordering vertices on trails and closed trails}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Ordering vertices on trails and closed trails}{For every odd k at least three we construct arbitrarily large connected noncomplete graphs separating the two ordering conditions in each direction. In one family parity prevents a closed trail, while in the other the obstruction is a cut of size k minus one.}
+\section*{The two order conditions}
+A graph is \(k\)-trail-ordered if every ordered list of \(k+1\) distinct vertices occurs as a subsequence of a trail. It is \(k\)-circuit-ordered if every ordered list of \(k\) distinct vertices occurs on a closed trail. Vertices may recur, but no edge may recur. These are the conventions of A. Narula Tam and P. J. Lin's {REGS question, presented by J. Wise}\src{1}. Question 2 asks whether one condition implies the other outside the complete graphs.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} For every odd \(k\ge3\), neither implication holds, even on arbitrarily large connected noncomplete simple graphs.\par
+\section*{A trail without a circuit}
+Begin with \(K_{2,k}\), with centres \(a,b\) joined by channels \(a x_i b\) for \(1\le i\le k\). At each centre attach a clique of order at least \(2k+3\) meeting the rest of the graph only at that centre.\par
+Given the ordered list, replace each clique vertex by its centre. In the resulting word let \(L\) be the number of channel vertices and \(H=k+1-L\) the number of centre symbols. The channel vertices occur at most once each and \(H\ge1\). We can therefore reserve exactly \(k-L=H-1\) channels whose internal vertices are unlisted.\par
+Whenever a channel vertex is requested, traverse its entire channel from the current centre to the other. Choose the initial centre so that after the leading channel requests we are at the first requested centre. Thereafter a centre request either finds us there or costs one reserved channel. At most \(H-1\) such moves are needed. This constructs the required sequence of visits to channels and stops at centres, allowing successive stops to coincide.\par
+At a stop representing a private clique vertex \(v\), insert a triangle from the centre through \(v\) and a fresh auxiliary vertex and back. The auxiliary vertices avoid all targets and the centre, so each clique supplies at least \(k+1\) choices. The resulting triangles share no edge, and successive targets are now visited in the required order.\par
+A closed trail through all \(x_1,\ldots,x_k\) would use both edges at every \(x_i\). In its edge set each private clique vertex has even degree. By parity of the degree sum within the clique, its centre receives an even contribution from that clique. The channels give the centre odd degree, an impossibility.\par
+\section*{A circuit without a trail}
+Take two disjoint cliques of order \(s\ge4k+1\) and join them by a matching of size \(k-1\). In any cyclic list of \(k\) targets the number of changes of clique is even and hence at most \(k-1\). Assign a distinct matching edge to each change.\par
+Join consecutive targets in one clique, and join a target to the assigned matching endpoint whenever needed. Omit a connection with identical ends. For each remaining internal connection use a two-edge path through a fresh vertex outside the targets and matching endpoints. In either clique there are at most \(2k\) connections and at least \(s-k-(k-1)>2k\) available vertices. Thus the paths and matching edges concatenate to a closed trail.\par
+An alternating list of \(k+1\) distinct targets requires at least \(k\) crossings, so no trail can realize it. This proves the theorem.\par
+Neither example is weakly \(k\)-linked under the terminal convention of the problem page. The first has a degree-two vertex, which cannot start \(k\) edge-disjoint paths, and the second has a cut smaller than \(k\). These obstructions leave the separate connectivity question untouched.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://dwest.web.illinois.edu/regs/tkordered.html}\par
+\endgroup
+\end{document}
