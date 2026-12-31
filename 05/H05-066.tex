@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H05-066}
+\hypersetup{pdftitle={The group-magic spectrum of a random graph}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{The group-magic spectrum of a random graph}{With high probability a single random graph admits a nonzero constant-sum edge labelling over every abelian group of order at least three. This reverses the proposed almost-sure behaviour in the uniform simple graph model. The group of order two has an exact parity obstruction.}
+\section*{The conjecture and the model}
+For an abelian group \(A\), an \(A\)-magic labelling assigns to each edge a nonzero element of \(A\) so that the sum at every vertex is the same. That common sum may be zero. Sinmin Lee, Ixin Wen and Hugo Sun, {On Group-Magic Graphs, Section 6, p. 205}\src{1}, conjectured that almost all graphs fail to be \(A\)-magic for each abelian \(A\). We use the uniform labelled simple graph model for this question. Allowing unbounded edge multiplicities would require specifying a probability measure.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} Suppose \(D=np\) satisfies \(D/\log n\to\infty\). With probability tending to one, \(G(n,p)\) is simultaneously \(A\)-magic for all abelian groups \(A\) with at least three elements. At fixed \(0<p<1\), these are with high probability exactly the groups in its spectrum. In particular this holds for \(p=1/2\).\par
+\section*{Two witnesses for all groups}
+A labelling by integers 1 and 2 with constant vertex sum suffices whenever some \(a\in A\) has order greater than two or infinite order. Map the two labels to \(a,2a\).\par
+In all remaining groups of size at least three, two different nonzero elements \(a,b\) generate a copy of the Klein four group. Suppose the graph has two edge-disjoint spanning trees. In each choose a set \(F_i\) of edges whose vertices of odd degree are exactly the odd-degree vertices \(O\) of the graph. Root the tree and choose the edge to each child whose subtree contains an odd number of members of \(O\). Parity at the root follows since \(|O|\) is even. Give edges of \(F_1,F_2\) labels \(b,a+b\), respectively, and all other edges label \(a\). The first coordinate of the sum at \(v\) is \(d(v)-d_{F_1}(v)\) modulo two and the second is \(d_{F_1}(v)+d_{F_2}(v)\) modulo two. Both vanish.\par
+\section*{Equal weighted degrees}
+Set \(\epsilon=1/64\). With probability tending to one the following hold simultaneously.\par
+\[ \begin{aligned}  |d(v)-D|&\le\epsilon D &&(v\in V),\\  e(S,T)&\le p|S||T|+\epsilon D(|S|+|T|) &&(S\cap T=\varnothing),\\  e(U,V\setminus U)&\ge D|U|/4 &&(1\le |U|\le n/2). \end{aligned} \]
+Indeed, ordinary binomial concentration gives the degree bound since the mean is \(D-p\). For the second inequality put \(u=|S|+|T|\). The mean is at most \(Du/4\), so the probability of excess \(\epsilon Du\) is at most \(\exp(-c_\epsilon Du)\). There are at most \((2n)^u\) choices. In the third inequality the mean is at least \(D|U|/2\), so a half-mean lower tail costs at most \(\exp(-D|U|/16)\). Both union bounds tend to zero.\par
+Let \(q\) be an even integer nearest \(3D/2\) and take \(f(v)=q-d(v)\). We apply Tutte's factor theorem. For disjoint \(S,T\) the required left side is\par
+\[ f(S)+\sum_{v\in T}(d(v)-f(v))-e(S,T), \]
+where \(f(S)\) denotes the sum over \(S\). It must be at least the number of components \(C\) of \(G-(S\cup T)\) with \(f(C)+e(C,T)\) odd. For large \(n\), both \(f(v)\) and \(d(v)-f(v)\) are at least \((1/2-3\epsilon)D\). Thus the left side is at least \((1/4-4\epsilon)Du\).\par
+If \(u>0\), every remaining component of size at most \(n/2\) sends at least \(D|C|/4\) edges into \(S\cup T\). The receiving vertices have total degree at most \((1+\epsilon)Du\). Including a possible larger component gives at most \(1+4(1+\epsilon)u\le6u\) components, which suffices. If \(u=0\), the graph is connected by the cut inequality and \(f(V)=nq-2|E|\) is even. Hence an \(f\)-factor exists. Give it weight 2 and all other edges weight 1.\par
+Independently mark each present edge red or blue with equal probabilities. Each colour graph has law \(G(n,p/2)\), so the same cut estimate makes both connected with probability tending to one. Each supplies one spanning tree. The two witnesses work without taking a union bound over groups.\par
+\section*{The exceptional groups}
+The trivial group cannot label a nonempty edge set. For the group of order two, every edge must have label one, so all degrees must have the same parity. For fixed \(0<p<1\) divide the vertices into two nearly equal parts. Conditional on all internal edges, the cross-degrees in the first part are independent binomial variables with parity probabilities \((1\pm(1-2p)^b)/2\), where \(b\) is the size of the other part. The probability of common parity tends to zero. At \(p=1/2\) the full degree parity vector is uniform on the even-weight subspace, since the incidence map is linear and the tree construction realizes every even set. The exact probability is \(2^{1-n}(1+\mathbf1_{\{n\ {\rm even}\}})\).\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://combinatorialpress.com/article/jcmcc/Volume%20038/vol-038-paper%2018.pdf#page=9}\par
+\endgroup
+\end{document}

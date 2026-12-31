@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H12-S01}
+\hypersetup{pdftitle={Two consequences of random graph estimates}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Two consequences of random graph estimates}{We apply existing threshold and stability theorems to a core question of Mohar and a defective cochromatic question of Gimbel. The arguments identify the coefficient at the core threshold and the leading term of a cochromatic difference.}
+\section*{The first appearance of a core}
+We record the implications of existing probability estimates for {B. Mohar, BCC18.14, Problem 405}\src{1}. An \(r\)-core is a nonempty induced subgraph of minimum degree at least \(r\). Give each edge of the complete graph an independent uniform arrival time in \([0,1]\). Write \(G_*\) for the graph at the first appearance of an \(r\)-core. All limits in the order \(n\) are taken with the other parameters fixed.\par
+\Needspace{3\baselineskip}
+\textbf{Corollary 1.} For \(k=100\) and \(r=\lceil k\ln k\rceil\), with probability tending to one, \(\chi(G_*)<k\). More generally, for \(r=\lceil a k\ln k\rceil\) and each fixed \(a>0\), the ratio \(\chi(G_*)/k\) converges in probability to \(a/2\) in the iterated limit, first \(n\) then \(k\). For \(a=2\) the lower bound \(\chi(G_*)\ge k\) holds with high probability for every sufficiently large fixed \(k\).\par
+\Needspace{3\baselineskip}
+\textbf{Proof.} By {Pittel, Spencer and Wormald}\src{2}, for \(r\ge3\) the threshold in mean degree is\par
+\[ c_r=\min_{\lambda>0}\frac{\lambda}{\Pr(\mathrm{Poisson}(\lambda)\ge r-1)}      =r+\sqrt{r\ln r}+O(\ln r). \]
+Monotonicity and concentration of the edge count transfer the threshold to the binomial model. For fixed \(d>0\), {Achlioptas and Naor, Theorem 1}\src{3} put the chromatic number at time \(d/n\) in \(\{j_d,j_d+1\}\) with high probability, where \(j_d\) is the least positive integer \(j\) with \(2j\ln j>d\).\par
+For \(r=461\), a Poisson variable of mean 600 falls below 460 with probability at most \(\exp(-140^2/1200)<10^{-3}\). Thus \(c_r<601<650<2\cdot98\ln98\). At time \(650/n\) the core is already present while the chromatic number is at most 99, with high probability. The same upper bound holds at the earlier hitting time.\par
+For the limit, bracket the hitting time by \((c_r-1)/n\) and \((c_r+1)/n\). For either mean degree \(d=c_r\pm1\) we have \(d\sim a k\ln k\). Comparing \(2j\ln j\) at \(j\) asymptotic to \((a/2\pm\epsilon)k\) for \(0<\epsilon<a/2\) gives \(j_d/k\to a/2\). At \(a=2\) even \(c_r-1>2(k-1)\ln(k-1)\) for all large \(k\), which proves the boundary assertion.\par
+\section*{Differences of defective cochromatic numbers}
+Let \(z_t(G)\) be the least number of parts in a vertex partition such that each part induces maximum degree at most \(t\) in either \(G\) or its complement. The choice may differ from part to part. {J. Gimbel, Problem 10}\src{4} asks whether the gap between defects one and two tends to infinity for the uniform random graph.\par
+\Needspace{3\baselineskip}
+\Needspace{9\baselineskip}
+\textbf{Corollary 2.} Fix \(0<p<1\) and integers \(0\le s<t\). Write \(q=\min(p,1-p)\), \(b=1/(1-q)\), \(L=\log_b n\), \(\ell=\log_b L\). In the coupling by initial segments of one infinite random graph, almost surely\par
+\[ z_s(G(n,p))-z_t(G(n,p))\sim\frac{(t-s)n\ell}{4L^2}. \]
+\Needspace{3\baselineskip}
+\textbf{Proof.} Use \(F_u(x)=2\log_b x+(u-2)\log_b\log_b x\) for each \(u\in\{s,t\}\). Write \(\alpha_u\) for the maximum order of a set inducing maximum degree at most \(u\), and \(\chi_u\) for the usual defective chromatic number. Then\par
+\[ \frac{n}{\max(\alpha_u(G),\alpha_u(\bar G))}\le z_u(G)\le\min(\chi_u(G),\chi_u(\bar G)). \]
+The first bound counts the vertices in each part. The second uses only one side. {Fountoulakis, Kang and McDiarmid, Theorems 1 and 3}\src{5} immediately give \(n/z_u=F_u(n)+O(1)\) with high probability. Here the sparser side controls the larger stability number, and at equal densities a union bound suffices.\par
+For the almost sure version, their first moment estimate (30) at a fixed sufficiently large upward shift of the stability threshold gives a summable upper tail on both sides. Indeed at a shift of at least five the expected count is at most \(n^{-5+o(1)}\). Use their Lemma 8 with \(\epsilon=3/2\) on the side of density \(q\). For every subset of size \(m\ge m_0=\lceil n/(\ln n)^3\rceil\), a set of size \(h(m)=\lfloor\alpha_{u,q}(m)-3/2\rfloor=F_u(m)+O(1)\) and maximum degree at most \(u\) exists except with probability at most \(\exp(-m^{3/2+o(1)})\). Here \(\alpha_{u,q}\) is their deterministic threshold. The union bound over at most \(2^n\) subsets is summable.\par
+By Borel–Cantelli, eventually one can greedily remove such sets, leaving at most \(m_0\) singletons. Since \(h\) is eventually nondecreasing, each step wholly above \(m_0\) contributes at least one to the integral of \(1/h\) over the removed size interval. The number of parts is at most\par
+\[ 1+m_0+\int_{m_0}^n\frac{dx}{h(x)}  =\frac{n}{F_u(n)}+O(n/L^2). \]
+Indeed \(h(x)\) is uniformly of order \(L\) there, and \(|h(x)-F_u(n)|=O(1+\ln(n/x))\) integrates to \(O(n)\). This proves the asserted denominator estimate almost surely. Subtract the reciprocals using \(F_t(n)-F_s(n)=(t-s)\ell\). For \(p=1/2\), \(s=1\) and \(t=2\) the resulting gap diverges.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/allprobs.pdf#page=54}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://doi.org/10.1006/jctb.1996.0036}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[3]}}\url{https://annals.math.princeton.edu/2005/162-3/p05}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[4]}}\url{https://doi.org/10.1007/978-3-319-31940-7_7}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[5]}}\url{https://arxiv.org/abs/0809.0141}\par
+\endgroup
+\end{document}

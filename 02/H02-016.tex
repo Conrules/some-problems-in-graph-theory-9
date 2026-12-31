@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H02-016}
+\hypersetup{pdftitle={Computing upper clique transversals in strongly chordal graphs}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Computing upper clique transversals in strongly chordal graphs}{We recover the size distribution of minimal transversals in a beta-acyclic hypergraph from polynomially many unweighted counts. Applied to maximal cliques, the reduction gives a polynomial-time algorithm that produces a largest minimal clique transversal in a strongly chordal graph, including every leaf power.}
+\section*{The problem and the counting tools}
+A clique transversal of a graph is a vertex set meeting every maximal clique. It is minimal if no proper subset still meets them all. The upper clique transversal problem asks for a minimal transversal of greatest cardinality. Jaffke, de Lima and Nikabadi, {Upper Clique Transversal on Interval Graphs and Beyond, Section 5}\src{1}, ask about several extensions of the rooted directed path graph case.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} For a strongly chordal graph one can compute in polynomial time the number of minimal clique transversals of each size and output a largest one. This covers leaf powers without requiring a leaf root.\par
+We use two established facts. By {Farber's characterization}\src{2}, the maximal clique versus vertex incidence matrix of a strongly chordal graph is totally balanced. Equivalently the clique hypergraph is \(\beta\)-acyclic, meaning its incidence graph has no induced cycle of length at least six. For any such hypergraph the number of all minimal transversals is computable in polynomial time by {Bergougnoux, Capelli and Kanté, Theorem 12}\src{3}. We convert this aggregate count into counts by size.\par
+\section*{Cloning vertices}
+For a hypergraph \(H=(V,\mathcal E)\) on \(n\) vertices put\par
+\[ P_H(z)=\sum_{T} z^{|T|}, \]
+summing over minimal transversals. For positive \(t\), replace every vertex by \(t\) copies and every edge by the union of the copy classes of its members. Denote the result by \(H_t\).\par
+Cloning preserves \(\beta\)-acyclicity. Two copies have identical neighbours in the incidence graph. On an induced cycle of length at least six no two vertices on the same side have the same pair of neighbours within the cycle. Hence such a cycle could contain at most one copy of each original vertex, and would project to a forbidden cycle in the original incidence graph.\par
+A minimal transversal contains at most one copy from each class, since otherwise one can be removed. For such sets, being a transversal is equivalent to the same property after projection. So is minimality, since each chosen vertex must have an edge meeting the transversal only there. A minimal transversal of size \(j\) thus gives exactly \(t^j\) choices, proving that the unweighted count on \(H_t\) is \(P_H(t)\).\par
+Use \(t=1,\ldots,n+1\). The counting instances have at most \(n(n+1)\) vertices, and the input incidence lists grow by at most a factor of \(n+1\). Each count has at most \(n(n+1)+1\) bits. Newton interpolation gives\par
+\[ P_H(z)=\sum_{j=0}^{n}\Delta^j P_H(1)\binom{z-1}{j},  \qquad \Delta P(z)=P(z+1)-P(z). \]
+Differences increase the bit length by at most one per round. Clearing denominators by \(n!\) keeps the coefficient calculations polynomial in bit complexity. The greatest nonzero difference order gives the degree. An empty edge means infeasibility, and the empty edge family gives \(P_H=1\).\par
+\section*{Recovering a witness}
+Let \(K=\deg P_H\). Test each vertex once for deletion, removing it from the ground set and every edge while retaining the resulting edges. This preserves \(\beta\)-acyclicity. By the private-edge characterization the new minimal transversals are precisely the old ones avoiding that vertex. Accept a deletion exactly when a size-\(K\) solution remains. Every rejected vertex must belong to every surviving size-\(K\) solution, so in the end the remaining vertices form such a solution.\par
+For a nonempty strongly chordal graph one can list the maximal cliques in polynomial time using a perfect elimination ordering. Each clique is the earliest vertex of that clique with all its later neighbours, so at most \(n\) candidates arise before discarding duplicates and nonmaximal sets. The theorem follows by applying the hypergraph algorithm to this list. For the empty graph with no nonempty cliques return the empty set. The inclusion of leaf powers in the strongly chordal graphs is standard, see {Nevries and Rosenke}\src{4}. The argument requires total balance and makes no complexity assertion for arbitrary chordal graphs.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://doi.org/10.4230/LIPIcs.MFCS.2026.99}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://doi.org/10.1016/0012-365X%2883%2990154-1}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[3]}}\url{https://arxiv.org/pdf/1808.05017#page=13}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[4]}}\url{https://arxiv.org/abs/1402.1425}\par
+\endgroup
+\end{document}

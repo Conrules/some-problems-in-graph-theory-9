@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H11-144}
+\hypersetup{pdftitle={A sharp class-size threshold for rainbow Sidon solutions}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{A sharp class-size threshold for rainbow Sidon solutions}{An interval colouring with each colour used at most k times forces a four-colour Sidon equation exactly from length 3k plus one. The proof extends a local periodicity argument from four colours to arbitrarily many.}
+\section*{Bounded colour classes}
+Let \(sd(k)\) be the least \(n\) for which every colouring of \([n]\) with each colour used at most \(k\) times has a solution of \(x+y=z+w\) in four distinct colours. This is {Fox, Jungić and Radoičić, Section 7, Problem 1}\src{1}. We adapt the dominant-colour argument of {Fox, Mahdian and Radoičić, Lemmas 1 and 2 and Corollary 1}\src{2}. The {rainbow number studied by Berikkyzy and Kritschgau}\src{3} fixes the total number of colours instead.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} For every \(k\ge1\), \(sd(k)=3k+1\).\par
+\Needspace{3\baselineskip}
+\textbf{Proof.} In an avoiding word let \(P_d\) consist of unordered pairs of distinct colours seen at distance \(d\). Any two such pairs intersect, since disjoint pairs at \(a,a+d\) and \(b,b+d\) give the rainbow equality \(a+(b+d)=b+(a+d)\). If at most three colours occur the bound \(n\le3k\) is immediate. Otherwise \(P_1\) is connected on at least four colours by reading the word in order. It must be a star. Indeed two incident edges with centre \(R\) force any edge missing \(R\) to complete a triangle, after which no fourth vertex can occur. Thus every change involves \(R\).\par
+Take the minimum distance \(d\ge2\) between different noncentral colours, witnessed by \(B,Y\). We claim that if \(X\ne R\) and \(\{R,X\}\notin P_d\), then \(X\) never repeats consecutively and \(\{T,X\}\in P_d\) for some noncentral \(T\ne X\).\par
+Take a maximal substring over \(R,X\) containing \(X\). After reversal if necessary it starts just after a different noncentral colour \(T\) at position \(t\). Its first \(X\) lies at \(g\ge t+d\). If the inequality were strict, \(g-d\) would carry \(R\), which is forbidden. Hence \(g=t+d\). Positions at distance \(d\) inside this substring must agree. Its first \(d-1\) letters are \(R\), so \(X\) occurs only at every \(d\)-th place. Applying this to every maximal substring proves the claim.\par
+Every colour outside \(R,B,Y\) satisfies the claim. Pick one such \(X\). The resulting pair \(T,X\) intersects \(B,Y\), so \(T\) is one of these two. Pairing \(R\) with the other is now forbidden in \(P_d\). The claim applies again. Thus at most one noncentral colour can repeat consecutively.\par
+Choose that possible exception, or any noncentral colour, and let \(y\) be its size. Let \(r\) count \(R\) and \(s\) count all other entries. Every noncentral run is monochromatic. The \(s\) entries therefore form separate singleton runs, with at least one additional run for the exception. Separating them needs \(r\ge s\). Hence \(n=r+y+s\le2r+y\le3k\). Conversely three classes of size \(k\) avoid any four-colour equation, proving sharpness.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://math.colgate.edu/~integers/a12int2005/a12int2005.pdf#page=18}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://mfeapp.baruch.cuny.edu/math/wp-content/uploads/2015/10/20.pdf}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[3]}}\url{https://doi.org/10.1016/j.disc.2024.114071}\par
+\endgroup
+\end{document}

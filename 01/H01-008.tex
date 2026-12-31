@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H01-008}
+\hypersetup{pdftitle={Automorphism groups on either side of a vertex deletion in a tree}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Automorphism groups on either side of a vertex deletion in a tree}{A free vertex orbit in a tree has size at most two. This fact rules out two proposed universal deletion relations and yields an exact description of the automorphism groups obtainable by deleting one vertex of a rigid tree.}
+\section*{The deletion questions}
+Write \(G\to H\) if some finite tree \(T\) and vertex \(v\) satisfy \(\operatorname{Aut}(T)\cong G\) and \(\operatorname{Aut}(T-v)\cong H\). A graph is rigid if its automorphism group is trivial. Hartke, Kolb, Nishikawa and Stolee, {Automorphism Groups of a Graph and a Vertex-Deleted Subgraph}\src{1}, ask whether every tree group can lead to every forest group, and whether every pair of tree groups can be related by deleting a leaf. We answer both questions negatively. The broader {classification question}\src{2} remains for pairs of nontrivial groups.\par
+\section*{Free vertex orbits}
+\Needspace{3\baselineskip}
+\textbf{Lemma.} If a vertex \(x\) of a tree has trivial stabilizer, then the whole group is trivial or cyclic of order two.\par
+Root the tree at its centre. If the centre is an edge, subdivide it and use the new vertex as root. Rooted automorphisms of this new tree correspond exactly to automorphisms of the original tree.\par
+Consider the branches below the root. Every branch missing \(x\) must be rigid as a rooted tree, since an internal symmetry would fix \(x\). No two such branches are rooted-isomorphic. If \(x\) is the root we are done. If the branch containing \(x\) has an isomorphic companion it too is rigid, and swapping those two branches gives the only possible nonidentity automorphism. Otherwise the entire group acts within the branch containing \(x\), and the same argument applies at its root. This proves the lemma by descent.\par
+\Needspace{3\baselineskip}
+\textbf{Proposition.} The possible \(G\) in \(G\to1\) are precisely \(1\) and \(C_2\), even if deletion is restricted to leaves. For leaf deletion the same two groups are precisely the possible \(H\) in \(1\to H\).\par
+Indeed, when \(T-v\) is rigid, the stabilizer of \(v\) in \(T\) is trivial. When \(T\) is rigid and \(v\) is a leaf, every automorphism of \(T-v\) fixing the former neighbour of \(v\) extends over the leaf. Again the stabilizer is trivial. Apply the lemma in each case.\par
+For realizations use a tree with three legs joined at a single point. Shortening a longest leg by one edge in the triples \((1,3,5),(1,3,3),(1,3,4)\) realizes \(1\to1,C_2\to1,1\to C_2\), respectively. The tree group \(S_3\), realized by the three-leaf star, cannot lead to the trivial group. Thus neither universal relation holds.\par
+\Needspace{9\baselineskip}
+\section*{Arbitrary deletion from a rigid tree}
+\Needspace{3\baselineskip}
+\textbf{Theorem.} The possible groups \(H\) in \(1\to H\) are exactly the finite direct products of factors\par
+\[ S_m \quad\text{and}\quad C_2\wr S_m=C_2^m\rtimes S_m,\qquad m\ge1, \]
+including the empty product.\par
+Each component of \(T-v\) has one vertex formerly adjacent to \(v\). Its stabilizer in that component is trivial by extension over the rest of \(T\). The lemma bounds the component group. For a type with \(m\) isomorphic components, one may act independently inside each and permute the copies, yielding the indicated factor. Distinct types contribute independent factors.\par
+Conversely, for a factor \(S_m\) take \(m\) copies of a rigid three-legged tree with lengths \(1,2,L\), where \(L\ge3\) is sufficiently large. Choose a different root position in every copy. For a factor \(C_2\wr S_m\) use \(m\) copies of a sufficiently long path of even order. Reflection acts freely, so roots from distinct orbits give rigid, pairwise nonisomorphic rooted trees. Choose distinct unrooted types for different factors.\par
+Join all the selected roots to a new vertex \(v\). Add as many new, mutually different rigid three-legged branches of unused types as needed to give \(v\) degree at least five. No other degree exceeds four, even after attaching at a branch vertex of degree three. Thus \(v\) is fixed. The rooted branches are rigid and pairwise nonisomorphic, so the tree is rigid. Deleting \(v\) produces the prescribed product.\par
+For example \(S_3\wr S_2\) is a tree group, realized by two adjacent centres each with three leaves. It has order 72 and trivial centre, since a central element cannot exchange the two base factors and must be central in each. Each wreath factor in the theorem has a central simultaneous flip. Excluding these factors and \(S_2\), the only nontrivial symmetric groups with order dividing 72 are \(S_3,S_4\). No product of 6 and 24 has value 72. Hence this tree group cannot result from deletion in a rigid tree.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://arxiv.org/pdf/0909.3252#page=5}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://dwest.web.illinois.edu/regs/symdynam.html}\par
+\endgroup
+\end{document}

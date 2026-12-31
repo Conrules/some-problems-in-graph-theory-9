@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H03-031}
+\hypersetup{pdftitle={Balancing binary rows and Irving’s critical set for two by five rectangles}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\linespread{1.005}\selectfont\setlength{\parskip}{2pt plus .5pt}\setlength{\textheight}{705pt}\titlespacing*{\section}{0pt}{9pt}{3pt}
+\papertitle{Balancing binary rows and Irving’s critical set for two by five rectangles}{A common ordering of the columns allows each row of a binary matrix to be balanced without increasing the largest monochromatic agreement of any row pair. This reduces the two-row threshold to a constant-weight code parameter. We compute the eight minimal forcing pairs for five columns of agreement, changing one entry of Irving’s conjectured list.}
+\section*{The ordered bipartite problem}
+Write \((x,y)\to(2,t)\) if every \(x\)-row, \(y\)-column binary matrix contains two rows and \(t\) columns whose intersection is monochromatic. The two sides have specified roles. Let \(C_{2,t}\) consist of the coordinatewise minimal positive forcing pairs. In {A bipartite Ramsey problem and the Zarankiewicz numbers, p. 25}\src{1}, R. W. Irving proposed eight pairs in Conjecture 4.11(iii). We disprove the asserted minimality of \((83,13)\) and replace it by \((43,13)\).\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} The exact critical set is\par
+\[ \begin{split}  C_{2,5}=\{&(3,25),(5,21),(7,19),(11,17),\\  &(31,15),(43,13),(133,11),(253,9)\}.  \end{split} \]
+\section*{A compression theorem}
+Let \(M_t(y)\) be the largest possible number of rows avoiding such a rectangle, with value infinity if unbounded. Let \(A(N,d,w)\) be the maximum size of a binary code of length \(N\), weight \(w\) and minimum distance at least \(d\). We claim\par
+\[ M_t(2k-1)=M_t(2k)=A(2k,2(k-t+1),k)\qquad(k\ge t). \]
+For \(y\le2t-2\), one can repeat a row containing at most \(t-1\) copies of each symbol arbitrarily often.\par
+On \(2k\) columns, choose the majority symbol in each row, breaking ties in favour of one. Keep its last \(k\) occurrences in a common column order and change the others. Consider a pair of rows with original majority supports \(S,T\) and new supports \(S',T'\).\par
+If the majority symbols agree then \(|S'\cap T'|\le|S\cap T|\le t-1\). The number of common minority positions is now the same as the number of common majority positions, since both rows are balanced.\par
+If the majority symbols differ, then \(|S\setminus T|,|T\setminus S|\le t-1\), so\par
+\[ |S\cap T|\ge\max(|S|,|T|)-(t-1). \]
+Inside \(S\cap T\), the two discarded sets are initial segments of the same order. Their union thus has size at most \(\max(|S|-k,|T|-k)\). Hence \(|S'\cap T'|\ge k-(t-1)\), and either symbol agrees in at most \(k-|S'\cap T'|\le t-1\) places.\par
+No two resulting rows coincide since \(k\ge t\). For balanced rows with \(c\) common ones there are also \(c\) common zeros, giving distance \(2(k-c)\). This proves both directions on even lengths.\par
+For length \(2k-1\), append the minority symbol to each row. Rows with different majorities gain no agreement. For equal majorities the common majority count exceeds the common minority count by \(|S|+|T|-(2k-1)\ge1\), so the new column is harmless. Deleting one column gives the reverse inequality. In particular every second coordinate in any \(C_{2,t}\) is odd.\par
+\section*{Evaluation at five}
+It suffices to evaluate the even lengths \(y=2k\) from 10 through 24. The minimum distance is \(y-8\).\par
+\textbf{Lengths 10 and 12.} All \(\binom{10}{5}=252\) weight-five words work at length 10. At length 12 no five-subset may lie in two blocks of size six, giving at most \(\binom{12}5/6=132\). The small Witt design meets the bound. For direct verification take the orbit of \(\{0,1,2,3,4,6\}\) in the projective line over \(\mathbb F_{11}\) under \(x\mapsto x+1\) and \(x\mapsto-1/x\). Repeatedly add the images of each new set until closure, with the first map fixing infinity and the second interchanging zero and infinity. This yields 132 sets, with each of the 792 five-subsets occurring once.\par
+\textbf{Length 14.} The sharp bound \(A(14,6,7)=42\) is due to Brouwer, Shearer, Sloane and Smith, {A New Table of Constant Weight Codes, Section XII}\src{2}. We invoke their exhaustive upper bound. The {published code}\src{3} supplies the lower bound.\par
+\textbf{Length 16.} Convert the rows to balanced sign vectors and normalize. Their Gram matrix \(Q\) has rank at most 15 and off-diagonal entries in \([-1,0]\). Each such entry \(u\) has \(u^2\le-u\). The sum of all entries is nonnegative, so for \(r\) rows we have \(\operatorname{tr}(Q^2)\le2r\). Thus \(r^2\le15\operatorname{tr}(Q^2)\le30r\). The 15 nonzero linear forms on \(\mathbb F_2^4\) and their complements give 30 rows.\par
+\textbf{Lengths 18 to 24.} Count all pairwise distances by columns to get\par
+\[ (y-8)\binom r2\le y\lfloor r^2/4\rfloor . \]
+At lengths \(18,20,22,24\), respectively, this excludes \(11,7,5,5\) rows and therefore every larger size by restriction. For 18 columns use ten rows indexed by the digits. Each of the following strings specifies the rows with a one in that column.\par
+\[ \begin{array}{rrrrrr}  01237&01246&01489&01568&02356&02478\\  03459&03789&05679&12579&12589&13457\\  13469&13678&23458&23689&24679&45678  \end{array} \]
+Each digit occurs nine times and each pair four times. At length 20 use all triples on six rows. At length 24 use each pair on four rows four times, and delete two columns for length 22.\par
+At length at least 25 any three rows give a same-symbol pair in each column, but three pairs allow at most \(3\cdot8=24\) agreements. Two complementary rows always work. The first length of each new plateau, together with one more than its row capacity, gives exactly the eight pairs in the theorem.\par
+\section*{A direct check on the disputed entry}
+Even without the cited exhaustive bound, 13 columns force a rectangle in 61 rows. Separate rows by majority symbol and in each class take seven majority positions per row. Their complements form six-subsets of a 13-set with pairwise intersection at most three. Through a fixed pair, deleting that pair leaves four-subsets of an 11-set with intersections at most one. Seven of these would have 28 incidences, hence at least \(6\binom32+5\binom22=23\) intersecting pairs by convexity, exceeding \(\binom72\). Thus each pair is in at most six blocks, each point in at most \(\lfloor12\cdot6/5\rfloor=14\), and each class has at most \(\lfloor13\cdot14/6\rfloor=30\) rows. This already rules out the conjectured minimality.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://doi.org/10.1017/S0017089500003323}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://doi.org/10.1109/18.59932}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[3]}}\url{https://aeb.win.tue.nl/codes/cwc/d6/a14.6.7.42}\par
+\endgroup
+\end{document}

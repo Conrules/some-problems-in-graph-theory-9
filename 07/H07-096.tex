@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H07-096}
+\hypersetup{pdftitle={Robust colouring on joins, cographs and split graphs}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Robust colouring on joins, cographs and split graphs}{Five types of colour classes suffice for an exact join formula and a polynomial algorithm on cographs. On connected split graphs deciding whether the clique lower bound holds is NP-complete even when the unique maximum clique is supplied.}
+\section*{Robust colour classes}
+A 1-selection permits each vertex to delete at most one incident edge. The robust chromatic number \(\chi_1\) is the minimum chromatic number after the chosen deletions. In {The Robust Chromatic Number of Graphs, Problems 2(i) and 5}\src{1}, G. Bacsó, B. Patkós, Zs. Tuza and M. Vizer ask how this parameter behaves under joins and which structured classes admit efficient algorithms or exhibit hardness. We give an exact join rule, a polynomial algorithm on cographs and a hardness result on connected split graphs. For the split bounds see also {Bacsó et al., The Robust Chromatic Number of Certain Graph Classes}\src{2}.\par
+An edge set can be deleted exactly when it forms a pseudoforest, meaning that each component contains at most one cycle. Direct each deleted edge from an endpoint choosing it. Outdegree at most one forces at most as many edges as vertices in every component. Conversely direct trees towards roots, orient each cycle consistently and direct attached trees towards it. Thus a legal colour class induces a pseudoforest, and any partition into such classes gives a robust colouring.\par
+\section*{A join rule and a polynomial algorithm}
+For each partition record a vector of counts of five types of nonempty classes. Types \(S,P,I\) are independent sets of size one, two and at least three respectively. Type \(E\) has exactly one edge, possibly with isolates. Type \(X\) has at least two edges. Keep the entire set \(\mathcal T(G)\) of possible vectors.\par
+In the join \(G\oplus H\) a class meeting both sides restricts to two classes \(A,B\). Its induced graph is connected. Hence compatibility is exactly\par
+\[ |E(A)|+|E(B)|+(|A|-1)(|B|-1)\le1. \]
+Up to order, the allowed pairs are \(SS,SP,SI,SE,PP\). The first produces \(E\) and the others produce \(X\). Indeed if both classes have size at least two, both must be independent pairs. For vectors \(a,b\), let \(\nu(a,b)\) denote the maximum number of compatible pairs in a partial matching of their classes. This is a bipartite flow with five types per shore and type capacities given by the vectors. Then\par
+\[ \chi_1(G\oplus H)=  \min_{a\in\mathcal T(G),\,b\in\mathcal T(H)}  \big(\|a\|_1+\|b\|_1-\nu(a,b)\big). \]
+Restriction of any colouring gives such a matching, and conversely each matching of realizable vectors gives a colouring. The two orders and robust numbers alone do not suffice. Joining one vertex to three independent vertices gives a tree, while joining it to a three-vertex path gives five edges on four vertices.\par
+For disjoint union every pair is compatible. Two singletons give \(P\), other pairs of independent classes give \(I\), and one \(E\) with an independent class gives \(E\). All remaining pairs give \(X\). For either operation enumerate nonnegative integral matching matrices with row and column sums bounded by the respective child counts and forbidden entries zero. Copy unmatched classes unchanged and add the types prescribed by the matrix. The restriction argument proves that this constructs the exact parent table.\par
+Cographs are built from singletons by these two operations. Starting with singleton tables, take the smallest coordinate sum at the root of a binary cotree. A cotree can be found recursively by splitting the graph or its complement into components. On \(n\) vertices there are at most \((n+1)^5\) vectors per node and \((n+1)^{25}\) matrices per pair. Even this direct enumeration gives a polynomial bound \(O(n(n+1)^{35})\). The formula for arbitrary joins assumes both tables are available.\par
+\section*{Hardness at the lower bound on split graphs}
+\Needspace{3\baselineskip}
+\textbf{Theorem.} On connected split graphs with a supplied clique \(A\) of order \(6n\) and independent remainder \(B\), deciding whether \(\chi_1=2n\) is NP-complete. This holds when \(A\) is the unique largest clique and each vertex of \(B\) misses two, three or six vertices of \(A\).\par
+Each colour contains at most three clique vertices since \(K_4\) is not a pseudoforest. At equality \(A\) splits into triples. A vertex \(b\in B\) fits into a triple precisely when the triple contains at least two members of \(M_b=A\setminus N(b)\). Otherwise \(b\) creates a second cycle. Conversely attaching any number of independent leaves or isolates to a triangle is legal. One extra colour always suffices for \(B\).\par
+Reduce from 3-SAT with three distinct variables per clause, padding to \(n\ge3\) variables. For each variable put \(t_i,t'_i,f_i,f'_i,x_i,y_i\) in \(A\). Implement every following set \(M\) by a vertex of \(B\) whose neighbours are \(A\setminus M\).\par
+\entry{The sets \(\{t_i,t'_i\}\) and \(\{f_i,f'_i\}\) force two separate anchored triples.}
+\entry{The sets \(\{x_i,t_i,f_i\}\) and \(\{y_i,t_i,f_i\}\) force the two fillers into those two triples, one in each. Interpret \(x_i\) in the first triple as true.}
+\entry{For each clause take the union of its three literal pairs. These are \(\{x_i,t_i\}\) for a positive literal and \(\{x_i,f_i\}\) for a negative literal. No triple mixes variables, so a pair lies together exactly for a true literal.}
+The admissible triple partitions therefore correspond to satisfying assignments. All independent vertices have neighbours and any clique containing one of them has size at most \(6n-1\). The construction is polynomial and the partition certificate can be checked by counting vertices and edges in each monochromatic component. This proves the theorem.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://link.springer.com/article/10.1007/s00373-024-02817-1}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://arxiv.org/abs/2305.01927}\par
+\endgroup
+\end{document}

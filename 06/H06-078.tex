@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H06-078}
+\hypersetup{pdftitle={Maximum three-vertex-path WORM colourings of cubic graphs}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\linespread{1.005}\selectfont\setlength{\parskip}{2pt plus .5pt}\setlength{\textheight}{705pt}\titlespacing*{\section}{0pt}{9pt}{3pt}
+\papertitle{Maximum three-vertex-path WORM colourings of cubic graphs}{The maximum number of colours in a connected cubic host of even order n is one plus the integer part of n/4. Deleting the monochromatic edges leaves two-coloured blocks whose incidence graph on the colours is connected.}
+\section*{The extremal question}
+In a \(P_3\)-WORM colouring every three-vertex path has exactly two colours. Write \(W^+(G,P_3)\) for the largest number used. W. Goddard, K. Wash and H. Xu, {WORM Colorings, Section 3.3}\src{1}, ask for the cubic extrema and give a ring of diamonds illustrating the maximum at orders divisible by four. We prove the suggested maximum with the required integral rounding.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} Among connected simple cubic graphs admitting such a colouring, the largest possible value at each even order \(n\ge4\) is \(1+\lfloor n/4\rfloor\).\par
+\section*{A graph on the colours}
+More generally take a connected \(d\)-regular graph with \(d\ge3\). The monochromatic edges of a valid colouring form a matching, since two meeting edges would give a monochromatic path. Delete them. All remaining neighbours of any vertex have one common colour distinct from its own, as otherwise there is a rainbow path. Along every remaining path the two colours therefore alternate. Each remaining component is bipartite with minimum degree at least \(d-1\), so has at least \(2(d-1)\) vertices.\par
+Build a multigraph with one vertex per colour and one edge per remaining component joining its two colours. This multigraph is connected because the original graph is connected and the deleted edges have identically coloured endpoints. Consequently the number of colours is at most one more than the number of components, giving\par
+\[ W^+(G,P_3)\le1+\lfloor n/(2(d-1))\rfloor. \]
+\section*{Attainment in the cubic case}
+Put \(q=\lfloor n/4\rfloor\). Start with \(q\) disjoint four-cycles. If \(n=4q+2\), replace one four-cycle by a six-cycle with a single long diagonal joining opposite vertices. Regard every block as bipartite. On one shore of each block put a common colour, and on its other shore a colour specific to that block. Both shores of every block have exactly two vertices of degree two. In the six-vertex block, the endpoints of the long diagonal already have degree three.\par
+On every private shore join the two deficient vertices. On the common shores join deficient vertices in a ring, one edge from the second vertex of each pair to the first of the next pair. With just one block this is an edge within its common shore. All new edges are distinct, and the resulting graph is connected and cubic. At any vertex there is at most one neighbour of its own colour and all remaining neighbours have a single different colour. Hence every three-vertex path uses precisely two colours. This realizes \(q+1\) at every required order.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://people.computing.clemson.edu/~goddard/papers/wormOriginal.pdf}\par
+\endgroup
+\end{document}

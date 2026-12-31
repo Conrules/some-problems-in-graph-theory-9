@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H11-147}
+\hypersetup{pdftitle={The largest class in colourings without a rainbow three-term progression}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{The largest class in colourings without a rainbow three-term progression}{A periodic formula with exceptions at eight and sixteen gives the minimum possible largest colour class. A structural argument reduces the remaining finite calculation to 76 independently checkable unsatisfiability certificates.}
+\section*{The exact function}
+A rainbow progression is a triple \(a,a+d,a+2d\) with \(d>0\) whose terms have three distinct colours. Let \(f(n)\) be the smallest possible size of the largest colour class in a colouring of \([n]=\{1,\ldots,n\}\) without such a triple. The number of colours is unrestricted. Index the following vector from zero and set\par
+\[ e=(0,-8,1,10,2,11,3,-5,4,-4,5,-3,6,-2,7,-1,8), \]
+\[ Q(n)=\max\{1,(8n+e_{n\bmod17})/17\}. \]
+\Needspace{3\baselineskip}
+\textbf{Theorem, computer assisted.} For positive integers \(n\), we have \(f(8)=3,\ f(16)=7\) and \(f(n)=Q(n)\) otherwise.\par
+We follow {Alon, Caro and Tuza, Sub-Ramsey numbers for arithmetic progressions (1989)}\src{1} in defining the threshold \(N(k)\) as the first \(n\) forcing a rainbow progression when no colour occurs more than \(k\) times. Thus \(N(k)=\min\{n:f(n)>k\}\). The convention using the last feasible length gives \(N(k)-1\).\par
+\Needspace{3\baselineskip}
+\textbf{Corollary.} The values \(N(1),\ldots,N(7)\) are \(3,5,9,10,12,14,17\). For \(k=8q+r\) with \(q\ge1\) and \(0\le r<8\), we have\par
+\[ N(k)=17q+t_r,\qquad t=(2,3,5,8,10,12,14,16). \]
+Indeed these are the jump positions of the stated function. The sharp bounds \(1\le N(k+1)-N(k)\le4\) follow, with equality at \(k=3\) and \(k=2\), respectively.\par
+{Tuza, Problems and Results on Graph and Hypergraph Colorings (1990), p. 233}\src{2} asks for \(N(k)\) in Problem 11.1 and bounds on its successive differences in Problem 11.2. The survey already records \(N(3)=9\). {Axenovich and Martin, Sub-Ramsey numbers for arithmetic progressions}\src{3} (AM, Theorem 6) prove the formula for \(n\ge2600\). {Fox, Jungić and Radoičić, Sub-Ramsey numbers for arithmetic progressions and Schur triples}\src{4} (FJR, Theorem 4) give the threshold for \(k\ge603\). In particular, boundedness of the differences already follows from these large-order results. Our aim is to determine the whole sequence. The two exceptions concern the suggestion in AM, Remark 1, that \(f(n)=Q(n)\) for every \(n\). We make no claim to classify extremal colourings.\par
+\section*{Constructions and a correction}
+Repeat the word GRRBRBBBRRBBBRBRR of AM and FJR. Green occupies residue zero and red occupies \(\pm1,\pm2,\pm4,\pm8\) modulo 17. Negation and doubling preserve red and blue separately. In a progression with one green term the other terms therefore have the same colour. For \(n=17a+j\) and \(0\le j<17\), minimize the larger of the red and blue counts in \(j\) consecutive letters over the 17 starts. The resulting counts are\par
+\[ (0,0,1,2,2,3,3,3,4,4,5,5,6,6,7,7,8). \]
+Adding \(8a\) gives \(Q(n)\) for \(n\ge2\), with the green count at most \(a+1\). At the two exceptional orders use the words\par
+\[ 01121223,\qquad 0112122111212202 . \]
+The largest multiplicities are three and seven. To check the words directly, loop over \(d=1,\ldots,\lfloor(n-1)/2\rfloor\) and \(a=1,\ldots,n-2d\). In each of the 12 and 56 triples respectively at least two digits agree.\par
+\textbf{Correction to FJR, Lemma 2, p. 8.} A dominant colour is one meeting every adjacent pair of unlike colours. The second word contains the adjacent pairs \(01,12,20\), so no colour is dominant. This contradicts the unconditional assertion of a dominant colour in that lemma of Fox, Jungić and Radoičić. The result cited there, {Jungić and Radoičić, Rainbow 3-term arithmetic progressions (2003), Corollary 1}\src{5}, assumes that every class has size at least five. Here the zero class has size two. The example leaves the large-order theorem of FJR intact. We use a size-dependent argument below.\par
+\section*{Reduction to three colours}
+Merging entire colour classes preserves the absence of rainbow progressions. By the density theorem of {Axenovich and Fon-Der-Flaass, On rainbow arithmetic progressions}\src{6}, in the form stated in FJR, Theorem 1, one class of any rainbow-free three-colouring has size at most\par
+\[ r(n)=\lfloor(n+2)/6\rfloor\quad(n\not\equiv2\bmod6),\qquad  r(n)=(n+4)/6\quad(n\equiv2\bmod6). \]
+For \(n\ge21\) and \(6k\le3n-13\), FJR, Lemma 1, allows a merger to three colours within capacity \(k\). Here is the argument. Write \(h=(n+4)/6\). If two classes exceed \(h\), their complement has size at most \(h\) by the density theorem. Keep the two classes and merge the rest. Otherwise, taking the largest class first, accumulate classes until the sum exceeds \(h\), then repeat with the unused classes. The first sum is at most \(\max(k,2h)\le n/2-13/6\) and the second at most \(2h\). At least \((n+5)/6>h\) elements remain, contradicting the density theorem after grouping. This proves the reduction.\par
+For the unbounded range \(n\ge159\) suppose every class has size at most \(k=Q(n)-1\). The merger condition holds, as do \(n-2k\ge3\) and \(k<\lfloor n/2\rfloor\), by the 17 residues of \(Q\). Each class after merging has size at least \(n-2k\). In the next two sections only the latter two inequalities and the existence of a three-colouring within capacity are needed, so these steps apply also to the indicated small cases.\par
+\section*{Green positions}
+By AM, Lemmas 4 and 5, one colour \(G\) has no adjacent occurrences and all its neighbours have a single colour \(R\). Here it matters that \(G\) occurs at least three times. Write \(B\) for the remaining colour. Some \(BB\) occurs, since otherwise the nonred positions are independent on the path and \(|R|\ge\lfloor n/2\rfloor>k\). AM, Lemma 6, now gives green gaps at least four. Moreover two nonred positions at distance one or two must both be blue. Thus every position at distance one or two from green is red. A green and a blue four apart are impossible because their midpoint would be red.\par
+In fact green gaps exceed four. Suppose greens occur at 0 and 4, shifting coordinates. The intervening letters are red. Reflect if needed so that a blue pair occurs to the right, and take the least even blue position \(p>4\). The midpoints \(p/2,p/2+2\) are nonred and hence both blue. For \(p=6,8\) this is impossible. Otherwise \(4,p/2,p-4\) force \(p-4\) nonred. It cannot be green since \(p\) is blue. This contradicts minimality.\par
+\section*{Short blocks with a blue pair}
+Write the greens as \(g_1<\cdots<g_s\). Complete blocks are \([g_i,g_{i+1})\), with an initial block before the first green and a terminal block beginning at the last. A complete block of length at most 20 containing \(BB\) must have length 15 or 17, as in FJR, Proposition 2, Case 1. To check this locally, enumerate the words \(GRR\,w\,RRG\) with \(w\) any red-blue word of length \(0,\ldots,15\). Retain words having a blue pair and no rainbow progression. The only outputs are \(P_{15}G\) and \(P_{17}G\), where\par
+\[ P_{15}=\mathrm{GRRBRBBRRBBRBRR},\qquad P_{17}=\mathrm{GRRBRBBBRRBBBRBRR}. \]
+We give the propagation argument for both periods, following AM, Lemmas 9 and 10. Shift the block to start at zero and let \(d\) denote its length. Every nonzero residue modulo \(d\) keeps its prescribed red or blue colour throughout the interval. To prove this, extend to the right one position \(z>d\) at a time. There is nothing to impose on multiples of \(d\). For residue \(i=1,\ldots,d-1\), take the \(i\)-th entry \(u\) of the corresponding list\par
+\[ (2,4,4,1,1,1,4,1,2,1,2,1,1,1), \]
+\[ (2,4,4,1,1,1,4,2,1,2,1,2,2,1,1,1). \]
+Inspection of \(P_d\) shows that \(z-2u,z-u\) have opposite red and blue colours. Hence \(z\) cannot be green. One of \(0,d\) has the parity of \(z\). The midpoint between this green position and \(z\) has the prescribed colour for \(i\), since doubling preserves both colour sets modulo \(d\). The progression forces this colour at \(z\). Reflection about \(d/2\) gives the left extension since the patterns are invariant under negation.\par
+For period 17 the forced red and blue positions alone give a class of size at least \(Q(n)\). For period 15 the minima of the red count in remainders of lengths zero through fourteen are\par
+\[ (0,0,0,1,1,2,2,3,3,4,4,5,6,6,7). \]
+Thus \(|R|\ge8(n-1)/15-1\), whose ceiling is at least \(Q(n)\) for \(n\ge34\). Consequently whenever \(n\ge34\) and \(k<Q(n)\), every complete block containing \(BB\) has length at least 21.\par
+\section*{Counting long intervals}
+Return to \(n\ge159\) and put \(M=\max(|R|,|B|)\). If all complete blocks contain \(BB\), then \(s\le1+(n-1)/21\) and \(M\ge\lceil10n/21-1/2\rceil\).\par
+Let \(m\) start the first \(BB\) and let \(j\) count the greens preceding \(m\). If \(j\ge3\), then \(j\ge s-2\) and every four consecutive positions include a red, by FJR, Lemmas 5 and 6. These use the established dominant red and isolated green properties. For completeness, choose two greens \(a<b<m\) of equal parity. If \(2m-b+2\le n\), reflecting \(b\) through \(m,m+1\) gives two nonred points at distance two, hence two blues. Their midpoints with \(a\) give a blue pair starting at \(m-(b-a)/2<m\), a contradiction. Thus \(2m-b+2>n\). If at least three greens followed \(m\), choose two such greens \(x<y\) of equal parity. Reflecting \(y\) and taking midpoints with \(x\) in the same way forces \(2m-y<1\), contradicting \(2m\ge n+b-1>n\). Four consecutive nonreds would all be blue. Among them take two at distance two of parity \(b\). Their midpoints with \(b\) would give a blue pair starting at most at \((b+n-2)/2<m\).\par
+Let \(g=g_j\), and let \(r(I)\) count reds in \(I\). Reflecting the first blue pair about \(g\) would give an earlier pair if \(m<2g-1\). Thus \(m\ge2g-1\), and every red in \([1,g)\) reflects to a red in \((g,2g-1]\), since there are no further greens before \(m\). If \(m\ge2g\), the interval \([2g,m)\) is at least half red since it has no green or blue pair and ends in red when nonempty. The tail \([m,n]\) contributes at least \(\lfloor(n-m+1)/4\rfloor\) reds. Combining these estimates, also for \(m=2g-1\) when the overlapping point \(m\) is blue, yields the bound of FJR, Lemmas 7 and 8 and p. 14,\par
+\[ |R|\ge2r([1,g))-g/2+n/4-1/2 . \]
+The initial block ends in red if nonempty and is at least half red. Each preceding complete block of length \(i\ge5\) has two reds at each end after omitting the first green and contains no blue pair. It contributes at least \(4+\lfloor(i-5)/2\rfloor=\lceil i/2+1\rceil\) reds. Thus \(|R|\ge n/4+5(j-1)-1\ge n/4+5s-16\), since \(2\lceil i/2+1\rceil-i/2\ge5\). Using \(s\ge n-2M\) gives \(M\ge21n/44-16/11\).\par
+Apply the same argument after reversal. In the remaining case the first blue pair is preceded by at most two greens and the last is followed by at most two. By FJR, Lemma 9, every complete block strictly between the two blocks containing those pairs contains a blue pair. Thus at most one complete block before and one after can lack a pair. At least \(s-3\) complete blocks have length at least 21 and all others length at least five. Hence \(n-1\ge21(s-3)+10\) for \(s\ge3\), giving \(s\le\lfloor(n+52)/21\rfloor\), also true for \(s\le2\). We conclude that \(M\ge\lceil(n-\lfloor(n+52)/21\rfloor)/2\rceil\).\par
+The three integer lower bounds dominate \(Q(n)\) from 159 onward. The script verify\_bounds.py checks one full common period of lengths 714, 748 and 357 respectively, with subsequent increments at least those of \(Q\). For the length-15 bound it checks period 255 starting at 34. This completes the unbounded range.\par
+\section*{Finite verification}
+Restriction to shorter intervals proves monotonicity of \(f\). Thus among \(3\le n\le158\) test capacity \(k=Q(n)-1\) only at jumps of \(Q\) and at 9 and 17, the positions following the exceptions. At 8 and 16 test \(Q(n)-2\) instead. The values at one and two are immediate.\par
+For \(n\le56\), {Berikkyzy, Schulte and Young, Anti-van der Waerden numbers of 3-term arithmetic progressions, Theorem 2}\src{7} implies that every rainbow-free colouring has at most five colours. Indeed the exact anti-van der Waerden number is at most six, and an excess of colours could be merged to that number. Enumerate all partitions of \(n\) into at most five positive parts, each at most \(k\). For each partition independently, assign its parts in every possible way to three bins. If some assignment has maximum sum at most \(k\), a merger is possible. If some assignment has minimum sum exceeding \(r(n)\), the partition is impossible by the density theorem. If either test succeeds for every partition, use three colours. Otherwise retain all five. In these refutations only \((8,2)\) needs the five-colour formula. For \(57\le n\le158\) each tested pair satisfies \(6k\le3n-13\), so the general merger applies.\par
+Use one Boolean per position and colour, exactly one colour per position, a forbidden clause for every permutation of three distinct colours on each progression, and totalizer bounds on the class sizes. Without structural restrictions break symmetry by first appearance. When there are three colours, \(n-2k\ge3\) and \(k<\lfloor n/2\rfloor\), instead require at least \(n-2k\) greens. Forbid two greens at distances one through four and a green and a blue at distances one, two and four. From 34 onward forbid a blue pair between any two greens at distance at most 20. Even if those greens are nonconsecutive, the pair would belong to a complete block of length at most 20. The preceding arguments justify each restriction.\par
+The A147 core and eight CertPart archives contain finite.py, verify\_bounds.py, verify\_proofs.py and 154 compressed files. Decompress the XZ members into proofs. The verifier regenerates the clauses using PySAT, compares each formula with the archived instance, invokes drat-trim on all 76 refutations and checks both exceptional words by direct progression enumeration. All checks pass. These certificates cover the finite range, with the preceding argument supplying the unbounded range.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://doi.org/10.1007/BF01788685}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://lematematiche.dmi.unict.it/index.php/lematematiche/article/download/668/636/}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[3]}}\url{https://arxiv.org/abs/1605.06570}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[4]}}\url{https://math.colgate.edu/~integers/a12int2005/a12int2005.pdf}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[5]}}\url{https://math.colgate.edu/~integers/d18/d18.pdf}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[6]}}\url{https://doi.org/10.37236/1754}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[7]}}\url{https://arxiv.org/abs/1604.08819}\par
+\endgroup
+\end{document}

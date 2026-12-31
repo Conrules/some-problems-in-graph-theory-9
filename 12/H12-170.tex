@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H12-170}
+\hypersetup{pdftitle={Competition numbers need not decrease when a part is added}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Competition numbers need not decrease when a part is added}{For complete multipartite graphs with four vertices per part the competition number falls to seven at five parts and rises to eight at six. A single six-part certificate excludes seven at every larger order.}
+\section*{The jump at six parts}
+Write \(K_4^m\) for the complete graph with \(m\) independent parts of four vertices and all edges between parts. The competition number \(k\) counts the fewest isolates to add for representation by common successors in an acyclic digraph. B.-J. Li and G. J. Chang, {Competition numbers of complete r-partite graphs, Section 5, Question 2}\src{1}, ask about nonincrease as parts are added in nonincreasing size order. The transition from five to six parts gives a negative answer.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem, computer assisted.} For \(m=1,2,5\) the values are respectively \(0,10,7\). For every other positive \(m\) the value is eight.\par
+We use the known cases of two and three parts and the lower bound \(3n-5\) for equal parts of size \(n\) in Li and Chang, Theorem 15. See also {Kim, Park and Sano}\src{2} and {Kuhl}\src{3}. For four vertices per part the latter lower bound is seven. In any realization the edges incident with the last \(t\) original vertices must be covered by predecessor cliques at at most \(k+t-1\) later positions.\par
+\section*{Five terminal vertices in four parts}
+Suppose seven isolates suffice. The last five vertices permit at most eleven cliques, which we enlarge to transversals. For distributions \(4100,3200,3110,2210\) of terminal vertices, at least \(16,14,13,12\) cliques are needed. Indeed between the first two parts alone the number of incident edges is \(4a+4b-ab\) for terminal counts \(a,b\), and each transversal covers only one.\par
+For distribution \(2111\) write the parts as \(A,B,C,D\) in this order. Six edges from terminal \(A\) to nonterminal \(B\), two from terminal \(C\) to nonterminal \(A\), and three from terminal \(B\) to nonterminal \(C\) require disjoint cliques. Equality holds for every ordering of the last three parts. A clique using nonterminal \(A\) must use at least two other terminal vertices. One using terminal \(A\) can use at most one other terminal vertex.\par
+For nonterminal \(A\), let \(q\) count cliques using all three other terminals and \(p_i\) those missing only terminal \(i\). For terminal \(A\), let \(r\) count cliques using no other terminal and \(s_i\) those using just terminal \(i\). The tight counts above give\par
+\[ r+\sum_{j\ne i}s_j=6,\quad q+\sum_{j\ne i}p_j=2,\quad p_j+s_i=3\quad(i\ne j). \]
+Hence \(p_i=p,\ s_i=s\), and \((p,s,r,q)\) is either \((0,3,0,2)\) or \((1,2,2,0)\). In the first case the two terminals in \(A\) have nine occurrences together and each needs at least four. One occurs exactly four times. These must visit all four values in each other part, using three terminal values altogether, whereas the patterns require four. In the second case two nonterminals in \(A\) have only three occurrences. One occurs at most once and misses a required terminal neighbour. This proves the lower bound eight for four parts.\par
+\section*{Construction}
+Over \(\mathbb F_4\), with \(\omega^2=\omega+1\), use the sixteen rows indexed by \(a,b\) with columns\par
+\[ a,\quad b,\quad a+b,\quad a+\omega b,\quad a+(\omega+1)b. \]
+Any two columns are orthogonal. Use four or five columns, each a part with vertex labels \(4j+i\) for zero-based column \(j\) and symbols \(0,1,\omega,\omega+1\) indexed by \(i=0,1,2,3\). In reverse topological order assign every unused row meeting the current vertex to a distinct free successor, directing its members there. Then release the current vertex as a new successor. The following orders require eight and seven initial slots respectively, as is checked by counting distinct rows meeting each prefix and subtracting the previous prefix size.\par
+\[ \begin{gathered}  14,10,7,13,9,6,15,11,12,8,5,4,3,2,1,0,\\  16,12,11,7,3,19,14,18,15,17,13,10,9,8,6,5,4,2,1,0.  \end{gathered} \]
+For four columns the fifth partitions the rows into four classes each covering every vertex. Starting with a final block of four parts, add the vertex of symbol \(i\) from every earlier part to every row of class \(i\). This covers all cross edges to the block and all equal-symbol edges among earlier parts. The block used sixteen slots and returned sixteen, so repeat. One leftover part requires no internal edges. Two leftover parts need only the edges of \(K_{4,4}\) minus a perfect matching, with competition number \(12-8+2=6\) by the connected triangle-free formula. Three use the known bound eight. This proves the upper bound.\par
+\section*{One refutation for all larger orders}
+If \(m\ge6\) and seven isolates suffice, the last five original vertices must occupy five distinct parts. Otherwise restrict their incident-edge cover to four parts containing them, contradicting the preceding count. Add any sixth part and rename these five vertices \(0,4,8,12,16\) in reverse order. The only possible witnesses are the seven added isolates and the first four of these reverse positions. Restrict their predecessor sets to the 24 vertices under consideration.\par
+For each of the eleven positions use a Boolean indicator per vertex. Allow at most one vertex from each part. The witness at reverse terminal position \(j\) cannot include any terminal through \(j\). For each edge incident with a terminal require some position containing both endpoints, using variables equivalent to the conjunctions. Sort the first seven rows lexicographically by their indicator vectors, which only relabels the isolates. This gives a necessary condition independent of \(m\).\par
+The A170 generator canonical\_prefix.py produces 1,398 variables and 4,324 clauses. Its output agrees with uniform\_prefix\_lex.cnf after normalizing line endings. The supplied uniform\_prefix\_lex.drat refutes this formula, with drat-trim returning VERIFIED. The script verify.py checks the two orders and the four covering classes. Thus seven fails for every \(m\ge6\), completing the proof.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://www.sciencedirect.com/science/article/pii/S0166218X12001990}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://doi.org/10.1016/j.dam.2011.12.017}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[3]}}\url{https://doi.org/10.1016/j.dam.2012.09.012}\par
+\endgroup
+\end{document}

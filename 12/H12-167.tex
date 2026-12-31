@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H12-167}
+\hypersetup{pdftitle={Catalan sums for the competition numbers of Johnson graphs}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Catalan sums for the competition numbers of Johnson graphs}{A mixed cover by stars and tops cannot beat the lower shadow of a colexicographic segment. The peak shadow excess is a sum of Catalan numbers.}
+\section*{Statement and shadow estimates}
+The Johnson graph \(J(n,d)\) joins \(d\)-subsets of \([n]\) differing by one exchange. Its competition number is the minimum number of new isolates needed to make the resulting graph the common-successor graph of an acyclic digraph. We answer the questions in {S.-R. Kim, B. Park and Y. Sano, Section 5}\src{1}. For diameter four {Kijung Kim}\src{2} gave bounds seven and nine.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} With \(s=\min(d,n-d)\),\par
+\[ k(J(n,d))=\sum_{j=0}^{s-1}\frac1{j+1}\binom{2j}j . \]
+The empty sum gives zero for a singleton. Complementing sets reduces to \(n\ge2d\), and \(d=1\) gives a complete graph with competition number one.\par
+Write \(f_r(t)\) for the minimum number of distinct \((r-1)\)-subsets in the lower shadow of \(t\) distinct \(r\)-sets. Put \(f_r(0)=0\). The Kruskal-Katona theorem attains this minimum on the first \(t\) sets in colexicographic order, in which the largest element of the symmetric difference belongs to the later set. Two properties will be useful. First, \(f_r(a+b)\le f_r(a)+f_r(b)\) by taking disjoint ground sets. Second, \(f_r(t)\le f_{r+1}(t)\). Group a minimizing family of \((r+1)\)-sets by largest element \(m\), and remove that element in each group. Each member of the resulting shadow within a group lifts by adjoining \(m\) to a member of the original shadow with maximum \(m\). These lifted shadows are disjoint. Relabel the groups on disjoint ground sets and take their union to obtain the claimed inequality.\par
+\section*{Mixed clique covers}
+For \(d\ge2\) any nontrivial clique is contained in a star of sets containing a fixed \((d-1)\)-set or a top of sets contained in a fixed \((d+1)\)-set. Indeed, take adjacent \(X,Y\). A third common neighbour contains their intersection or lies in their union. A set of the first kind outside the union and a set of the second kind missing part of the intersection cannot be adjacent.\par
+\Needspace{9\baselineskip}
+Cover all edges incident to a family \(\mathcal F\) of \(t\) vertices, extending each clique to a star or top. Write \(L,U\) for the two collections of indices. At \(X\in\mathcal F\), the exchange \(a\mapsto b\) can be covered only at the star indexed by \(X-a\) or the top indexed by \(X+b\). A missing index on both sides would leave that exchange uncovered. Thus all lower indices or all upper indices are present. Assign each vertex to a qualifying side, breaking ties arbitrarily. If the two sizes are \(a,b\), complementation of the upper family gives\par
+\[ |L|+|U|\ge f_d(a)+f_{n-d}(b)\ge f_d(a)+f_d(b)\ge f_d(t). \]
+For a colex initial segment its lower stars alone attain the bound.\par
+Take the last \(t\) original vertices in a topological order. Their incident edges must be covered by predecessor cliques of at most \(t-1+k\) later vertices, counting all added isolates. Conversely use reverse colex order and append \(k\) isolates. Assign each star a distinct successor later than its last member. Eligible sets are nested and the number of stars meeting each suffix is \(f_d(t)\), so the suffix inequalities are sufficient by Hall's theorem. Direct precisely the members of each star to its successor. Hence\par
+\[ k=1+\max_{1\le t\le\binom nd}(f_d(t)-t). \]
+\section*{Evaluation}
+In the canonical expansion \(t=\sum_{i=h}^d\binom{a_i}i\), with \(a_d>\cdots>a_h\ge h\), Kruskal-Katona gives \(f_d(t)=\sum_i\binom{a_i}{i-1}\). Each term in the difference is \(g_i(a)=\binom a{i-1}-\binom ai\). For \(i\ge2\) its forward difference is \(\binom a{i-2}-\binom a{i-1}\). It peaks at \(a=2i-2\), with value \(C_{i-1}\), the Catalan number of index \(i-1\). The \(i=1\) term is nonpositive. Simultaneously take \(a_i=2i-2\) for \(2\le i\le d\), omitting the first term. This expansion is canonical, and its leading upper index is below \(n\), so the size is allowed. Adding one gives \(C_0\) and proves the theorem.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://doi.org/10.7151/dmgt.1506}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://doi.org/10.5614/ejgta.2017.5.2.7}\par
+\endgroup
+\end{document}

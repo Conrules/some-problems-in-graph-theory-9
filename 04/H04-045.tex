@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H04-045}
+\hypersetup{pdftitle={Connected four-colourings of triples without a rainbow four-set}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Connected four-colourings of triples without a rainbow four-set}{The least possible order is eight, answering an optimality question of Leader and Tan. An explicit colouring attains the connectivity bound, and duplicating one vertex gives all larger orders.}
+\section*{Connectivity on pairs}
+Imre Leader and Ta Sheng Tan, {Connected Colourings of Complete Graphs and Hypergraphs, p. 8}\src{1}, give a construction on 17 vertices in Proposition 3.2. Immediately before that proposition they suggest that 17 is optimal. We disprove this suggestion. Their existence statement at order 17 remains valid.\par
+For a colour \(i\) form an auxiliary graph \(D_i\) on \textbf{all} pairs of vertices. Each triple of colour \(i\) joins its three pairs into a triangle. Connectivity of this graph means exactly that any two pairs can be linked by a chain of triples of colour \(i\) with consecutive triples sharing two vertices. Indeed, a path of pairs gives such a chain after removing repeated triples, and a chain gives a walk through the shared pairs.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} For \(n\ge3\), the triples on \(n\) vertices admit a four-colouring with every \(D_i\) connected and no rainbow four-set if and only if \(n\ge8\).\par
+Beginning with isolated pairs, each triple reduces the number of components of its colour by at most two. Thus \(\binom n3\ge 4\lceil(\binom n2-1)/2\rceil\), which fails at each order from three through seven.\par
+\section*{A sharp certificate}
+Use vertices 0 through 7. Each three-digit word is one triple. The four rows below are the four colour classes.\par
+\[ \begin{array}{c|rrrrrrr} 0&012&013&014&036&037&045&125\\  &156&167&235&246&257&346&467\\ 1&015&023&047&056&127&134&135\\  &136&234&245&267&367&456&457\\ 2&016&026&034&057&124&137&145\\  &146&236&247&256&347&357&567\\ 3&017&024&025&027&035&046&067\\  &123&126&147&157&237&345&356 \end{array} \]
+The 56 entries are distinct. For each colour start with the pair 01 and repeatedly insert all pairs of any listed triple of that colour having a pair already present. The final sizes, in order, are \(28,28,28,28\). A second check loops over \(0\le a<b<c<d\le7\) and counts distinct row labels on \(abc,abd,acd,bcd\). The histogram for one through four distinct colours is \((0,0,70,0)\). These checks use only the displayed table.\par
+\section*{Extension}
+Duplicate a vertex \(v\) by a new vertex \(w\). Copy the colour of \(vab\) to \(wab\) for all old pairs avoiding \(v\). Colour the triples \(vwu\) so that each colour occurs at least once. Any four-set containing both twins has two identically coloured faces, and any other four-set inherits an old pattern.\par
+Fix a colour. Each old pair \(vu\) lies in a triple \(vux\) of that colour. Thus the new pair \(wu\) is linked to the old pair \(ux\) through \(wux\). The pair \(vw\) is linked to an old pair through a triple containing both twins. This preserves connectivity in every colour and completes the induction.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://arxiv.org/pdf/1402.2087#page=8}\par
+\endgroup
+\end{document}

@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H09-115}
+\hypersetup{pdftitle={Connected graphs realizing every possible ev-degree}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Connected graphs realizing every possible ev-degree}{A triangle extension shifts all old edge neighbourhood sizes up by one and produces the three missing sizes. Three initial trees then yield connected realizations at every order at least three.}
+\section*{Realizing every possible edge degree}
+For an edge \(uv\) in a graph \(G\) let \(d_{ev}(uv)=|N[u]\cup N[v]|\), where \(N[u]\) contains \(u\) and all its neighbours. The edge spectrum is the set of these numbers over all edges. In a connected simple graph of order \(n\ge3\), every edge has some third vertex adjacent to an endpoint. Consequently the spectrum lies in \(\{3,\ldots,n\}\).\par
+Chellali, Haynes, Hedetniemi and Lewis, {On ve-degrees and ev-degrees in graphs, Sections 4 and 5}\src{1}, discuss realizations for orders three through five and ask for a general construction.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} For every \(n\ge3\) a connected simple graph of order \(n\) realizes the whole interval \(\{3,\ldots,n\}\).\par
+\section*{A three-vertex extension}
+Take a connected realization of order \(m\). Choose any old vertex \(z\) and a neighbour \(w\) of \(z\). Add a triangle on \(x,a,b\). Join \(x\) to every old vertex except \(z\), with no other changes. The resulting graph of order \(n=m+3\) is connected.\par
+For each old edge, at least one endpoint differs from \(z\). Exactly one new vertex, namely \(x\), enters its closed neighbourhood union. Old edges therefore realize every value from four through \(m+1=n-2\). The three missing values are supplied as follows.\par
+\entry{The union for \(ab\) is the triangle itself and has size three.}
+\entry{For \(xa\) the union omits exactly \(z\) and has size \(n-1\).}
+\entry{For \(xw\) the vertex \(w\) contributes the missing \(z\), so the union has size \(n\).}
+The starting realizations are \(P_3\), \(P_4\) and the tree obtained by subdividing one edge of \(K_{1,3}\) once. In the last tree, a leaf at the degree-two vertex gives three, a leaf at the degree-three vertex gives four, and the edge joining the two support vertices gives five. The extension covers all three residue classes of the order. Starting from the appropriate tree, one may keep the original pair \(z,w\) at every step. The construction takes \(O(n^2)\) time to list its edges.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://doi.org/10.1016/j.disc.2016.07.008}\par
+\endgroup
+\end{document}

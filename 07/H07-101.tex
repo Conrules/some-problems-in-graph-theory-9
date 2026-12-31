@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H07-101}
+\hypersetup{pdftitle={Three counterexamples for distance irregularity strength on trees}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Three counterexamples for distance irregularity strength on trees}{A spider family and trees built by subdividing a path with pendant leaves refute three proposed relations between distance irregularity strength and low-degree counts. For two of them the discrepancies grow linearly even at maximum degree three.}
+\section*{Neighbourhood weights on trees}
+Label each vertex \(v\) of a tree \(T\) by \(x_v\in\{1,\ldots,k\}\) and put \(w(v)=\sum_{u\in N(v)}x_u\). The distance irregularity strength \(\operatorname{dis}(T)\) is the least \(k\) permitting pairwise distinct weights. Assume throughout that distinct vertices have distinct open neighbourhoods, so labels given by different powers of two always suffice. Write \(n_i\) for the number of degree-\(i\) vertices.\par
+Susanto, Wijaya, Slamin and Semaničová-Feňovčíková, {Distance irregularity strength of graphs with pendant vertices, Conjectures 3.1 to 3.3}\src{1}, propose three relations between this strength and the counts \(n_1,n_2\). We give infinite counterexample families to all three. Their lower bound from the low-degree vertices is consistent with the examples.\par
+\section*{Strength one above the leaf count}
+Take a spider with \(L-1\) arms \(c v_i u_i\) and one arm \(c a b u_L\), where \(L\ge6\). The leaf count is \(L\) and there are \(L+1\) vertices of degree two. Their \(2L+1\) distinct positive weights are at most \(2k\), so \(k\ge L+1\). Set\par
+\[ x_c=L+1,\quad x_{v_i}=x_{u_i}=i,\quad x_a=1,\quad x_b=x_{u_L}=L. \]
+The leaves receive weights \(1,\ldots,L\). The weight of \(b\) is \(L+1\), those of the short-arm supports are \(L+2,\ldots,2L\), and that of \(a\) is \(2L+1\). The centre has weight \(L(L-1)/2+1>2L+1\). Thus \(\operatorname{dis}(T)=n_1+1\) although \(n_1\ne n_2\), contrary to Conjecture 3.1.\par
+\section*{A lower bound from shared labels}
+Begin with a path on \(L\ge3\) support vertices \(v_i\), attach one leaf to each, and subdivide any \(r\) of the original path edges once each. Here \(0\le r\le L-1\), \(n_1=L\) and \(n_2=r+2\). These trees have maximum degree three. As for the spiders, no two leaves share a neighbour. Two other vertices with equal open neighbourhoods would force a four-cycle.\par
+\Needspace{3\baselineskip}
+\textbf{Lemma.} Every such tree satisfies\par
+\[ \operatorname{dis}(T)\ge  \left\lceil\frac{L-1}{2}+\frac{(L+r)(L+r+1)}{6L}\right\rceil . \]
+Indeed the support labels \(a_i=x_{v_i}\) are distinct leaf weights, giving \(\sum_i a_i\le Lk-L(L-1)/2\). The leaves and subdivision vertices together have \(L+r\) distinct positive weights. A subdivision weight is the sum of two consecutive support labels. Each support label therefore occurs at most three times in the total of the selected weights. Consequently\par
+\[ \frac{(L+r)(L+r+1)}2\le3\sum_i a_i\le3Lk-3L(L-1)/2, \]
+which proves the lemma.\par
+With \(r=L-3\) and \(L\ge13\), we have \(n_1>n_2\) yet\par
+\[ \operatorname{dis}(T)\ge\left\lceil (7L-13)/6+1/L\right\rceil>L. \]
+This refutes the sufficiency direction of Conjecture 3.2. With \(r=L-1\) and \(L\ge12\), we have \(n_1<n_2\) yet\par
+\[ \operatorname{dis}(T)\ge\lceil (7L-5)/6\rceil>L+1  =\lceil(n_1+n_2)/2\rceil. \]
+This refutes Conjecture 3.3 even with the larger rounding convention. In both cases the additive discrepancy grows linearly.\par
+A smaller obstruction to Conjecture 3.2 comes from taking even \(L\ge6\) and subdividing just a perfect matching of the support path. If \(k=L\), the leaves use weights \(1,\ldots,L\). The \(L/2\) new weights must all exceed \(L\) and be distinct. Their sum would exceed \(L(L+1)/2\), but each support label occurs exactly once in that sum. The case \(L=6\) uses only fifteen vertices.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://opuscula.agh.edu.pl/vol42/3/art/opuscula_math_4220.pdf#page=18}\par
+\endgroup
+\end{document}

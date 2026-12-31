@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H02-013}
+\hypersetup{pdftitle={Local symmetry, diameter and vertex expansion}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Local symmetry, diameter and vertex expansion}{Connected cubic edge-transitive graphs have diameter at most a constant times the square root of their order. We establish a sharper exponent for higher degrees under local double transitivity. A common family of sharp examples also refutes a proposed square-root bound for vertex expansion.}
+\section*{Diameter bounds}
+The {REGS problem presented by A. Kostochka}\src{1} asks how large the diameter of a cubic edge-transitive graph can be. The previously recorded examples reach square-root order. We determine the optimal exponent for finite connected simple graphs.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem 1.} Fix \(d\ge3\). A \(d\)-regular edge-transitive graph of odd degree has diameter \(O_d(\sqrt n)\), where \(n\) is its order. For either parity, if every vertex stabilizer is doubly transitive on the incident edges, the diameter is \(O_d(n^{1/(d-1)})\). The latter exponent is attained on an infinite sequence for each \(d\), and in particular the square-root exponent for cubic graphs is sharp.\par
+The proof passes to the line graph to obtain vertex transitivity. Its limiting metric retains enough information about the action on small clusters to force a dimension bound. In the last section we use the examples to address a separate expansion question.\par
+\section*{A dimension bound and a correction lemma}
+We use {Benjamini, Finucane and Tessera, On the scaling limit of finite vertex transitive graphs with large diameter}\src{2}, Theorem 2, the reduction at the end of Section 3.3 and Lemma 3.4.2. For bounded-degree connected vertex-transitive graphs of diameters \(D_i\to\infty\) and orders \(o(D_i^q)\), with \(q\) a positive integer, a subsequence rescaled by \(D_i^{-1}\) converges in Gromov-Hausdorff distance to a normed torus of dimension strictly less than \(q\).\par
+To see the strict inequality, Theorem 2 first gives a torus with invariant polyhedral Finsler metric. The reduction in Section 3.3 yields abelian Cayley graphs of bounded degree, diameter comparable with \(D_i\) and order at most the original order, with a bi-Lipschitz equivalent limit. By Lemma 3.4.2 the dimension is at most the largest integer \(j\) for which the scale to power \(j\) is bounded by a constant times the abelian group order. This excludes \(j\ge q\). The limit has diameter one, so its dimension is positive.\par
+\Needspace{3\baselineskip}
+\textbf{Lemma.} Suppose finite metric spaces \(X_i\) converge to a fixed normed torus \(T=\mathbb R^r/\Lambda\). If finite groups \(A_i\) act by isometries on \(X_i\), then for all sufficiently large \(i\) there exist homomorphisms \(\rho_i:A_i\to\operatorname{Isom}(T)\) and exactly equivariant maps \(\phi_i:X_i\to T\) whose distortion and covering radius tend to zero.\par
+The isometries of \(T\) are translations followed by norm-preserving linear lattice automorphisms. Indeed, a lift to the universal cover locally preserves distances and hence preserves path lengths. Applying the same argument to its inverse gives a global isometry, which is affine by the Mazur-Ulam theorem. The group \(P\) of linear parts is finite by compactness of the linear isometry group and discreteness of the lattice automorphisms.\par
+Choose approximations \(f_i:X_i\to T\) whose distortion and covering radius tend to zero. We suppress \(i\). For each \(g\in A_i\) there is an isometry \(R_g\) of \(T\) with\par
+\[ \sup_x d(f(gx),R_g f(x))=o(1) \]
+uniformly in \(g\). Otherwise choose a violating sequence. Composing an approximate inverse of \(f\), the selected \(g\), and \(f\) produces self-maps of \(T\) with vanishing distortion and covering radius. A diagonal subsequence on a countable dense set extends to a surjective isometry. Comparison on finite nets gives uniform convergence, a contradiction.\par
+Hence \(R_{gh}\) and \(R_gR_h\) are uniformly close, by comparison on the dense images. Write \(R_g(z)=L_gz+\theta_g\). Since the finitely many sets of isometries with given linear part are disjoint compact sets, \(L_{gh}=L_gL_h\) for all large \(i\). Let \(\delta(g,h)\) be the small lift to \(\mathbb R^r\) of \(\theta_g+L_g\theta_h-\theta_{gh}\). Then\par
+\[ \delta(g,h)+\delta(gh,k)=L_g\delta(h,k)+\delta(g,hk). \]
+Indeed the discrepancy is a lattice vector tending uniformly to zero. Put \(b(g)=|A_i|^{-1}\sum_k\delta(g,k)\). Averaging gives \(\delta(g,h)=b(g)+L_gb(h)-b(gh)\). Replacing \(\theta_g\) by \(\theta_g-b(g)\) therefore yields an exact homomorphism \(\rho\).\par
+Finally let \(\epsilon(g,x)\) be the small lift of \(\rho(g)^{-1}f(gx)-f(x)\). Again by uniqueness of small lifts,\par
+\[ \epsilon(g,hx)=L_h\big(\epsilon(gh,x)-\epsilon(h,x)\big). \]
+Thus \(\phi(x)=f(x)+|A_i|^{-1}\sum_g\epsilon(g,x)\) modulo the lattice is exactly equivariant. It is uniformly close to \(f\), proving the lemma.\par
+\section*{Incident edges in the limit}
+For a contradiction take a sequence violating the corresponding bound. Write \(q=2\) for odd degree and \(q=d-1\) for local double transitivity. The line graphs are vertex-transitive of degree \(2d-2\), order \(dn/2\) and diameter differing by at most one from the original diameter, by following shortest paths between edge endpoints. Their orders are little-oh of the \(q\)-th powers of their diameters. Apply the dimension bound and then the lemma with the original automorphism groups acting on the line graphs. The limit dimension is \(1\le r<q\).\par
+In odd degree every vertex stabilizer acts transitively on incident edges. If the vertices occupy two orbits, every edge joins the two orbits, so an automorphism carrying one incident edge to another fixes their shared vertex. Otherwise vertex and edge transitivity together imply arc transitivity in odd degree. Indeed if the two orientations belonged to different orbits, one orbit would orient every edge with a common outdegree \(d/2\).\par
+The \(d\) incident edges form a clique in the line graph, so their images lie in a cluster of diameter tending uniformly to zero. Lift the cluster into a small ball in \(\mathbb R^r\). Differences of lifted points transform by the linear parts under the stabilizer, since both sides are small and agree modulo the lattice. Equip this space with a \(P\)-invariant inner product by averaging.\par
+In odd degree with \(q=2\), the lifts lie on a line. A transitive finite set on the line under distance-preserving permutations contains at most two points, as the pair of extreme points is invariant. Equal fibre sizes force the number of images to divide \(d\), hence it is one. Under local double transitivity the images either coincide or form \(d\) equidistant points. In the latter case the \(d-1\) differences from one chosen point have Gram matrix with diagonal \(\ell^2\) and off-diagonal \(\ell^2/2\) for a common distance \(\ell>0\). Its rank is \(d-1\), impossible here.\par
+Thus the edges at every vertex have a common image. Connectivity makes the map constant, contradicting the vanishing covering radius. This proves the upper bounds.\par
+\section*{Examples and an expansion conjecture}
+Set \(k=d-1\), let \(m\ge2\), and take two copies \(A_z,B_z\) of \(\mathbb Z_m^k\), joining \(A_z\) to \(B_{z+s}\) for \(s\in\{0,e_1,\ldots,e_k\}\). Translations and the interchange \(A_z\leftrightarrow B_{-z}\) give vertex transitivity. Coordinate permutations act on the neighbours of \(A_0\). To exchange \(0,e_j\), use the linear involution \(L(e_j)=-e_j\), \(L(e_i)=e_i-e_j\) for \(i\ne j\) on the first part, and \(z\mapsto Lz+e_j\) on the second. The whole symmetric group acts locally, giving transitivity on oriented paths of length two.\par
+Each pair of steps can change a chosen coordinate by at most one, and any single unit coordinate change is possible in two steps. Thus the graph is connected and its diameter \(D\) satisfies\par
+\[ 2\lfloor m/2\rfloor\le D\le 2k\lfloor m/2\rfloor+1. \]
+Since the order is \(2m^k\), this proves sharpness.\par
+Elvey Price, Surani and Zhou, {The Isoperimetric Number of the Incidence Graph of PG(n,q), p. 3}\src{3}, attribute to Babai and Szegedy the conjecture that all finite 2-arc-transitive graphs have vertex-isoperimetric number at least \(c/\sqrt D\) for some absolute \(c>0\). We address the statement printed there. The precise wording of the earlier conjecture has not been independently established.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem 2.} Even for cubic 2-arc-transitive graphs, no such positive constant exists.\par
+Use \(k=2\) and take all vertices of both parts whose first coordinate belongs to \(\{0,\ldots,s-1\}\), where \(s=\lfloor m/2\rfloor\). This set has size \(2ms\), at most half the order. Its external vertex boundary consists of the \(B\)-vertices at coordinate \(s\) and the \(A\)-vertices at coordinate \(m-1\), of total size \(2m\). Hence the minimum external boundary ratio times \(\sqrt D\) is at most \(\sqrt{4s+1}/s\), tending to zero. This is consistent with the proved inverse-diameter lower bound of {Babai and Szegedy}\src{4}.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://dwest.web.illinois.edu/regs/maxdiam.html}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://arxiv.org/pdf/1203.5624}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[3]}}\url{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v25i3p20/pdf/#page=3}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[4]}}\url{https://doi.org/10.1017/S0963548300000031}\par
+\endgroup
+\end{document}

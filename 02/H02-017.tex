@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H02-017}
+\hypersetup{pdftitle={Harmonious labellings of an even cycle and a disjoint three-vertex path}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Harmonious labellings of an even cycle and a disjoint three-vertex path}{We construct harmonious labellings for the disjoint union of every even cycle and a three-vertex path. Alternating between two halves of an ordered label set gives a sequence of edge sums with controlled gaps. The two path edges supply the missing residues.}
+\section*{The labelling convention}
+For a graph with \(M\) edges and \(M+1\) vertices, a harmonious labelling here uses every element of \(\mathbb Z_M\) once and one of them a second time, with the sums at the ends of the edges all distinct modulo \(M\). We follow Definition 2.4 of Ng, Alwie, Marjadi and Sugeng, {Harmonious labeling of the union of m-cycle and n-path graph}\src{1}. They treated odd cycles and even lengths through 18 for the three-vertex path and conjectured the remaining even cases. The convention allows the two equal labels to be adjacent.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} For every \(k\ge2\), the graph \(C_{2k}\sqcup P_3\) has a harmonious labelling.\par
+Put \(M=2k+2\). For the first three cases remove two labels from \(0,\ldots,M-1\) and list the remaining ones in increasing order \(a_0,\ldots,a_{2k-1}\). Start with the cyclic order\par
+\[ a_0,a_k,a_1,a_{k+1},\ldots,a_{k-1},a_{2k-1}. \]
+The sums before closing alternate between \(E_i=a_i+a_{k+i}\) and \(B_i=a_{k+i}+a_{i+1}\), ending at \(E_{k-1}\). Since \(B_i-E_i=a_{i+1}-a_i\) and \(E_{i+1}-B_i=a_{k+i+1}-a_{k+i}\), the jumps in the sums can be read off from the omitted labels. Intervals below are inclusive.\par
+\section*{Two cases with the original order}
+\textbf{Case \(k=2t\).} Remove \(t,t+1\). The lower half increases by three across this gap, while the upper half is consecutive. The internal sums occupy\par
+\[ [2t+2,4t]\ \cup\ [4t+3,6t+2]. \]
+Modulo \(4t+2\) the second interval becomes \([1,2t]\). Closing contributes \(4t+1\). The path \((t+1,t,3t+2)\) supplies the missing sums \(2t+1,0\) and repeats just \(3t+2\).\par
+\textbf{Case \(k=6t-1\), \(t\ge1\).} Remove \(t,3t\). Now \(M=12t\) and the upper half is \(a_{k+i}=k+i+2\). The sums run from \(6t+1\) to \(18t-1\), skipping \(8t\) and \(12t-1\) immediately after \(E_{t-1}\) and \(E_{3t-2}\). This interval has length less than \(M\). Closing supplies \(12t-1\) and the path \((t,5t,3t)\) gives \(6t,8t\), repeating only \(5t\).\par
+\section*{A transposition}
+\textbf{Case \(k=6t+3\), \(t\ge1\).} Remove \(1,10t+7\), with \(M=12t+8\). The internal sums increase from \(k+1\) to \(3k+1\). The lower gap skips \(k+2\) after \(E_0\), and the upper gap skips \(14t+11\) after \(B_{4t+2}\). Thus the missing residues are \(k,k+2,2t+3\). At present the closing sum \(M-1\) duplicates an internal sum.\par
+In the alternating order starting at \(a_{3t+1}\), the four consecutive labels are\par
+\[ 3t+2,\quad 9t+5,\quad 3t+3,\quad 9t+6. \]
+Swap the middle two. The three sums \(M-1,M,M+1\) become \(k+2,M,18t+11\), the last congruent to \(k\). The closing edge now supplies the unique \(M-1\). The path \((10t+7,2t+2,1)\) supplies \(1,2t+3\) and repeats only its middle label.\par
+For \(k=3\) use the cycle \((1,4,3,6,5,7)\) and path \((2,0,6)\). Their edge sums are \(5,7,1,3,4,0\) and \(2,6\) modulo eight.\par
+\section*{Splitting a vertex}
+\textbf{Case \(k=6t+1\), \(t\ge1\).} Put \(M=12t+4\). This time remove \(2t,4t+1,M-1\). Write the remaining labels as \(a_0<\cdots<a_{12t}\), and form the shorter cycle\par
+\[ a_0,a_{6t+1},a_1,a_{6t+2},\ldots,a_{6t-1},a_{12t},a_{6t}. \]
+The internal sums increase from \(6t+3\) to \(18t+4\). The two jumps in the lower half after indices \(2t-1,4t-1\) skip \(10t+2,14t+3\). Closing supplies \(6t+2\), leaving \(2t-1,6t+1,10t+2\) modulo \(M\).\par
+Replace the vertex labelled \(5t+1\) by two consecutive vertices with that same label. This adds just the sum \(10t+2\) and restores the required cycle length. Use \((4t+1,2t,M-1)\) for the path, supplying \(6t+1,2t-1\). These cases exhaust \(k\), with each construction requiring only linear time.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://iopscience.iop.org/article/10.1088/1742-6596/1725/1/012088/pdf#page=9}\par
+\endgroup
+\end{document}

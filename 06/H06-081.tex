@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H06-081}
+\hypersetup{pdftitle={Seven exact packing numbers of the infinite ladder}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Seven exact packing numbers of the infinite ladder}{We close seven intervals in the table of Korže and Vesel. Periodic witnesses provide upper bounds. Lower bounds use a joint density estimate for four colours and two finite acyclicity checks in addition to the individual density bounds.}
+\section*{The entries}
+On the ladder \(\mathbb Z\square P_2\), two vertices of colour \(i\) must be at distance strictly greater than \(s_i=d+\lfloor(i-1)/r\rfloor\), with colours numbered from one. In the notation of D. Korže and A. Vesel, {(d,n)-packing colorings of infinite lattices, Table 6}\src{1}, we write \(r\) for their second parameter. The seven exact minima \(k\) and the periods \(L\) of the upper certificates are\par
+\[ \begin{array}{c|rrrrrrr} (d,r)&(5,3)&(5,4)&(5,5)&(5,6)&(6,4)&(6,5)&(6,6)\\ k&14&13&12&11&15&15&14\\ L&84&100&60&50&498&216&84 \end{array} \]
+This is a computer-assisted result. The accompanying Stage 06 A81 archive contains the seven matrices named witness\textsubscript{d}\textsubscript{r}\textsubscript{k}.txt with the indicated integers substituted. Read the two rows after the header and repeat periodically. For distinct cells \((x,y),(z,w)\) of colour \(i\) check\par
+\[ \min\{|x-z|,L-|x-z|\}+|y-w|>s_i . \]
+These checks pass, as does \(L>\max_i s_i\), which covers different copies of the same cell. The independent checker verify2.py also verifies the lower-bound counts below.\par
+\section*{Densities}
+Successive columns occupied by colour \(i\) differ by at least \(s_i\). Thus a palette of size \(k-1\) needs \(\sum_{i<k}1/s_i\ge2\) by counting occupied cells over arbitrarily long intervals. Substitution gives strict failure at \((5,5),(5,6),(6,4),(6,6)\).\par
+For \((5,3)\) divide the first twelve colours into three groups each with thresholds \(5,6,7,8\). We show that one group occupies at most 535 cells in any 850 consecutive columns. Temporarily blank all other colours. Before each column store for every colour the distance \(t\) to its latest column and the row \(y\) of that occurrence. Replace records with \(t>s_i\), including absent colours, by \((s_i+1,0)\). One record suffices since an earlier occurrence is at least \(s_i\) columns further away.\par
+\Needspace{9\baselineskip}
+Starting with all records absent, enumerate each possible next column, using a colour or blank independently at each row. A nonblank colour is used at most once and is legal at row \(b\) precisely if \(t+|y-b|>s_i\). Replace its record by \((1,b)\), increment unused distances and truncate as above. Give the transition weight equal to the number of occupied cells. Iterate to exhaustion, retaining 25,013 distinct states and 66,763 transitions. On these finite arrays set \(D_0(v)=0\) and compute\par
+\[ D_{j+1}(v)=\max_{u\to v}\{D_j(u)+w(u,v)\} \]
+with empty maximum minus infinity. At \(j=850\) the largest value is 535. This initialization allows all reachable histories. Splitting long intervals into these windows and a bounded remainder, then including the thirteenth colour, gives a maximum density per column of\par
+\[ 3\cdot535/850+1/9=3059/1530<2 . \]
+\section*{Two acyclicity certificates}
+For the remaining two cases use every colour below \(k\) and forbid blanks. After each transition sort the records lexicographically within each equal-threshold group. This identifies histories differing by renaming colours. Legality and the set of sorted successors are invariant under such renaming. In particular any valid finite strip, begun with empty histories, gives a walk in this quotient.\par
+The following recursion supplies the complete finite test. Begin at the absent record vector. For each new vertex mark it active, generate its set of distinct successors by the two-row rule, and visit each successor. Encountering an active successor signals a cycle. For an already completed successor use its saved height. Mark the vertex complete and record height zero for no successors, otherwise one plus the largest successor height. Count each outgoing set only at its first visit.\par
+\[ \begin{array}{c|r|r|r|r} (d,r)&\text{colours}&\text{states}&\text{arcs}&\text{initial height}\\ (5,4)&12&83311&137175&24\\ (6,5)&14&599739&1046898&37 \end{array} \]
+No active successor occurs. Thus even strips of 25 and 38 columns, respectively, are impossible with those palettes. This excludes infinite colourings and completes the seven lower bounds.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://doi.org/10.1016/j.dam.2017.11.036}\par
+\endgroup
+\end{document}

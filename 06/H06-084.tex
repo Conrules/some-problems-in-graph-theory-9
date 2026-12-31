@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H06-084}
+\hypersetup{pdftitle={The upper perfect domination number and the second level of the polynomial hierarchy}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{The upper perfect domination number and the second level of the polynomial hierarchy}{The upper perfect domination threshold is complete for the second existential level of the polynomial hierarchy, even on connected bipartite graphs of maximum degree four. At the full-order threshold it is coNP-complete. A tree recurrence handles global inclusion-minimality in linear time.}
+\section*{The quantifiers in perfect domination}
+A perfect dominating set \(S\) of a graph \(G\) gives each vertex outside \(S\) exactly one neighbour in \(S\). Put \(\Gamma_p(G)=\max|S|\) over all inclusion-minimal perfect dominating sets. In {Unsolved Algorithmic Problems on Trees, Section 5.3}\src{1}, S. T. Hedetniemi lists the threshold decision as NP-problem 22 and the tree problem as Algorithm 27. The heading in a problem list does not establish membership in NP. An arbitrary proper subset must be excluded in testing minimality. See also {On graphs with no proper perfect dominating set}\src{2}.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} Deciding \(\Gamma_p(G)\ge k\) is \(\Sigma_2^{\mathrm P}\)-complete. For \(k=|V(G)|\) it is coNP-complete. Both hardness results hold on connected bipartite graphs of maximum degree four.\par
+Membership follows by guessing \(S\) and checking for all proper subsets that they fail. At full order \(S=V(G)\) is fixed. We reduce from truth of \(\exists X\ \forall Y\ \neg\psi(X,Y)\), with \(\psi\) a conjunction of clauses of one to three literals. This is the standard second-level problem in {Stockmeyer's polynomial hierarchy}\src{3}. Equivalently, encode failures of the polynomial predicate by a 3-CNF circuit encoding and include all auxiliary bits among \(Y\). Assume \(p=|X|\ge1\) by adding a dummy variable if needed.\par
+\section*{Realizing Boolean checks}
+Use a bipartite graph \(B\) on 0 through 9. The neighbours of vertices 0 through 4, in order, are given by the digit strings\par
+\[ 5679,\quad56,\quad5689,\quad5678,\quad89 . \]
+Only vertex 4 has an external neighbour, called an anchor. Every perfect dominating set contains all of \(B\). The finite test is as follows. For each external bit \(b=0,1\), enumerate the 1024 binary vectors \(x\). Accept when every \(i\) with \(x_i=0\) satisfies \(\sum_{j\sim_B i}x_j+b\mathbf1_{\{i=4\}}=1\). For either bit the only accepted vector is all ones. The accompanying verification script repeats this check.\par
+Attach a fresh \(B\) to every anchor. A zero anchor therefore requires every neighbour outside its copy to be zero. Two adjacent anchors must agree. For each logical bit use one anchor port per occurrence, connecting consecutive ports in a chain with a single extra anchor between them. Every such chain has a common bit. Repeated occurrences in a single check use distinct ports.\par
+A check vertex is adjacent to the listed ports, between two and four in number. If it is selected, all its ports must be selected. If unselected, exactly one port must be selected. Hence the legal patterns are all ones or exactly one one. The check value is the AND of its input bits. In particular a check of two ports imposes their OR. These rules are sufficient as well as necessary because a zero anchor has its unique selected neighbour in its attached copy. Inclusion between legal sets is precisely coordinatewise order on logical bits, since the check values are monotone.\par
+\section*{The reduction}
+Use control bits \(T,U\). A check on \(T,T,a_i,b_i\) for each existential variable makes the storage pair \((a_i,b_i)\) either both selected when \(T=1\), or complementary when \(T=0\). In the latter case \(a_i=0\) means true.\par
+Introduce a test pair for each variable, with bits \(p_i,q_i\) representing its positive and negative literals. All test bits, including the auxiliary bits below, come with a complementary partner. For each pair \(v,v'\) put a check on \(U,U,v,v'\). At \(U=1\) all test bits are selected. At \(U=0\) partners are complementary.\par
+For each clause introduce a selector \(w_j\) and a slack bit \(h_j\) for each position \(j\), with their partners as above. Put a check on one \(U\) and all selectors of the clause. Also put a check on \(U,w_j,\bar L_j,h_j\) for each position, with \(\bar L_j\) the test bit for the opposite literal. When \(U=1\) all these checks are selected. When \(U=0\) each list after the control must have exactly one selected bit. Thus the chosen position is true, and every satisfying assignment extends by selecting a true position and filling the slack bits. Finally impose two checks of size two per existential variable, on \(a_i,p_i\) and \(b_i,q_i\). When both controls vanish, these force the test assignment to agree with storage.\par
+All ports can be placed on one side and checks and intervening anchors on the other, reversing each copy of \(B\) as required. The degree bound is four because a port has at most two chain neighbours, one check and one private attachment. The two control systems are linked through a storage pair and the corresponding test pair. Every other part attaches to a control system. The graph is connected, simple and of linear size.\par
+\section*{Inclusion and the threshold}
+If both controls are one, the entire graph is selected, and turning off \(T\) with arbitrary legal storage gives a proper subset. If \(T=1,U=0\), retain the test assignment and turn off \(T\), keeping the unique storage choice consistent with the test. Again there is a proper subset.\par
+At \(T=0,U=1\) there is one set \(S_X\) per stored assignment. They all have the same computable size \(k\). Indeed each storage bit has two occurrences and therefore three anchors. Exactly one bit per pair is used, exactly one of its two linking checks is selected, and all remaining contributions are fixed. Compute \(k\) by constructing any such set.\par
+In a subset of \(S_X\), storage cannot change because each pair must retain one chosen bit. Keeping \(U=1\) leaves the whole set unchanged. Turning off \(U\) is possible precisely when some \(Y\) satisfies \(\psi(X,Y)\). In that case every selected bit was available in \(S_X\), and the AND rule ensures inclusion also for checks. Every legal set with both controls zero arises this way and has size strictly below \(k\). Thus there is an inclusion-minimal set of size at least \(k\) exactly when the input sentence is true.\par
+For the full-order threshold use the \(U\) and test subsystem alone for an ordinary 3-CNF instance. The all-ones choice is unique at \(U=1\), and a proper set exists precisely when \(U=0\) is feasible, that is, when the formula is satisfiable. This proves coNP-hardness.\par
+\section*{Tree optimization}
+Root a tree and allow vertex weights. For each subtree retain a maximum main weight for each state \((a,x,Q)\). The bits \(a,x\) mark the parent and current vertex in a main perfect dominating set. The profile \(Q\) records \textbf{all} feasible triples \((b,y,e)\) for contained sets, where \(b\le a,y\le x\) mark those two vertices and \(e\) indicates strict deletion somewhere inside the subtree. In both sets test the domination requirements only inside the subtree, treating the parent bit as given.\par
+To combine children keep the number \(C\) of selected main children capped at two. For each \(y\le x\) maintain the set of attainable pairs \((c,e)\) for contained assignments on the processed children, with \(c\) the capped selected-child count. Start at \(\{(0,0)\}\). On adjoining a child with state \((x,x',Q')\), increase \(C\) by \(x'\) with truncation. For each \(y\), combine every old pair with every \((y,y',e')\in Q'\) by adding \(y'\) to \(c\) with truncation and taking \(e\lor e'\). Add the child's main weight and maximize only between identical aggregate states.\par
+Require \(x=1\) or \(a+C=1\). For each \(b\le a\) and retained \((c,e)\) at \(y\), insert \((b,y,e\lor[x\ne y])\) into \(Q\) exactly when \(y=1\) or \(b+c=1\). Add the vertex weight if selected. Independence of child subtrees conditional on the two root bits proves the recurrence by induction. At the root take \(a=0\) and exclude any profile admitting deletion. Each set of flags has bounded size, so the number of arithmetic operations is linear.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://doi.org/10.1080/09728600.2006.12088803}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://journals.math.tku.edu.tw/index.php/TKJM/article/download/975/852/3974}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[3]}}\url{https://doi.org/10.1016/0304-3975%2876%2990061-X}\par
+\endgroup
+\end{document}

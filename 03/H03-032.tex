@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H03-032}
+\hypersetup{pdftitle={Vertex-magic total labellings of a clique and a disjoint path of equal order}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Vertex-magic total labellings of a clique and a disjoint path of equal order}{The disjoint union of a clique and a path on the same number of vertices in each component admits no E-super vertex-magic labelling. Dropping the E-super condition permits exactly orders four and five for each component.}
+\section*{Scope of the conjecture}
+Let \(G_m=K_m\sqcup P_m\), where each component has \(m\) vertices. In {A Dynamic Survey of Graph Labeling, 29th edition, p. 198}\src{1}, J. A. Gallian attributes to G. Marimuthu and G. Kumar the conjecture that \(G_m\) is E-super vertex magic for \(m=8t+2\). We disprove the statement as printed in the survey. We could not independently check its wording in the full text of {Solution to some open problems on E-super vertex magic labeling of disconnected graphs}\src{2}, so we make no claim of an error in that paper.\par
+A vertex-magic total labelling of a graph of order \(p\) and size \(q\) assigns \(1,\ldots,p+q\) bijectively to its vertices and edges. The label of each vertex plus the labels of its incident edges must be a common value \(M\). In the E-super case the edges receive \(1,\ldots,q\).\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} No \(G_m\) with \(m\ge1\) has an E-super vertex-magic labelling. An ordinary vertex-magic total labelling exists exactly for \(m=4,5\).\par
+\section*{A bound from the endpoints}
+On summing vertex weights one counts each edge twice. Since the edge labels have sum at least \(q(q+1)/2\), one obtains\par
+\[ M\ge M_E=q+(p+1)/2+q(q+1)/p, \]
+with equality in the E-super case. Here \(p=2m\) and \(q=(m-1)(m+2)/2\). A path endpoint has E-super weight at most \(p+2q\), whereas\par
+\[ M_E-(p+2q)=(m-1)(m+2)(m-3)/8-m+1/2>0 \]
+for \(m\ge5\), since the product divided by eight is at least \(7(m-3)/2\). In particular \(m=10\) requires 213 but an endpoint permits at most 128. At \(m=3,4\) the required values \(27/2,99/4\) are nonintegral. For \(m=1,2\), even the ordinary condition fails because two isolated vertices or the endpoints of an isolated edge must have equal labels.\par
+In the ordinary case the two endpoints and their incident edges are four distinct objects for \(m\ge3\). Summing their four labels gives \(2M\le4(p+q)-6\). But\par
+\[ M_E-2(p+q)+3=(m-1)(m+2)(m-3)/8-3m+7/2 \]
+is \(1/2\) at \(m=6\) and increasing thereafter, since eight times the forward difference is \(3m^2-m-30\).\par
+\section*{The three small ordinary cases}
+For \(m=3\) the test below uses only five-element subsets \(E\) of \(\{1,\ldots,11\}\). For each with \(66+\sum E\) divisible by six set \(M=(66+\sum E)/6\). For each unordered pair \(x,y\) from \(E\) let \(a,b,c\) be its remaining elements. The necessary vertex labels are\par
+\[ M-a-b,\ M-a-c,\ M-b-c,\ M-x,\ M-x-y,\ M-y. \]
+Count a success if the set of these six values equals \(\{1,\ldots,11\}\setminus E\). This checks 760 pairs with zero successes. Permuting triangle edges or reversing the path only permutes the displayed values. The finite check is reproduced in verify1.py.\par
+For \(m=4,5\) list clique vertices first, then path vertices in path order. Give clique edges in lexicographic order of endpoint indices, then path edges in path order. The following two lists per case give vertex labels and edge labels, respectively.\par
+\[ \begin{array}{cl} m=4 & 7,9,10,16,12,1,4,15\\     & 13,6,3,5,2,8,17,11,14\\[ 2pt] m=5 & 13,14,18,19,22,20,9,16,6,23\\     & 7,2,10,12,15,3,5,8,1,4,24,11,17,21 \end{array} \]
+Direct addition gives common weights 29 and 44.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://www.combinatorics.org/files/Surveys/ds6/ds6v29-2026.pdf#page=198}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://doi.org/10.1016/j.amc.2015.06.096}\par
+\endgroup
+\end{document}

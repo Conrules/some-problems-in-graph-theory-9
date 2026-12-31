@@ -1,0 +1,83 @@
+\documentclass[10pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H01-006}
+\hypersetup{pdftitle={Minimum degree and the ratio of arboricity to thickness}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\linespread{1.04}\selectfont\setlength{\parskip}{2pt plus .5pt}\setlength{\textheight}{705pt}\titlespacing*{\section}{0pt}{9pt}{3pt}
+\papertitle{Minimum degree and the ratio of arboricity to thickness}{Two regular families disprove the proposed minimum-degree bounds on the ratio of arboricity to thickness. At degree ratio one half the obstruction occurs at inverse-linear scale. At two thirds there is a constant gap, which persists below the three-quarters threshold.}
+\section*{The two proposed bounds}
+Write \(a(G)\) for the least number of forests covering the edges of a finite simple graph and \(\theta(G)\) for the corresponding minimum using planar graphs. For a graph with edges put \(r(G)=a(G)/\theta(G)\). On the {Arboricity Ratio problem page}\src{1}, D. West asks whether minimum degree at least \(n/2\) forces \(r\ge 2-o(1/n)\), and whether minimum degree at least \(2n/3\) forces \(r\ge 3-o(1/n)\).\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} Both bounds fail. At the second threshold there are regular examples with \(\limsup r\le8/3\). More generally, for every fixed \(1/2\le\rho<3/4\) there is a sequence with \(\delta\ge \rho n\) and \(\limsup r\le4\rho\).\par
+For a graph of maximum degree \(d\), each subgraph with \(h\ge2\) vertices and \(e\) edges satisfies\par
+\[ \frac{e}{h-1}\le\min\left\{\frac h2,\frac{dh}{2(h-1)}\right\}  \le\frac{d+1}{2}. \]
+Use the first bound for \(h\le d+1\) and the second otherwise. Thus {Nash-Williams' theorem}\src{2} gives \(a\le\lceil(d+1)/2\rceil\).\par
+\section*{The half-degree example}
+Take \(G=K_{4s,4s}\) with \(n=8s\). Each planar layer contains at most \(2n-4=16s-4\) edges by bipartiteness. Since \(s\) such layers do not hold all \(16s^2\) edges,\par
+\[ r(G)\le\frac{2s+1}{s+1}=2-\frac1{s+1}. \]
+This is also immediate from the classical values recorded on the problem page. The distinction between \(o(1/n)\) and \(O(1/n)\) is essential here. The example refutes only the former of these two claims.\par
+\section*{An obstruction of constant size}
+Take two sets of \(6s\) vertices each. Include every cross edge, and inside each set join cyclically numbered vertices at cyclic distances one through \(s\). The graph is regular of degree \(8s\). Its \(48s^2\) edges give \(a\ge\lceil48s^2/(12s-1)\rceil=4s+1\), matching the upper bound.\par
+Inside any planar layer the cross edges alone form a planar bipartite graph. There are at most \(24s-4\) of them. Consequently\par
+\[ r(G)\le \frac{(4s+1)(24s-4)}{36s^2}  \longrightarrow\frac83. \]
+Even replacing the error in the second question by \(o(1)\) cannot give a valid statement.\par
+For the general assertion let \(n=12s\) and keep all cross edges. Inside each part use cyclic distances up to \(\lceil(\rho-1/2)n/2\rceil\), which is less than half the part size for large \(s\). The degree lies in \([\rho n,\rho n+2)\). The same bounds give \(a\le\rho n/2+O(1)\) and \(\theta\ge n/8\). This proves the assertion, leaving open the optimal lower bound as a function of the degree ratio.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://dwest.web.illinois.edu/regs/arbrat.html}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://doi.org/10.1112/jlms/s1-39.1.12}\par
+\endgroup
+\end{document}

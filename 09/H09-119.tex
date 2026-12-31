@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H09-119}
+\hypersetup{pdftitle={Upper irredundance in products of balanced complete multipartite graphs}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Upper irredundance in products of balanced complete multipartite graphs}{A multilinear rank bound accounts for isolated members of an irredundant set. Combined with rational clique covers and a private-neighbour obstruction, this settles the 37 exceptional products left by Alon and Defant.}
+\section*{The exceptional products}
+Write \(K[u,t]\) for the complete \(t\)-partite graph with \(u\) vertices in each part. In a direct product, vertices are adjacent exactly when they are adjacent in every coordinate. An irredundant set \(S\) has, for each \(a\in S\), a private vertex \(p\) with \(N[p]\cap S=\{a\}\). The largest size of such a set is \(\operatorname{IR}\). Every maximum independent set is a minimal dominating set and every minimal dominating set is irredundant. Thus the upper domination number \(\Gamma\) lies between \(\alpha\) and \(\operatorname{IR}\).\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} For integers \(u_i\ge1,t_i\ge2\), let \(G=\prod_{i=1}^d K[u_i,t_i]\), \(U=\prod_i u_i\), \(T=\prod_i t_i\) and \(m=\min_i t_i\). Then\par
+\[ \operatorname{IR}(G)=\Gamma(G)=\alpha(G)=UT/m. \]
+This is the balanced case of the question of Defant and Iyer in its stronger {irredundance form due to Burcroff}\src{1}. {Alon and Defant, Isoperimetry, stability, and irredundance in direct products, Theorem 1.2 and Section 3}\src{2}, proved the theorem outside a list of 37 products. We treat that list. The method refines their multilinear bound by deducting the rank used by isolated members of \(S\). A finite rational calculation then leaves only three equality cases. The argument does not cover arbitrary unbalanced factors.\par
+Contract the independent twin classes to \(Q=\prod_i K_{t_i}\) with symbols \(0,\ldots,t_i-1\). Every tuple represents \(U\) twins. A fibre of a coordinate of size \(m\) gives an independent set of size \(UT/m\). Conversely choose \(m\) distinct symbols in random order independently in each coordinate. Taking the \(j\)-th symbol in each coordinate and one uniformly random twin gives the \(j\)-th vertex of a clique. Each vertex is sampled with probability \(m/(UT)\), proving the opposite inequality by expectation.\par
+\section*{Two restrictions on the isolated members}
+Suppose \(S\) is irredundant and contains an edge. Call a member social if it has a neighbour in \(S\), and lonely otherwise. A social member needs a private neighbour outside \(S\). No twin of that member can belong to \(S\), since it would be adjacent to the same witness. Let \(s\ge2\) count social vertices and \(L\) be the set of tuples representing lonely vertices. Then \(|S|\le U|L|+s\). Permute symbols independently to give the endpoints of an edge in \(S\) the tuples \(0^d,1^d\). Thus \(L\) is independent in the induced graph\par
+\[ C=\{x\in V(Q):\text{ both 0 and 1 occur in }x\}. \]
+\textbf{Rank bound.} Write \(r(L)\) for the rational rank of the vectors \(e(x)=(\prod_{i\in A}x_i)_{A\subseteq[d]}\) for \(x\in L\). Then\par
+\[ s+r(L)\le 2^d. \]
+Indeed for each social member \(a\) take the tuple \(z_a\) of a private neighbour. The multilinear polynomial \(\prod_i(X_i-z_{a,i})\) vanishes on \(L\) and on every other social tuple, but has nonzero value at the tuple of \(a\). The resulting \(s\) polynomials are independent in the kernel of evaluation on \(L\).\par
+\textbf{Capacity bound.} For a down-set \(\mathcal I\subseteq 2^{[d]}\) define\par
+\[ w(\mathcal I)=\sum_{A\in\mathcal I}\prod_{i\in A}(t_i-1),\qquad  B(r)=\max_{|\mathcal I|=r} w(\mathcal I). \]
+Then \(|L|\le B(r(L))\), even without independence.\par
+To prove this, compress each fibre parallel to one coordinate by replacing its \(h\) symbols by \(0,\ldots,h-1\). Write its evaluation rows as \((1,c)\otimes a\) for a fixed evaluation vector \(a\) on the remaining coordinates. All fibres with \(h\ge2\) together span \(\mathbb Q^2\otimes W\), where \(W\) is the span of their vectors \(a\), both before and after compression. Modulo this space the singleton rows have rank at least the dimension of the span of their images \(\bar a\) modulo \(W\), by projection on the first component. After compression their rank equals that dimension. Hence rank never increases.\par
+Each effective compression decreases the sum of coordinates. In the final down-set \(D\) the binary tuples \(1_A\in D\) form an ideal of supports \(\mathcal I\). Their evaluation vectors belong to the tensor product basis from the two rows \((1,0),(1,1)\) in each coordinate. Hence \(|\mathcal I|\le r(L)\). Every tuple in \(D\) has support in \(\mathcal I\), and the number with a given support is at most its weight. Enlarge the ideal by minimal missing sets to size \(r(L)\). This gives \(|L|=|D|\le B(r(L))\) and also proves monotonicity of \(B\).\par
+\section*{Finite certificates}
+The 37 entries in the cited list reduce to 34 pairs \((t,U)\) because different placements of twin multiplicities with the same product give the same graph. In the following list each digit is a part count, with A denoting ten. All strings occur with \(U=1\).\par
+\displaylineitem{\ttfamily\footnotesize 3333 4333 4433 4443 5333 5433 5443 5533 6333 6433 6443 6533}
+\displaylineitem{\ttfamily\footnotesize 7333 7433 8333 8433 9333 A333}
+\displaylineitem{\ttfamily\footnotesize 33333 43333 44333 44433 53333 54333 63333 73333}
+\displaylineitem{\ttfamily\footnotesize 333333 433333}
+Take also \(U=2\) for 3333, 4333, 4433, 5333 and 33333, and \(U=3\) for 3333. The three duplicated entries at \(U=2\) are 4333, 4433 and 5333.\par
+First, enumerate the Boolean ideals. Splitting on the last coordinate gives two ideals \(\mathcal I_1\subseteq\mathcal I_0\) on \(d-1\) symbols. Add the sizes and take weights \(w_0+(t_d-1)w_1\), retaining the maximum for each size. The dimension-zero ideals are the empty family and the family containing the empty set. The numbers enumerated in dimensions four, five and six are 168, 7581 and 7828354.\par
+Second, take orbits in \(C\) under permutations of equal-sized coordinates and independent permutations of symbols other than 0 and 1. An orbit key consists, for each distinct part count in increasing order, of the sorted list of its entries with all symbols above 1 replaced by 2. Number the distinct keys lexicographically starting at zero. The type of a clique is the sorted multiset of its orbit numbers.\par
+The accompanying Stage 09 A119 file lp\_certs.json gives positive rational weights \(w_J\) for clique types \(J\). The following is a complete procedure for checking these data.\par
+\entry{Form \(C\) directly. Test pairs for coordinatewise disagreement. Enumerate singletons, adjacent pairs and their common-neighbour triples. Verify that every listed type occurs.}
+\entry{For each orbit \(O\) check \(\sum_J w_J c_{J,O}\ge |O|\), where \(c_{J,O}\) is its multiplicity in \(J\). Put \(W=\sum_J w_J\). Distribute each weight uniformly over all cliques of that type. Symmetry makes coverage constant within an orbit, so every vertex has coverage at least one. An independent set meets each clique at most once, giving \(|L|\le W\).}
+\entry{For every \(2\le s\le 2^d\), retain the integers \(\ell\) satisfying}
+\[ 0\le\ell\le\min(\lfloor W\rfloor,B(2^d-s)),\qquad U\ell+s>UT/m. \]
+The check leaves only \(t=(3,\ldots,3)\), \(U=1\), in dimensions four through six. The respective pairs \((s,\ell)\) are \((9,19),(17,65),(33,211)\), with \(\ell=W\) in each case.\par
+Equality requires each positively weighted clique to meet \(L\) exactly once. Start with every vertex available and every such clique unhit. Pick an unhit clique with the fewest available members. Branch over these members, choosing one, removing it and its neighbours from availability, and marking every incident clique hit. An empty choice fails. When no clique remains unhit no available vertices remain, since all vertices were covered. Retain solutions of size \(\ell\). This exhaustive rule yields respectively 8, 10 and 12 sets, exactly the sets\par
+\[ C\cap\{x:x_j=b\},\quad 1\le j\le d,\quad b\in\{0,1\}. \]
+The independent verifier verify3.py recomputes the capacity tables, checks the rational weights and compares the full solution sets. Neither the optimization software that produced the weights nor any floating-point test is needed.\par
+\section*{Private neighbours at equality}
+By symmetry take \(L=C\cap\{x_j=0\}\). Then \(|L|=3^{d-1}-2^{d-1}\) and \(s=2^{d-1}+1\). In the fibre \(x_j=0\), at most \(2^{d-1}-1\) vertices remain available as private neighbours after excluding \(L\) and \(0^d\).\par
+Outside this fibre a tuple with any other coordinate different from 1 has a neighbour in \(L\). Set that coordinate of the neighbour to 1, coordinate \(j\) to 0 and avoid the original entries everywhere else. Only two outside tuples escape this test. One is \(1^d\), already in \(S\). Thus at most \(2^{d-1}\) distinct private neighbours are available for \(s\) social vertices. This contradiction finishes the exceptional list and the proof.\par
+\par\Needspace{22\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://arxiv.org/abs/1809.04769}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://arxiv.org/pdf/1904.02595#page=6}\par
+\endgroup
+\end{document}

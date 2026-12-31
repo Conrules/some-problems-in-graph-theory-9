@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H10-125}
+\hypersetup{pdftitle={The Boolean two-hop spanner exponent is one half of log base two of five}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{The Boolean two-hop spanner exponent is one half of log base two of five}{We evaluate a rank minimax expression for transitive-closure spanners of the Boolean lattice. A cross-entropy bound certifies the global maximum and corrects the numerical approximation in the earlier analysis.}
+\section*{The numerical issue}
+Let \(S(n)\) be the least number of strict inclusion arcs on the subsets of \([n]\) giving a path of at most two arcs between every strictly comparable pair in increasing order. We prove\par
+\[ \log_2 S(n)=\tfrac12 n\log_2 5+O(\log(n+1)). \]
+A. Bhattacharyya, E. Grigorescu, M. Jha, K. Jung, S. Raskhodnikova and D. P. Woodruff, {Lower Bounds for Local Monotonicity Reconstruction from Transitive-Closure Spanners, Theorem 1.9 and Lemma 5.3}\src{1}, report \(c\approx1.1620\). The correct value is \(1.1609640474\ldots\). This correction concerns the numerical evaluation. The rank method goes back to the {2009 report}\src{2}.\par
+\section*{Reduction to three ranks}
+For \(a<b\) and \(a\le c\le b\), write \(D=\binom{b-a}{c-a}\) and\par
+\[ U=\binom na\binom{n-a}{c-a}/D,\quad V=\binom nb\binom bc/D,\quad W_{ab}=\min_c\max(U,V). \]
+Choose a minimizing rank for each pair. Sample its sets independently with probability \(\min(1,10(n+1)/D)\), joining each sampled set to all its rank \(a\) subsets and rank \(b\) supersets in increasing order, omitting loops. Each interval has \(D\) candidates. The union bound over at most \(3^n\) intervals gives failure probability below one half. Expected size is at most \(20(n+1)\sum W_{ab}\), so twice this bound suffices.\par
+Conversely there are \(T=\binom na\binom{n-a}{b-a}\) endpoint pairs. If \(E_{ij}\) counts selected arcs between ranks, an interior rank \(c\) covers at most\par
+\[ \min\{E_{ac}\tbinom{n-c}{b-c},E_{cb}\tbinom ca\}/T  =\min(E_{ac}/U,E_{cb}/V) \]
+of the pairs as a fraction. This is at most \((E_{ac}+E_{cb})/W_{ab}\). Direct arcs contribute \(E_{ab}/T\le E_{ab}/W_{ab}\) by taking \(c=a\). The arc sets are disjoint, so \(S(n)\ge\max W_{ab}\).\par
+\Needspace{9\baselineskip}
+\section*{A continuous certificate}
+Use natural logarithms, \(f(u)=u\log u\), \(f(0)=0\), \(h(u,v)=f(u)-f(v)-f(u-v)\), \(H(v)=h(1,v)\). Put \(x=a/n,\ y=1-b/n,\ z=1-x-y,\ t=(c-a)/n\). Up to \(O(\log(n+1)/n)\), the normalized logarithms of \(U,V\) are\par
+\[ A=H(x)+h(z+y,t)-h(z,t),\quad B=H(y)+h(z+x,z-t)-h(z,z-t). \]
+The uniform entropy estimate for binomial coefficients gives this error. Rounding \(nt\) to a feasible integer costs the same order by the modulus of continuity of \(f\). In \(t\), both functions are convex, with second derivatives \(1/(z-t)-1/(z+y-t)\) and \(1/t-1/(x+t)\). By convex minimax on the two compact intervals, \(\min_t\max(A,B)=\max_{p\in[0,1]}\min_t(pA+qB)\), where \(q=1-p\).\par
+Set \(C=\log\sqrt5,\ L=\log(5/4)\) and choose \(t=qz\). For ternary entropy \(H_3\),\par
+\[ A=H_3(x,y+pz,qz)-zH(p),\qquad B=H_3(y,x+qz,pz)-zH(p). \]
+Bound the first entropy by cross entropy against \((e^{-C-qL},e^{-C+qL},c(q))\), where \(c(u)=1-2\cosh(uL)/\sqrt5\), and the second using \(p\) in place of \(q\). All entries are positive. In the weighted sum the coefficients of \(x,y\) are each \(C\). The coefficient of \(z\) is\par
+\[ (p^2+q^2)C-pqL-pq\log(c(p)c(q))-H(p). \]
+It is at most \(C\) provided \(H(p)/(pq)\ge-\log((25/4)c(p)c(q))\). Endpoints follow by continuity.\par
+Write \(\delta=p-1/2\). In the expansion\par
+\[ H((1+s)/2)=\log 2-\sum_{j\ge1}s^{2j}/(2j(2j-1)) \]
+the positive summands at \(s=1\) total \(\log2\). Division by \((1-s^2)/4\) therefore gives nonnegative coefficients. Taking \(s=2\delta\) yields \(H(p)/(pq)\ge4\log2+(16\log2-8)\delta^2\ge4\log2+2\delta^2\). On \([0,1]\), \(L<1/4,\ \cosh L=41/40,\ \sinh L=9/40\) give \(c>1/16,\ |c'|<9/160,\ |c''|<41/640\). Thus \(|(\log c)''|<41/40+81/100<2\). Taylor expansion at \(1/2\), where \(c=1/10\), gives the required upper bound \(4\log2+2\delta^2\) on the right.\par
+Finally take \(10\mid n,\ a=2n/5,\ b=3n/5\). The first rank cost increases and the second decreases with \(c\), and they coincide at \(n/2\). Direct substitution gives \(H_3(2/5,1/2,1/10)-(\log2)/5=C\). For other dimensions restrict to a subcube of dimension \(10\lfloor n/10\rfloor\). Increasing paths between its vertices cannot leave it. This completes the matching lower bound.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://cs-people.bu.edu/sofya/pubs/spanners-of-grids-full.pdf#page=21}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://eccc.weizmann.ac.il/report/2009/046/}\par
+\endgroup
+\end{document}

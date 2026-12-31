@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H05-071}
+\hypersetup{pdftitle={Potential Ramsey numbers of matchings against arbitrary graphs}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Potential Ramsey numbers of matchings against arbitrary graphs}{The threshold for a matching against any graph depends only on the matching size, the target order, the number of nonisolated vertices and the vertex cover number. When no realization contains the matching, every complementary realization contains the target at the threshold.}
+\section*{The threshold}
+For a graphic sequence \(d\) of length \(N\), put \(\bar d_i=N-1-d_i\). Write \(r_{\rm pot}(F,H)\) for the least \(N\) such that for every \(d\), either some realization contains \(F\) or some realization of \(\bar d\) contains \(H\). The {REGS 2012 problem of Busch, Ferrara, Hartke and Jacobson}\src{1} asks for matchings and other classes. See their {degree-sequence formulation}\src{2}. We treat arbitrary targets against a matching.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} Let \(m\ge1\). If \(H\) has order \(n\), exactly \(h\) nonisolated vertices and vertex cover number \(\tau\ge1\), then\par
+\[ r_{\rm pot}(mK_2,H)=\max\{n,\ h+m-1,\ 2m+\tau-1\}. \]
+For an edgeless target the answer is \(n\). At or above the threshold, if no realization of \(d\) contains \(mK_2\), then \textbf{every} realization of \(\bar d\) contains \(H\).\par
+A graph consisting of a clique and isolates is determined by its degree sequence, as is its complement. This remains true after any vertex deletions. Use first \(K_{2m-1}\) together with \(\tau-1\) isolates. Its complement has a cover of size \(\tau-1\). Next join a clique of order \(m-1\) to an independent set of order \(h-1\). Its complement has at most \(h-1\) nonisolated vertices. Neither original graph contains a matching of size \(m\). These examples and their induced subgraphs give the last two lower bounds. Empty graphs of orders below \(n\) give the first.\par
+\section*{A certificate from a violated degree inequality}
+Take \(N\) at least the proposed bound. Assume that no realization contains the matching. By Erdős, Kharel, Mezei and Toroczkai, {New Results on Graph Matching from Degree-Preserving Growth, Theorem 3}\src{3}, appending a vertex \(x\) of degree \(2m\) yields a nongraphic sequence. Isolates can be discarded in this test, since they have no incident edges in either sequence. The test is also consistent with the recent {algorithm for realizing a maximum matching}\src{4}.\par
+Since \(2m\le N\) and the total is even, some subset violates the Erdős–Gallai inequality. It contains \(x\), for otherwise adding \(x\) only increases the right hand side. Write it as \(S\cup\{x\}\), let \(k=|S|\), and put\par
+\[ \delta=k(k-1)+\sum_{v\notin S}\min(d_v,k)-\sum_{v\in S}d_v,\qquad  p=|\{v\notin S:d_v>k\}|. \]
+The sums use the original vertices. Then \(\delta\ge0\) and the violated inequality reads \(2m>2k+\delta+p\), so \(k\le m-1\).\par
+For any realization \(G\),\par
+\[ \delta=k(k-1)-2e_G(S)+\sum_{v\notin S}(\min(d_v,k)-d_S(v)). \]
+All terms are nonnegative, and for \(d_v\le k\) the summand equals the degree in \(G-S\). Thus \(G-S\) has at least \(N-k-p-\delta\ge N-2m+k+1\ge\tau\) isolates. Its complement contains at least \(\tau\) universal vertices and has order \(N-k\ge h\). Map a minimum cover of \(H\) to universal vertices and the other nonisolated vertices to arbitrary unused vertices there. Every required edge has been supplied. The remaining \(n-h\) isolates can be placed anywhere unused in the full complement.\par
+For \(H=tK_2\) the result reduces to the {ordinary matching Ramsey number of Cockayne and Lorimer}\src{5}, also immediate from their bound and the degree-determined examples above. For arbitrary targets the thresholds can differ. Take \(H=K_4\vee\overline K_6\) and \(m=6\). The formula gives 15, yet five disjoint triangles on 15 vertices avoid the matching and their complement avoids \(H\). A four-clique uses four different parts and has only three common neighbours.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://dwest.web.illinois.edu/regs/potram.html}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://doi.org/10.1007/s00373-013-1307-y}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[3]}}\url{https://doi.org/10.3390/math12223518}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[4]}}\url{https://arxiv.org/abs/2610.41810}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[5]}}\url{https://doi.org/10.1017/S1446788700029554}\par
+\endgroup
+\end{document}

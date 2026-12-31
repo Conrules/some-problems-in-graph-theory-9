@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H07-100}
+\hypersetup{pdftitle={Vertex-disjoint copies in Ramsey hosts}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Vertex-disjoint copies in Ramsey hosts}{A complete bipartite graph on sixteen vertices arrows a five-vertex target but packs only one copy, although the proposed lower bound is at least two. For each fixed multiplicity the ratio of that bound to the packing number is unbounded.}
+\section*{Disjoint copies in Ramsey hosts}
+Let \(nG\) be the disjoint union of \(n\) copies of \(G\). Write \(F\to (nG,nG)\) if every red-blue colouring of the edges of \(F\) contains a monochromatic \(nG\). Write \(r(nG,nG)\) for the least order of a complete graph with this property and \(\nu_G(F)\) for the largest number of vertex-disjoint copies of \(G\) in the uncoloured host.\par
+In {Ramsey-minimal graphs for multiple copies, Section 2 and p. 194}\src{1}, S. A. Burr, P. Erdős, R. J. Faudree, C. C. Rousseau and R. H. Schelp ask whether\par
+\[ F\to(nG,nG)\quad\Longrightarrow\quad  \nu_G(F)\ge \left\lfloor\frac{r(nG,nG)}{|V(G)|}\right\rfloor . \]
+The final question abbreviates the wording. Section 2 explicitly requires disjoint copies. Counting all possibly overlapping subgraphs leads to a different question, as discussed in {the Memphis problem record}\src{2}. We disprove the packing assertion, leaving the paper's weaker Theorem 5 intact.\par
+\section*{A connected example}
+Take \(G=K_{2,3}\) and \(F=K_{3,13}\). Each vertex on the large side of \(F\) has a pair of neighbours reached in the same colour. Record one such pair and its colour. Among thirteen vertices, three have the same one of the six records. This gives a monochromatic \(G\). The pigeonhole argument is related to the bipartite host construction in {Erdős, Faudree, Rousseau and Schelp, The Size Ramsey Number}\src{3}.\par
+The host with twelve vertices on the large side fails. Use each record twice, assigning the opposite colour to the remaining edge of each column. No pair has three common neighbours in a colour and no column is monochromatic, excluding both possible orientations of the target.\par
+Any copy of \(G\) uses at least two of the three vertices on the small side, so \(\nu_G(F)=1\). To see that the proposed bound is at least two, colour the edges of \(K_9\) on \(\mathbb F_3^2\) red for pairs in a common row or column and blue otherwise. Two vertices have one or two common red neighbours according as they agree in a coordinate or do not. The bijection \((x,y)\mapsto(x+y,x-y)\) interchanges colours. Thus neither colour contains \(G\), giving \(r(G,G)\ge10\).\par
+\Needspace{9\baselineskip}
+\section*{An unbounded discrepancy for each multiplicity}
+\Needspace{3\baselineskip}
+\textbf{Theorem.} Given \(n\ge1\) and any integer \(L\ge2n\), connected complete bipartite graphs \(F,G\) exist with\par
+\[ F\to(nG,nG),\qquad \nu_G(F)=2n-1,\qquad  r(nG,nG)\ge L|V(G)|. \]
+Choose \(a\ge2\) with \(2^a\ge2L\), and let \(b\ge a\) be sufficiently large. Put \(G=K_{a,b}\), \(s=2an-1\) and \(F=K_{s,N}\), where\par
+\[ N=\max\{(2n-1)b,\ 2^s(bn-1)+1\}. \]
+At least \(bn\) columns of any colouring have identical colour vectors. At least \(an\) entries in this vector have the same colour, producing a monochromatic \(K_{an,bn}\) and hence \(nG\). Since the target is connected bipartite, each copy uses at least \(a\) small-side vertices. Exactly \(\lfloor s/a\rfloor=2n-1\) disjoint copies fit.\par
+Let \(M=L(a+b)-1\) and colour the complete graph of order \(M\) independently and uniformly. For a fixed \(a\)-set and colour, its number \(X\) of common neighbours in that colour has distribution \(\operatorname{Bin}(M-a,2^{-a})\). Markov's inequality applied to \(2^X\), followed by a union bound, gives\par
+\[ \Pr(\text{some monochromatic }G)  \le 2\binom Ma (1+2^{-a})^{M-a}2^{-b}  \le 2M^a\exp((M-a)2^{-a}-b\log 2). \]
+The exponent is at most \((1/2-\log 2)b+O(1)\) with \(n,L,a\) fixed. The bound tends to zero. A colouring avoiding \(G\) also avoids \(nG\), which proves the required Ramsey lower bound.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://combinatorica.hu/~p_erdos/1978-38.pdf#page=8}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://probxiv.com/problems/problems-in-graph-theory-from-memphis-24}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[3]}}\url{https://combinatorica.hu/~p_erdos/1978-48.pdf#page=7}\par
+\endgroup
+\end{document}

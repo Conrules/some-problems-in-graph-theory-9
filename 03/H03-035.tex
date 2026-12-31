@@ -1,0 +1,83 @@
+\documentclass[10pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H03-035}
+\hypersetup{pdftitle={A density obstruction to strongly even harmonious star forests}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\linespread{1.04}\selectfont\setlength{\parskip}{2pt plus .5pt}\setlength{\textheight}{705pt}\titlespacing*{\section}{0pt}{9pt}{3pt}
+\papertitle{A density obstruction to strongly even harmonious star forests}{We disprove Conjecture 4.12 of Gallian and Schoenhard. A forest consisting of one three-edge star and at least one two-edge star admits a strongly even harmonious labelling exactly when it has at most four components.}
+\section*{An edge of maximum weight}
+Write \(S_d=K_{1,d}\). In {Even Harmonious Graphs, Conjecture 4.12, p. 44}\src{1}, Joseph A. Gallian and Lori Ann Schoenhard conjecture that a disjoint union of stars is strongly even harmonious whenever one star has more than two edges. For a forest with \(q\) edges this requires distinct labels from \(0,\ldots,2q-1\) on its vertices and ordinary endpoint sums exactly \(2,4,\ldots,2q\). In particular, reducing sums modulo \(2q\) alone does not suffice. The {result on properly even harmonious star forests}\src{2} concerns the modular condition.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} For \(t\ge2\) the forest \(F_t=S_3\sqcup(t-1)S_2\) is strongly even harmonious exactly when \(t\le4\).\par
+Let a star forest have \(t\) components, all with \(d_i\ge2\) edges, and write \(p=q+t\). If \(c_i\) is the centre label in component \(i\), summing the edge weights gives\par
+\[ q(q+1)=\sum_v f(v)+\sum_i(d_i-1)c_i  \ge \sum_v f(v)+\sum_i c_i . \]
+Consider the edge of sum \(2q\), with centre label \(c\) and leaf label \(b\). Any \(p\) distinct nonnegative integers including \(b\) have sum at least \(\binom p2+\max(0,b-p+1)\). The analogous bound for the \(t\) centre labels includes the excess \(\max(0,c-t+1)\). Adding both and using \(b+c=2q\) yields\par
+\[ q(q+1)\ge\binom p2+\binom t2+q-2t+2. \]
+This obstruction holds without imposing any upper bound on the vertex labels.\par
+\section*{The sharp threshold}
+For \(F_t\) we have \(p=3t+1\), \(q=2t+1\). The inequality becomes\par
+\[ 4t^2+6t+2\ge5t^2+t+3,\qquad t^2-5t+1\le0. \]
+All \(t\ge5\) fail. Already \(F_5\), with 16 vertices and 11 edges, has total required weight 132 against a lower bound of 133.\par
+For the other cases write the centre label followed in parentheses by its leaf labels. The following assignments use distinct labels and give all the required even sums.\par
+\[ \begin{array}{cl}  t=2&0(2,4,6),\quad 1(7,9)\\  t=3&0(2,4,6),\quad 3(5,7),\quad 1(11,13)\\  t=4&0(2,4,8),\quad 1(5,13),\quad 3(7,9),\quad 6(10,12) \end{array} \]
+The counterexamples fall outside the sufficient range \(t<d_{\max}/2+2\) of Theorem 4.11 in the cited paper.\par
+More generally, for any sequence of such labellable forests with minimum star size at least two and \(t\to\infty\), every finite subsequential limit \(x\) of \(q/t\) satisfies \(2x^2\ge(x+1)^2+1\). Therefore \(\liminf q/t\ge1+\sqrt3\).\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://www.tandfonline.com/doi/pdf/10.1080/09728600.2014.12088761#page=19}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://www.ejgta.org/index.php/ejgta/article/view/1375}\par
+\endgroup
+\end{document}

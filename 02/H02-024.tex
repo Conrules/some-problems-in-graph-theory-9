@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H02-024}
+\hypersetup{pdftitle={Total weak discrepancy by minimum-cost circulation}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Total weak discrepancy by minimum-cost circulation}{A network on the elements of a poset yields both an optimal integer labelling and a circulation certifying its total weak discrepancy. We give a combinatorial proof of equality and an alternative reduction to one minimum cut.}
+\section*{A network on the poset}
+Given a finite poset \(P\) of order \(n\), a feasible labelling assigns integers \(f(x)\) with \(f(y)\ge f(x)+1\) whenever \(x<y\). Its cost is the sum of \(|f(x)-f(y)|\) over unordered incomparable pairs. The minimum is the total weak discrepancy \(\operatorname{twd}(P)\). {Shuchat, Shull and Trenk}\src{1} established polynomial-time solvability and equality of the integer and real optima. {Howard's REGS Problem 4}\src{2} asks for a fast algorithm avoiding linear programming. We give a network proof using only residual paths and cycles. Priority for this particular reduction is uncertain, as we could compare only part of the 2011 paper.\par
+Write \(I\) for the number of incomparable pairs. For every \(x<y\) use an arc \(xy\) of capacity \(2I+1\) and cost \(-1\). For each incomparable pair add both arcs with unit capacity and zero cost.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} The negative minimum circulation cost equals \(\operatorname{twd}(P)\). Shortest paths in the final residual graph recover an optimal integer labelling.\par
+For every feasible labelling and circulation \(z\), conservation gives\par
+\[ 0=\sum_{xy}z_{xy}(f(y)-f(x))  \ge \sum_{x<y}z_{xy}-\sum_{\{x,y\}:x\parallel y}|f(y)-f(x)|. \]
+Here the two opposing unit arcs have net flow of magnitude at most one. This bound also holds for real labels.\par
+Decompose a nonnegative circulation into weighted simple directed cycles. Each cycle uses an incomparable arc, since order arcs alone are acyclic. Total cycle weight is at most \(2I\), the sum of capacities on incomparable arcs. Thus every order arc retains positive forward residual capacity.\par
+\section*{Equality and computation}
+Start at zero and augment by the bottleneck capacity of any negative residual cycle until none remains. The flow stays integral. Each augmentation decreases cost by at least one, and a linear extension gives a feasible labelling of cost at most \(I(n-1)\). The bound above therefore ensures termination within this many augmentations.\par
+In the final residual network take shortest-path distances \(p\) from an extra source with zero-cost arcs to every vertex. Along each residual arc \(xy\) its cost \(c\) satisfies \(c+p(x)-p(y)\ge0\). Set \(f=-p\). Every order arc remains forward, so \(f(y)-f(x)\ge1\), with equality for positive flow since then the reverse arc is present too. For incomparable \(x,y\) with \(f(x)<f(y)\), the original zero-cost arc \(xy\) has strictly positive reduced cost, so its flow is zero. The opposite arc has strictly negative reduced cost and hence is saturated. Equal labels give zero contribution either way. All terms in the preceding inequality are therefore tight. The distances are integral, so this certifies both optima.\par
+Bellman-Ford cycle recovery takes \(O(n^3)\) time per augmentation on this \(O(n^2)\)-arc network. The direct algorithm takes \(O(n^6)\) time. Using {Orlin's strongly polynomial minimum-cost flow algorithm}\src{3} in place of the augmentation loop gives \(O(n^4\log n)\) time including the final distance computation.\par
+\section*{A single cut}
+Compressing the distinct labels to consecutive ranks starting at zero preserves feasibility and never increases cost. Use nodes \((x,j)\) for \(1\le j<n\), interpreting source-side membership as \(f(x)\ge j\). Identify \((x,0)\) with the source and \((x,n)\) with the sink. For \(0\le j<n\) add arcs\par
+\[ (x,j+1)\to(x,j),\qquad (x,j)\to(y,j+1)\quad(x<y) \]
+of capacity \(I(n-1)+1\). At each intermediate level join incomparable elements in both directions with unit capacity. A linear extension supplies a cut too cheap to cross a large arc. The large arcs therefore enforce initial segments and strict order in any minimum cut. Each incomparable pair pays exactly the number of levels separating its labels, proving this alternative reduction. The empty poset has value zero by convention.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://doi.org/10.26493/1855-3974.159.1F8}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://dwest.web.illinois.edu/regs/discrep.html}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[3]}}\url{https://ideas.repec.org/a/inm/oropre/v41y1993i2p338-350.html}\par
+\endgroup
+\end{document}

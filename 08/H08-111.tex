@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H08-111}
+\hypersetup{pdftitle={A sharp lower bound for signed edge domination}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\linespread{1.005}\selectfont\setlength{\parskip}{2pt plus .5pt}\setlength{\textheight}{705pt}\titlespacing*{\section}{0pt}{9pt}{3pt}
+\papertitle{A sharp lower bound for signed edge domination}{A six-vertex counterexample disproves the proposed lower bound for two-connected graphs without adjacent vertices of degree two. Positive incidence counts yield the best linear coefficient, eight fifths, and the restricted coefficient five thirds for nonnegative signed degrees.}
+\section*{A lower bound and a small counterexample}
+A signed edge domination function \(f:E(G)\to\{-1,1\}\) has sum at least one on the closed edge neighbourhood of every edge. Its minimum total weight is \(\gamma'_s(G)\). Denote the numbers of positive and negative incident edges by \(p(v),r(v)\), and set \(s(v)=p(v)-r(v)\). The condition for \(uv\) is\par
+\[ s(u)+s(v)\ge 1+f(uv). \]
+F. Dong, J. Ge and Y. Yang, {Upper bounds on the signed edge domination number of a graph, Conjecture 3}\src{1}, {Discrete Mathematics 344 (2021), 112201}\src{2}, propose the lower bound \(2n-m\) for 2-connected simple graphs of order \(n\) and size \(m\) without adjacent degree-two vertices.\par
+Take a triangle on \(0,1,4\) and attach a different degree-two vertex to both ends of each triangle edge. Use positive edges \(01,02,04,14,34\) and negative edges \(05,12,13,45\). The signed degrees in order are \(2,0,0,0,2,-2\), satisfying the edge inequalities. This 2-connected graph has independent degree-two vertices and weight \(1<2\cdot6-9\).\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} In any simple graph of minimum degree at least two with no adjacent degree-two vertices,\par
+\[ \gamma'_s(G)\ge 8n/5-m . \]
+If the minimization is restricted to functions with all signed degrees nonnegative, the bound improves to \(5n/3-m\). Both coefficients are best possible even for arbitrarily large 2-connected graphs.\par
+\section*{Counting positive incidences}
+Fix \(f\). Let \(L_i\) consist of the vertices with \(p=i\) for \(i=0,1\), with sizes \(\ell_i\). Both sets have signed degrees at most zero. Their union is independent, since a negative edge within it requires both signed degrees zero and hence two adjacent degree-two vertices. Partition the remaining set \(H\) as follows.\par
+\[ \begin{array}{c|c|c|c}  \text{class}&\text{condition}&\text{order}&\text{sum of }p\\ \hline  A_2&s\ge2,\ p=2&x&P_2=2x\\  A_3&s\ge2,\ p\ge3&a&P_3\\  B&s\le0&b&P_B\\  C&s=1&c&P_C  \end{array} \]
+Put \(P=P_2+P_3+P_B+P_C\). We claim\par
+\[ \begin{aligned}  P_B&\ge 2b,& P_C&\ge 2c,\\  P_2+P_3&\ge \ell_1+P_B,& P_3-2a&\ge 2\ell_0,\\  P-2(x+a)-c&\ge 2\ell_0+\ell_1.  \end{aligned} \]
+The first two follow from membership in \(H\). Positive edges at \(L_1\) or \(B\) must go to \(A_2\cup A_3\). Each vertex of \(L_0\) has at least two negative edges going to vertices of signed degree at least two. These must lie in \(A_3\) since \(A_2\) has no negative edges.\par
+For the last inequality write \(R_L\) for the sum of negative degrees outside \(H\), and \(e^-\) for the number of negative edges inside \(H\). Then\par
+\[ 2\ell_0+\ell_1\le R_L=P-\sum_{v\in H}s(v)-2e^- . \]
+Every negative edge incident with a vertex of negative signed degree in \(B\) lies in \(H\) and has its other endpoint of positive signed degree. Thus \(e^-\ge\sum_{v\in B} \max(0,-s(v))\), proving the claim.\par
+Add the five nonnegative differences, in row order from left to right, with multipliers \(4,3,1,2,2\). Using \(P_2=2x\) gives \(5(P+\ell_1)\ge8n\). Since \(P+\ell_1\) is twice the number of positive edges, the weight equals \(P+\ell_1-m\), as required.\par
+\section*{Equality in the general bound}
+Partition the vertices of \(K_5\) into two vertices of type \(A\) and three of type \(B\). Subdivide each edge once. Give both halves of an \(AA\) edge negative signs, both halves of a \(BB\) edge positive signs and the two halves of an \(AB\) edge signs positive at \(A\) and negative at \(B\). The original vertices have signed degrees two and zero respectively. Midpoints of the three edge types have signed degrees \(-2,2,0\). All inequalities hold and the weight is four on 15 vertices and 20 edges.\par
+For \(t\ge2\) take \(t\) copies before subdivision, remove a designated edge \(a_i b_i\) of type \(AB\) in each and add \(a_i b_{i+1}\) cyclically. Subdivide and sign as before. Local counts are unchanged. Each block before subdivision is a copy of \(K_5\) minus an edge and stays connected on deleting one vertex. The two external edges at a block meet distinct vertices, so a deletion destroys at most one connection around the cycle. Subdivision preserves 2-connectivity. This gives equality at order \(15t\).\par
+\section*{Nonnegative signed degrees}
+Here \(\ell_0=0\), and every vertex of \(L_1\) has degree two and signed degree zero. Its positive neighbour cannot be in \(A_2\), giving \(\ell_1\le P_3\). Average this with \(\ell_1+P_B\le P_2+P_3\), then add the last counting inequality. Rearranging gives\par
+\[ 3P-2\ell_1\ge  \tfrac32P_2+P_3+\tfrac52P_B+2P_C+2(x+a)+c  \ge5|H|. \]
+Consequently \(3(P+\ell_1)\ge5n\).\par
+Take cycles on \(A_i\) modulo \(t\) and \(B_j\) modulo \(2t\) for \(t\ge3\). Retain the \(B\)-cycle with positive signs. Replace each \(A_i A_{i+1}\) and add each \(A_i B_{2i},A_i B_{2i+1}\) as a two-edge path with distinct midpoint, signed first positive then negative from \(A_i\). The underlying two cycles with their links remain connected after any one vertex deletion, and subdivision preserves this. The signed degrees on \(A,B\) and the midpoints are \(2,1,0\). The edge inequalities hold with \(6t\) vertices, \(8t\) edges and \(5t\) positive edges, attaining the restricted bound.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://arxiv.org/pdf/2001.07955#page=17}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://doi.org/10.1016/j.disc.2020.112201}\par
+\endgroup
+\end{document}

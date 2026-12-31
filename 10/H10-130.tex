@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H10-130}
+\hypersetup{pdftitle={Efficient domination after vertex deletion and rooted examples for unique domination}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Efficient domination after vertex deletion and rooted examples for unique domination}{We classify hypo-efficiently dominated trees and unicyclic graphs by bridge states and a finite automaton. A rooted construction produces hypo-unique domination with cut vertices, and a cubic example handles deletion of two vertices.}
+\section*{Four questions about deletion}
+Following V. Samodivkin, {Hypo-efficient domination and hypo-unique domination, Section 4}\src{1}, call a graph hypo-ED if its closed neighbourhoods admit no exact cover by selected vertices but every single-vertex deletion admits one. Call it hypo-UD if it has several minimum dominating sets and every single deletion has exactly one.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} The hypo-ED trees are obtained from a three-vertex path by attaching two leaves to one or to both endpoints. In the first construction the order is five. The hypo-ED unicyclic graphs are the cycles of length at least four not divisible by three and the bull, a triangle with leaves at two different vertices. There are hypo-UD graphs with cut vertices of every order \(9t+1,\ t\ge2\), and a cubic hypo-UD graph of order eight in which every two-vertex deletion decreases the domination number.\par
+\section*{Bridge states}
+On one side of a bridge remember at its endpoint three possibilities. In state \(A\) the endpoint is selected, in \(B\) it is unselected and covered once, and in \(C\) it is uncovered. All other vertices must be covered exactly once. At least one of \(A,B\) is possible by deletion of the opposite endpoint. For a vertex whose branches have incoming state sets indexed by \(i\), the outgoing message is\par
+\[ A=\bigwedge_i C_i,\quad B=\bigvee_i(A_i\land\bigwedge_{j\ne i} B_j),\quad C=\bigwedge_i B_i. \]
+At a vertex incident only with bridges, using all neighbours gives \(A=B=0\). Omitting any one branch must give \(A\lor B=1\). Call a branch mandatory if it permits \(A\) but forbids \(B\). At a nonleaf there are exactly two mandatory branches. One would give \(B\). With none, all \(B_i\) hold and no \(A_i\) holds, so omission of any branch must give \(A\). With at least three, omission also forces \(A\). Either case forces every \(C_i\), a contradiction.\par
+Omitting a mandatory branch gives \(B\). Omitting any other branch forces \(A\), forbids \(B,C\), and implies that the omitted branch alone forbids \(C_i\). Thus degrees are two or three. A mandatory message also permitting \(C\) comes from a leaf whenever its sender is off the cycle. At degree three both mandatory branches permit \(C\), and the third does not. At degree two at least one incoming message forbids \(C\), and neither outgoing message is mandatory. Consequently in a tree each degree-three vertex has two leaves and one degree-two neighbour, and a degree-two vertex has at least one degree-three neighbour and no degree-two neighbour. Paths have efficient domination, by grouping triples and adjusting the endpoints. This leaves the stated two trees. The recurrence, or direct subset testing on at most seven vertices, verifies them and their deletions.\par
+\section*{Reduction of a unicyclic graph to a word}
+Use parentheses for the list of children at a branch root. The only branches at cycle vertices are\par
+\[ L=(),\quad D=(L,L),\quad P=(L),\quad T=(D),\quad U=(L,P),\quad V=(L,T). \]
+Indeed a degree-two root needs a mandatory child, either a leaf or a fork with two leaves. A degree-three root with two mandatory children gives \(D\). Otherwise the parent is mandatory and one child is a leaf. The other child receives a mandatory message forbidding \(C\), hence has degree two and a mandatory child. This gives \(U,V\). In order, the triples of truth values are \(101,100,110,010,010,010\).\par
+At each cycle vertex let \(S,Z,O\) denote the possibilities of being selected, unselected with zero covers from branches, and unselected with one such cover. These are \(A,C,B\) in the recurrence over just the attached branches. Removing any branch root must enable a new local option, since otherwise a solution after deletion would extend before deletion. If two or more branches are mandatory, only \(S\) can work, and it must be possible even when some other cycle vertex is deleted. Thus all branches are leaves and precisely two occur. For one mandatory branch, \(O\) already holds. Each optional branch must uniquely obstruct \(S\), so there is at most one, and in its presence the mandatory branch is a leaf. With no mandatory branch, \(Z\) holds, deletion cannot enable \(O\), and again there is at most one branch. This yields twelve letters, namely the bare vertex, six single branches, two leaves, or a leaf together with \(P,T,U,V\).\par
+\section*{A finite check for all lengths}
+Use Boolean matrices indexed by \(00,01,10\) for consecutive selection bits. A transition \((a,b)\to(b,c)\) is allowed for \(b=1\) precisely when \(S\) and \(a=c=0\). For \(b=0\) require either \(Z\) and \(a+c=1\), or \(O\) and \(a+c=0\). The cycle admits exact domination exactly when the product has a true diagonal entry.\par
+For each letter form the set \(D_i\) of replacement matrices for single deletions. For deletion of the cycle vertex allow all \((a,0)\to(0,c)\). For a branch deletion recompute the remaining branches. In both cases require exact domination on every detached component, using a zero matrix if a component fails. Start with \((I,\varnothing)\) and append a letter with matrix \(M\) by\par
+\[ (P,R)\longmapsto(PM,\{QM:Q\in R\}\cup\{PQ:Q\in D_i\}). \]
+Induction identifies \(R\) as all single-deletion products. Track also length capped at four, length modulo three, whether all letters are bare, whether only bare and single-leaf letters occur, and the single-leaf count capped at three.\par
+The supplied automaton.py in A130 performs breadth-first closure under all twelve transitions, retaining each state only once. At lengths at least three the test of a false diagonal throughout \(P\) and a true diagonal entry in each member of \(R\) agrees exactly with the test for a bare cycle of length nonzero modulo three or a triangle with precisely two single leaves and one bare vertex. There are 256,825 states, 3,081,900 transitions and five accepting states. Closure covers every finite word, including lengths beyond the search depth.\par
+\section*{Identification at a root}
+The following ten-vertex graph has root zero. Each two-digit word denotes an edge.\par
+\[ 06,07,08,09,14,15,16,17,18,23,25,28,29,34,37,38,46,57,59,69,79. \]
+It has 43 minimum dominating triples. In order of the deleted vertex the unique minimum pairs are\par
+\[ 12,39,17,19,89,36,37,26,49,18. \]
+These lists can be checked by forming the union of closed neighbourhoods for each subset of size at most three. No pair uses the root.\par
+Identify the roots of two graphs with this exclusion property and deletion numbers \(g_A-1,g_B-1\), where \(g_A,g_B\) are their domination numbers. The result has domination number \(g_A+g_B-1\). A set containing the root must dominate both sides, and one avoiding it must cover it from at least one side. For equality, combine the two root-deletion optima with the root or any neighbour. Deleting the root gives a unique optimum of size one less.\par
+After deleting \(w\) on side \(A\) away from the root, combine the optima for \(A-w\) and \(B-z\), where \(z\) is the root. A competing set containing \(z\) could tie only by using an optimum for \(A-w\) containing \(z\). If it avoids \(z\) and covers it from \(A\), uniqueness follows on each side. If only \(B\) covers it, that side costs at least \(g_B\), and adding \(z\) to the \(A\) part dominates \(A-w\). Equality again contradicts root exclusion. By symmetry the construction iterates, with domination number \(2t+1\) on \(9t+1\) vertices.\par
+Finally take edges \(05,06,07,13,15,17,24,25,26,34,36,47\). There are multiple minimum triples and the unique deletion pairs are \(12,04,03,27,16,67,45,35\). For each of the 28 deleted pairs, enumerate the 15 pairs left and test neighbourhood union. At least one dominates in every case. The files bic\_witness.py and cut\_witness.py implement these finite checks.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://arxiv.org/abs/1601.02234}\par
+\endgroup
+\end{document}

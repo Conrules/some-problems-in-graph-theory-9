@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H06-087}
+\hypersetup{pdftitle={Independent capacitated domination on trees and general graphs}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Independent capacitated domination on trees and general graphs}{Four boundary states suffice for minimum-weight independent capacitated domination on trees, with a linear number of comparisons and arithmetic operations even for input capacity. On general graphs the fixed-capacity problem changes from polynomial time to NP-completeness at capacity two.}
+\section*{Assignment and independence}
+Choose an independent set \(S\) and assign every vertex outside \(S\) to an adjacent member of \(S\). Each member can serve at most \(r\) outside vertices. Thus a block including its centre has size at most \(r+1\). We minimize the total weight of \(S\), with infinity for infeasibility. Algorithm 59 in S. T. Hedetniemi, {Unsolved Algorithmic Problems on Trees}\src{1}, asks for the unweighted tree algorithm. We give explicit recurrences allowing the capacity as input.\par
+\section*{Four boundary states}
+Root the tree. At \(v\), \(C_i\) means \(v\) is a centre serving its parent if \(i=1\) and not serving it if \(i=0\). State \(N_i\) means that \(v\) is outside the set and is served by the parent exactly when \(i=1\). Values include only weights in the subtree. A parent will enforce the independence condition on its child edge.\par
+For \(C_i\), only \(N_0,N_1\) are available at every child. Reserve \(i\) units of capacity. If neither child option is finite, reject. If \(N_0\) is infinite the child must use \(N_1\) and consume one unit. Reject a negative remaining capacity. For the other children start with \(N_0\) and change to \(N_1\) for as many negative differences \(N_1-N_0\) as possible within capacity, taking the smallest first. Add \(w(v)\). Each switch has unit cost in capacity, so this is optimal by exchange.\par
+For \(N_1\), take at each child the minimum of \(C_0,N_0\). For \(N_0\), select exactly one child in \(C_1\) instead, minimizing over the choice. Maintain the sum of finite baseline terms and the number of infinite ones to evaluate each replacement in constant time. An empty list of possible servers gives infinity. At the root return \(\min(C_0,N_0)\).\par
+The parent edge is the only route across a subtree boundary. The states record both its use and the centre status needed to test compatibility. Choices in distinct child subtrees interact only through the stated service requirements. This proves correctness by induction, including leaves via the empty sums. The sum of the smallest required differences can be computed by deterministic linear-time selection and a scan, taking just enough ties. The number of arithmetic operations and comparisons is \(O(n)\). Recording chosen transitions recovers a solution.\par
+\Needspace{9\baselineskip}
+\section*{The unweighted fixed-capacity problem}
+For \(r=0\) the graph must be edgeless. For \(r=1\), the assignment edges form a matching saturating \(V\setminus S\). Write \(\nu,\alpha,\tau\) for the matching, independence and vertex cover numbers. Then\par
+\[ n-|S|\le\nu\le\tau=n-\alpha\le n-|S|, \]
+so all are equal. Conversely if \(\nu=\tau\), any maximum matching saturates a minimum vertex cover with exactly one endpoint of each edge in the cover. Its other endpoints therefore serve the cover from the complementary independent set.\par
+This can be tested without computing \(\alpha\). Fix a maximum matching. Select all unmatched vertices and one endpoint per matched edge, using one Boolean variable per edge. Forbid every adjacent selected pair by a clause of size at most two. A satisfying assignment supplies the required set, and the equality argument proves necessity. The optimum when feasible is \(n-\nu\).\par
+For fixed \(r\ge2\), attach \(r\) private leaves to each vertex of an arbitrary graph \(H\) of order \(n\). Selecting an original vertex excludes its leaves and uses all its capacity on them. If it is not selected all its leaves are forced, and one can serve it. Every independent set of original vertices extends this way. The optimum is \(rn-(r-1)\alpha(H)\), proving hardness by Independent Set. The set and assignment are polynomial certificates, giving NP-completeness of the budget decision.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://doi.org/10.1080/09728600.2006.12088803}\par
+\endgroup
+\end{document}

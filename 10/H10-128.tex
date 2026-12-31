@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H10-128}
+\hypersetup{pdftitle={A four-thirds approximation for minimum sum colouring with bundles on bipartite graphs}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{A four-thirds approximation for minimum sum colouring with bundles on bipartite graphs}{Half-integral vertex cover on the bundle conflict graph gives a three-colour solution. Comparing it with an ordinary two-colouring yields a sharp conditional approximation ratio, even on weighted paths.}
+\section*{Model and objective}
+Let \(G=(X,Y;E)\) be bipartite. Nonempty bundles \(B_i\subseteq V(G)\) of nonnegative rational weights \(w_i\) may overlap. Minimize \(\sum_i w_i\max_{v\in B_i}c(v)\) over proper colourings by positive integers. This is the approximation question in {Ito et al., Section 5}\src{1}, following {Darbouy and Friggstad}\src{2}.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} There is a deterministic polynomial-time \(4/3\)-approximation.\par
+Make a conflict graph on the bundles. Join \(i,j\) if an edge runs from \(B_i\) to \(B_j\), and force \(i\) if \(B_i\) contains an edge. Let \(L\) minimize \(\sum w_ix_i\) over \(0\le x_i\le1\) with \(x_i+x_j\ge1\) on conflicts and \(x_i=1\) on forced vertices. Setting the indicator of a bundle finishing after colour one gives a feasible point. Thus \(W+L\) is a lower bound, where \(W=\sum w_i\).\par
+Remove forced vertices after paying for them. Duplicate the remaining vertices on two shores, with their original weights, replacing each conflict by both cross edges. Compute a minimum weight bipartite vertex cover by a minimum cut. Average the two indicators for each vertex. This is feasible and half-integral. Conversely, duplicating any feasible fractional cover gives twice its cost on the double cover, whose cover polytope is integral. Thus the averages are optimal.\par
+\section*{Rounding}
+Set \(m(v)=\min_{i:v\in B_i}x_i\), with empty minimum one. On every edge \(uv\) we have \(m(u)+m(v)\ge1\), using the minimizing bundles or the forced constraint. For values \(0,1/2,1\), respectively, give vertices of \(X\) colours \(1,1,3\), and those of \(Y\) colours \(1,2,2\). A zero meets only a one. The other allowed pairs also have distinct colours. Bundle \(i\) costs at most \(w_i(1+2x_i)\). An ordinary two-colouring costs at most \(2W\). The better solution therefore costs at most\par
+\[ \min(2W,W+2L)\le\tfrac43(W+L), \]
+by splitting at \(L=W/2\).\par
+\section*{Conditional sharpness}
+Given a weighted vertex cover instance \(F\), make one disjoint edge per edge of \(F\), labelling its ends by the original endpoints. Include a singleton for each isolated vertex. Equal labels form a bundle with the original weight. Bundles finishing after one cover \(F\). Conversely, given a cover, colour one covered endpoint per edge two and every other vertex one. The optimum is exactly \(W+\tau_w(F)\).\par
+Under the Unique Games Conjecture the {Khot and Regev vertex cover gap}\src{3} makes it NP-hard to distinguish normalized cover costs at most \(1/2+\epsilon\) from at least \(1-\epsilon\) for arbitrarily small positive \(\epsilon\). The resulting costs are separated at \(3/2+\epsilon\) and \(2-\epsilon\). To obtain one path, connect consecutive components by a new singleton vertex of weight one, coloured three. Scale original weights by an integer \(M\) so that three times the number of connectors is at most \(\epsilon MW\). This takes polynomial bit length. Restriction preserves the lower bound and extension adds at most that error. Letting \(\epsilon\) tend to zero excludes every fixed improvement on \(4/3\) under the stated conjecture and \(\mathrm P\ne\mathrm{NP}\).\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://doi.org/10.4230/LIPIcs.ISAAC.2025.40}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://doi.org/10.4230/LIPIcs.SWAT.2024.21}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[3]}}\url{https://doi.org/10.1016/j.jcss.2007.06.019}\par
+\endgroup
+\end{document}

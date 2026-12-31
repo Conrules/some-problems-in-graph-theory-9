@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H06-076}
+\hypersetup{pdftitle={Four-cycle WORM colourability is not preserved by Cartesian products}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\linespread{1.005}\selectfont\setlength{\parskip}{2pt plus .5pt}\setlength{\textheight}{705pt}\titlespacing*{\section}{0pt}{9pt}{3pt}
+\papertitle{Four-cycle WORM colourability is not preserved by Cartesian products}{A valid colouring of the Cartesian product of a nine-clique with a graph H forces a proper sixteen-colouring of H. Graphs of large girth and high chromatic number then supply counterexamples with two colourable factors.}
+\section*{The product question}
+A \(C_4\)-WORM colouring is a vertex colouring in which every four-cycle uses two or three colours. W. Goddard, K. Wash and H. Xu, {WORM Colorings Forbidding Cycles or Cliques, Section 3.2}\src{1}, ask whether colourability of both factors suffices for colourability of their Cartesian product.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} If \(K_9\square H\) admits such a colouring, then \(\chi(H)\le16\). Consequently the proposed implication fails even for connected factors.\par
+\section*{Adjacent fibres share a palette}
+A \(K_9\) fibre must have precisely three colours, each used three times. Four distinct colours give a rainbow square, and four vertices of one colour give a monochromatic square. Read adjacent fibres as length-nine words \(A,B\) in matching coordinate order. Every choice of two coordinates forms a square between them.\par
+Suppose \(x\) occurs in \(A\) but not \(B\), and write \(y,z\) for the other colours in \(A\). In each of the \(y,z\) rows of positions there is at most one match \(A_j=B_j\), since two would give a monochromatic square. In particular each row contains a mismatch.\par
+Let \(S=\{B_i:A_i=x\}\). For every mismatching position \(j\) outside the \(x\) row we must have \(S\subseteq\{A_j,B_j\}\), since a point outside this pair would yield four different colours. If \(S\) is a singleton, its colour is exhausted in the three positions over \(x\). Hence all the indicated mismatches must have this same colour in \(A\), impossible in both rows. If \(|S|=2\), each pair \(\{A_j,B_j\}\) just considered equals \(S\), forcing \(S=\{y,z\}\). But then no position of \(B\) could carry its third colour. A larger set \(S\) is already excluded. This proves palette equality.\par
+\section*{Sixteen colours for the factor}
+On each component choose a single shared colour. Let \(R_h\) be the three coordinates carrying that colour in the fibre at \(h\). Adjacent vertices of \(H\) have triples meeting in at most one coordinate, since two shared positions give a monochromatic square. Partition the nine coordinates into sets of sizes four and five. Assign to \(h\) any pair in \(R_h\) contained in one of the two parts. Such a pair exists and adjacent vertices cannot receive the same one. This gives \(\binom42+\binom52=16\) available colours.\par
+By {Erdős's high-girth construction}\src{2}, take a connected graph \(H\) of girth at least five and chromatic number at least 17, passing to a component if necessary. The graph \(H\) has no squares, and a partition of \(K_9\) into three triples colours the other factor. Their product violates the necessary condition above.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://people.computing.clemson.edu/~goddard/papers/wormCycles.pdf}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://doi.org/10.4153/CJM-1959-003-9}\par
+\endgroup
+\end{document}

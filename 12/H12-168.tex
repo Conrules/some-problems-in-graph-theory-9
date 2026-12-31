@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H12-168}
+\hypersetup{pdftitle={A strict gap in the co-competition bound at every order from eight}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{A strict gap in the co-competition bound at every order from eight}{An eight-vertex graph has competition number one, edge clique cover number six and co-competition number two. Appending leaves preserves the gap in the bound of Choi, Eoh and Kim.}
+\section*{What fails}
+The competition graph of an acyclic digraph joins vertices with a common out-neighbour. Let \(k(G)\) be the least number of isolates to add for such a realization, \(p(G)\) the greatest number of indegree-zero vertices among optimal realizations, and \(\theta_e(G)\) the least number of cliques covering the edges. J. Choi, S. Eoh and S.-R. Kim, {Competition numbers of planar graphs, Section 5}\src{1}, observe that their conjecture on competition-effective edge clique covers would imply equality in\par
+\[ k(G)\ge\theta_e(G)-|V(G)|+p(G). \]
+Here \(p\) denotes their co-competition number. We give strict inequality in the general graph setting. The proved lower bound and the conditional implication both stand. A counterexample to the stronger covering property alone would not establish the strict gap.\par
+\section*{Eight vertices}
+Use vertices zero through seven and the following edges, concatenating endpoint digits.\par
+\[ 01,03,04,07,13,14,15,16,23,24,25,27,35,37,45,46,56. \]
+The maximal cliques are \(013,014,037,135,1456,235,237,245\). The private edges \(04,07,16,27,24\) force \(014,037,1456,237,245\), respectively, in every maximal-clique cover. The uncovered edges \(13,35\) can both be covered by one further clique only by choosing \(135\). Thus six are necessary and sufficient, with a unique minimum cover by maximal cliques.\par
+A sink is isolated in the competition graph, so at least one extra vertex is necessary. Add vertex eight. Give the vertices in reverse topological order \(8,6,1,5,3,0,4,2,7\) the respective in-neighbourhoods\par
+\[ 1456,\quad013,\quad235,\quad037,\quad04,\quad24,\quad27,\quad\varnothing,\quad\varnothing . \]
+These cliques give exactly the listed edges. Hence \(k=1,\ p\ge2\).\par
+If \(p\ge3\), at most six in-neighbourhoods are nonempty. Each must cover an edge and their maximal extensions must give the unique minimum cover. The added isolate has no useful outgoing arc, so place it first in reverse order. The next vertex must be simplicial since all its incident edges already have to be covered by a single clique. Only six is simplicial, forcing \(1456\). For the next vertex the uncovered incident edges must fit inside the in-neighbourhood of six. Vertices \(0,2,3,4,7\) respectively have nonadjacent residual neighbour pairs \(1,7\), \(3,4\), \(0,2\), \(0,2\), \(0,2\). The only choices are one and five, forcing respectively \(013\) and \(235\). Neither belongs to the minimum cover. Thus \(p=2\) and the right side is zero.\par
+\section*{Persistence under adding a leaf}
+Let \(r=|V|+k-p\) be the least number of nonempty in-neighbourhoods in an optimal realization. Add a leaf \(x\) at a nonisolated vertex \(v\). The edge cover number increases by one. We show \(k\) is unchanged, as in {Kim, Theorem 1}\src{2}, and \(r\) increases by one.\par
+Choose a common successor \(w\) of \(v\) and a neighbour. Insert \(x\) immediately before \(w\), redirect all arcs entering \(w\) to \(x\), and give \(w\) in-neighbours \(v,x\). Conversely discard singleton in-neighbourhoods. A successor \(z\) witnessing \(vx\) has exactly these two predecessors. Clear its incoming arcs, redirect all arcs entering \(x\) to \(z\), and delete \(x\). This preserves acyclicity since \(x\) preceded \(z\), and loses only the leaf edge. At least one nonempty in-neighbourhood is saved. The two operations prove both assertions. Appending leaves therefore gives connected examples at every order \(n\ge8\) with \(k=1,\ \theta_e=n-2,\ p=2\).\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://arxiv.org/pdf/1602.04623#page=13}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://doi.org/10.4134/JKMS.2005.42.6.1251}\par
+\endgroup
+\end{document}

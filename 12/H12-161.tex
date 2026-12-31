@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H12-161}
+\hypersetup{pdftitle={Prescribing the order and period of slide graphs of minimum dominating sets}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\linespread{1.005}\selectfont\setlength{\parskip}{2pt plus .5pt}\setlength{\textheight}{705pt}\titlespacing*{\section}{0pt}{9pt}{3pt}
+\papertitle{Prescribing the order and period of slide graphs of minimum dominating sets}{For every integer period h at least two we construct a periodic orbit of any prescribed order above an explicit exponential threshold. In particular every order at least twelve admits a strict two-cycle.}
+\section*{Which repetition question?}
+For a finite simple graph \(G\), its slide graph \(\Gamma(G)\) has all minimum-cardinality dominating sets as vertices. Two sets are adjacent when they differ by replacing one vertex with a neighbour in \(G\). We consider isomorphism classes under iteration of \(\Gamma\).\par
+Fricke, Hedetniemi, Hedetniemi and Hutson, {Gamma-Graphs of Graphs, pp. 529–531}\src{1}, study sequences in Section 5. Their Section 6, Question 6 asks about fixed points. The existence of a repeating sequence appears as item 10 in a {2013 account of Hedetniemi's list}\src{2}. See also {Hedetniemi's 2016 list, item 10}\src{3}. Since complete graphs are already fixed, we study nonconstant repetition. The unbounded sequence discussed by {Finbow, MacIssac and van Bommel}\src{4} is a different question.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} For each \(h\ge2\), every \(n\ge2^{h+1}+4\) admits a connected graph whose orbit has least period \(h\), with all its graphs of order \(n\). In particular a connected pair of least period two exists for every order at least 12.\par
+\section*{Cliques on an odd cycle}
+Let \(r=2k+1\ge5\). Start with the cycle \(x_0,\ldots,x_{r-1}\), subscripts modulo \(r\). For each \(i\) add a private set \(B_i\) of \(t_i\ge1\) vertices and complete \(\{x_i,x_{i+1}\}\cup B_i\) to a clique \(Q_i\). There are no other edges. Denote the result by \(G(t)\). The constant-size fixed-point construction is related to {Connelly, Hutson and Hedetniemi, Proposition 2.9}\src{5}.\par
+A set dominates exactly when it meets all \(Q_i\), by the closed neighbourhoods of the private vertices. At least \(k+1\) vertices are needed since each vertex meets at most two cliques. Alternating along the cycle gives a cover of this size. A minimum set using \(s\) private vertices has \(r+1-s\) incidences with the cliques, hence \(s\le1\).\par
+With no private vertices exactly one cycle edge has both endpoints selected. Choosing this edge \(i\) forces the rest by alternation, giving a set \(A_i\). With one private vertex \(b\in B_i\) the two endpoints of edge \(i\) are absent, and alternation again fixes the rest, giving \(P_{i,b}\).\par
+In a slide from one core set \(A_i\) to another, only an endpoint of the doubly hit edge can move. Removing any other selected vertex uncovers two cliques whose intersection is the removed vertex. Sliding the left endpoint one step left or the right one step right gives \(A_{i-2},A_{i+2}\), respectively. Thus the core states form a cycle in steps of two. The \(P_{i,b}\) at a common \(i\) form a clique, and different private groups have no slide between them. Sliding \(b\) onto \(x_i\) or \(x_{i+1}\) gives \(A_{i-1}\) or \(A_{i+1}\). This exhausts the neighbours because those endpoints are the only core neighbours of \(b\).\par
+Number the new core vertices by \(j\mapsto A_{2j-1}\). Then\par
+\[ \Gamma(G(t))\cong G(t'),\qquad t'_j=t_{2j}. \]
+The private vertices are exactly the simplicial vertices. Indeed each core vertex sees two nonadjacent private neighbours from distinct cliques. Consequently isomorphism between two members of this family is equivalent to a rotation or reflection of their words of clique sizes.\par
+\section*{Prescribing period and order}
+Take \(r=2^h+1\) and use the all-ones word except for\par
+\[ t_0=2,\qquad t_1=n-2r . \]
+Both exceptional entries exceed one and the total order is \(n\). After \(j\) steps the cyclic displacement between the two exceptional entries is \(2^{-j}\) modulo \(r\), up to sign. The graph returns to its original isomorphism class precisely when \(2^j\equiv\pm1\pmod r\). This criterion holds even when the entries are equal, since the unordered pair then determines the word. For \(0<j<h\), \(1<2^j<r-1\), whereas \(2^h=r-1\). This proves the theorem. At period two the domination number remains three throughout.\par
+\section*{A second construction at period two}
+For completeness, the following independently checkable pair yields the same order range by true-twin expansion. On vertices \(0,\ldots,10\), writing \(a\) for 10 and concatenating endpoints, take\par
+\[ \begin{array}{c|rrrrrrrrr}  A&07&09&17&18&23&24&25&26&34\\  &49&4a&56&6a&78&79&8a&9a\\  B&04&07&15&17&25&26&29&2a&36\\  &38&3a&46&47&56&57&8a&9a \end{array} \]
+Both graphs are connected. Enumerating subsets of sizes one, two and three and retaining those whose closed neighbourhoods cover all vertices yields only the following triples, in lexicographic order.\par
+\[ \begin{array}{c|rrrrrr}  A&028&129&247&267&278&279\\  &27a&289&367&457&467\\  B&05a&14a&237&278&27a&379\\  &37a&45a&47a&57a&67a \end{array} \]
+Number the entries of each list from zero. Joining each pair whose symmetric difference is an edge gives precisely the other graph in the edge table. Vertex 0 appears only in set 0 on either list.\par
+Replace vertex 0 in each graph by a clique of size \(m\), giving every new vertex all its old external neighbours. Projecting dominating sets to the original graph preserves domination, and choosing one representative lifts any original dominating set. Thus the minimum cardinality stays three. The unique minimum set using vertex 0 now lifts to a clique of \(m\) minimum sets. Its slides to other sets are preserved for every representative, and no new slides between different original sets are possible by projection. Hence each expanded graph slides to the other.\par
+For a check of nonisomorphism, the two neighbours of vertex 0 in \(A\) originally have degrees 4 and 4, while those in \(B\) have degrees 3 and 4. The original degree-square sums agree and the two inserted cliques contribute equally. Increasing each neighbour's degree by \(m-1\) therefore makes the difference between degree-square sums \(2(m-1)\). Taking \(m=n-10\ge2\) gives the asserted strict period.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://www.dmgt.uz.zgora.pl/publish/pdf.php?doi=1562#page=14}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://www.conference.bonfring.org/papers/xavier_icamtcs2013/TT2_DM_0209.pdf#page=1}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[3]}}\url{https://link.springer.com/chapter/10.1007/978-3-319-31940-7_8}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[4]}}\url{https://doi.org/10.1016/j.dam.2020.05.005}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[5]}}\url{https://doi.org/10.1080/09728600.2011.12088928}\par
+\endgroup
+\end{document}

@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H11-154}
+\hypersetup{pdftitle={Ramsey chains in the disjoint union of two stars}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\linespread{1.005}\selectfont\setlength{\parskip}{2pt plus .5pt}\setlength{\textheight}{705pt}\titlespacing*{\section}{0pt}{9pt}{3pt}
+\papertitle{Ramsey chains in the disjoint union of two stars}{We determine the Ramsey index of every two-star galaxy in the triangular range starting at ten edges. Four capacities reduce the small cases to an exact recurrence and yield a finite exception list for chains of stars.}
+\section*{From colours to capacities}
+Write \(S_j=K_{1,j}\), \(T_k=k(k+1)/2\). A Ramsey chain in a red-blue edge colouring consists of edge-disjoint monochromatic graphs \(G_i\) of size \(i\), each embedding into the next. Colours may vary between terms. The Ramsey index is the minimum over colourings of the maximum length. R. Chatterjee and P. Zhang studied small stars in {Ramsey chains in galaxies, Section 4}\src{1}. See also their {On Ramsey indexes of graphs}\src{2}.\par
+The {Lean proof of the JCMCC formulation, Galaxy.ramsey}\src{3} already gives the value between triangular numbers and the two alternatives at equality. We include the common range to make the proof self-contained. Our focus is the criterion selecting between these alternatives in the stronger EJM formulation.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} For \(H=S_x\sqcup S_{m-x}\), \(1\le x\le m/2,\ T_k\le m<T_{k+1},\ k\ge4\), the index is \(k-1\) if \(m=T_k\) and \(x\le k-2\), and \(k\) otherwise.\par
+Each colour supplies two capacities, one per star. A term of size \(i\) consumes \((i-t,t)\) in either order from one row, \(0\le t\le i/2\). Ignoring isolated vertices, embedding is equivalent to coordinatewise comparison after sorting, since two disjoint nonempty stars cannot both embed in one star. Thus the smaller coordinate stays fixed or increases by one. A pure star chain assigns the integers from one through \(k\) to the four bins.\par
+\section*{A packing lemma}
+Sort the four capacities increasingly and let their sum be \(T_k+e\). For \(k\ge11\) a pure star chain of length \(k\) exists except in the following cases. Each listed triple refers to the three smallest bins.\par
+\entry{\(e=0\). Two ones, two twos, or a triple in \(\{133,144,233,333,344,444\}\), where digits are separate capacities.}
+\entry{\(e=1\). A triple in \(\{111,122,222,233,333,444\}\).}
+\entry{\(e=2\). A triple in \(\{222,333\}\).}
+For zero slack a bin of size one or two requires that exact integer. A three requires either three or one plus two, and a four requires four or one plus three. The six triples cannot be filled. With one or two slack units, decrementing any positive bin of a listed obstruction leaves an obstruction one level lower. For sufficiency the finite base below checks \(k=11\) and \(0\le e\le3\). For \(k\ge12\), removing \(k\) from the largest bin leaves at least \(\lceil T_k/4\rceil-k\ge5\). The multiplicities of capacities through four do not change. Induction applies with the same slack. More than three slack units can be reduced to three.\par
+\section*{Extra edges}
+Assume \(k\ge12\). With one slack unit, only the six exceptional triples require work. Write the rows as \((u,v)\mid(w,M)\) with \(M\) the large bin. Use pure sizes \(u,v\) from the first row when distinct, and \(u,v-1\) otherwise, omitting zero. For the last \(w\) terms use \((1,i-1)\) in the second row. All other terms are pure stars in \(M\). The designated small sizes fit before this suffix since \(k-w\ge4\). Exactly one unit remains, in the first row for equal capacities and in \(M\) otherwise. For larger slack keep any \(T_k+1\) edges. The total size bound excludes length \(k+1\).\par
+\section*{Exact triangular size}
+Suppose \(x\ge k-1\). Three capacities at most four would put at most eight edges in one original star, impossible. Only repeated \(t=1\) or \(2\) remain. The two small bins cannot belong to the same star. Write the other capacities \(c\le d\), each at least \(k-1-t\).\par
+We use elementary subset sums. For \(h\ge3\), the sets of sums of \([2,h]\) and of the multiset \(2,2,3,\ldots,h\) omit only 1 and its reflection in the total. For \(1,3,4,\ldots,h\), \(h\ge4\), only 2 and its reflection are missing. Direct listing at the first two values of \(h\) in each case suffices, since adjoining \(h+1\) takes the union with a translate by \(h+1\), filling the two interior gaps.\par
+\textbf{Rows \((t,t)\mid(c,d)\).} For \(t=1\) take \(G_2=(1,1)\) from the first row. Use \(S_1\) and then \((1,i-1)\) for \(i\ge3\) from the second. Starting at usage \(k-2\) in \(c\), swaps and the choice for \(S_1\) give increments \(1,1,2,\ldots,k-2\), with no gap in the sums. For \(t=2\) use \((1,0)\) and \((1,2)\) for sizes one and three from the first row. In the second use \(S_2\) and \((1,i-1)\) from four onward. Starting at \(k-3\), the increments are \(2,2,3,\ldots,k-2\). The only relevant missing increment is one since \(c\le d\). Obtain it by changing the last term to \((2,k-2)\), which still contains its predecessor.\par
+\textbf{Rows \((t,c)\mid(t,d)\).} For \(t=1\), use the first small bin for \(G_1\) and the second row for \(G_k=(1,k-1)\). The remaining pure sizes \(2,\ldots,k-1\) have a subset summing to \(c\), since both \(c\) and \(d-k+1\) exceed one. For \(t=2\) use the first small bin for \(S_2\), and consume \((1,k-2),(1,k-1)\) from the second row at the end. Assign the pure sizes \(1,3,\ldots,k-2\) by subset sums, since \(c\) and \(d-(2k-3)\) exceed two.\par
+Finally if \(x\le k-2\), colour one edge of each star red and the rest blue, as in the original obstruction. A full chain must consume both red edges in the size-two term. Every subsequent term then uses both stars, requiring \(k-2\) small blue edges where only \(x-1\) are available. Conversely the large star has at least \(T_{k-1}\) edges and all sums from zero through \(T_{k-1}\) are attainable from \(1,\ldots,k-1\). This gives the matching lower bound in every colouring.\par
+\section*{Finite base}
+For reproducibility, start with the all-zero usage vector at smaller coordinate zero. For each size \(i\) retain all pairs of a usage vector and last smaller coordinate. For each previous coordinate \(s\) try \(t=s,s+1\) up to \(\lfloor i/2\rfloor\). Add \((i-t,t)\) in both orders to either row. Canonicalize by sorting each row and then sorting the rows. Every operation respects these symmetries. At each \(4\le i\le11\) enumerate nonnegative capacity vectors of sums \(T_i,T_i+1\). For the first sum require a pairing across rows with both original totals at least \(i-1\). For the second require positive totals. Each eligible vector contains a reachable vector. For the pure test fix \(t=0\), use \(i=11\), and allow slack zero through three. The failures are precisely the lists above. The A154 files verify.py and explore.py implement these finite tests. The unrestricted recursion with \(t=0\) also decides pure feasibility in \(O(km^3)\) states because the fourth usage is determined by the first three.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://doi.org/10.47443/ejm.2025.038}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://doi.org/10.61091/jcmcc129-01}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[3]}}\url{https://github.com/richcfno1/formal-math-studies/blob/4760ff31f8b3c39ffe653799e7e97a30e8514053/studies/ramsey-index-two-stars/lean/Index.lean}\par
+\endgroup
+\end{document}

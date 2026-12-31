@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H08-028}
+\hypersetup{pdftitle={A logarithmic deficit in the degree Ramsey number of the four-vertex path}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{A logarithmic deficit in the degree Ramsey number of the four-vertex path}{Bipartite graphs with large domination number rule out the suggested equality for every number of colours at least 2048. Together with the known star arboricity estimate this gives the order of the deficit.}
+\section*{The proposed equality}
+Let \(R_\Delta(P_4;s)\) be the least maximum degree of a simple graph in which every \(s\)-edge-colouring contains a monochromatic path on four vertices. {Kinnersley, Milans and West, Degree Ramsey Numbers of Graphs, paragraph preceding Problem 4.7}\src{1}, suggest that their upper bound \(2s-3\) might be exact for all \(s\ge4\).\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} For every \(s\ge2048\) we have \(R_\Delta(P_4;s)\le2s-4\). Moreover, using natural logarithms,\par
+\[ 2s-O(\log s)\le R_\Delta(P_4;s)  \le 2s-\log(2s)+4\log\log(2s)+O(1). \]
+Thus the suggested equality fails. The precise value asked for in Problem 4.7 is not determined here.\par
+\section*{Bipartite hosts with large domination number}
+In a bipartite graph without \(P_4\) each nontrivial component is a star. Indeed a cycle already contains such a path and a tree without one has diameter at most two. In each colour class, include all isolated vertices and pick one centre per component. These centres dominate the original graph \(G\), so each colour has at most \(|V(G)|-\gamma(G)\) edges. It is enough to construct a bipartite graph with more than \(s(|V(G)|-\gamma(G))\) edges.\par
+Put \(H(x)=-x\log x-(1-x)\log(1-x)\). Fix \(d\) and \(0<\varepsilon<1/2\) such that\par
+\[ (1-2\varepsilon)(1-\varepsilon)^d>2H(\varepsilon),  \qquad d>2s(1-\varepsilon). \]
+Take \(d\) independent uniform perfect matchings between shores of size \(N\). The expected number of pairwise edge collisions is \(\binom d2\), so with probability tending to one the underlying simple graph has at least \(dN-\sqrt N\) edges and maximum degree at most \(d\).\par
+Fix a candidate dominating set with parts of sizes \(a,b\), where \(a+b\le2\varepsilon N\) and, after exchanging shores, \(a\le\varepsilon N\). Images of the first part under the matchings are independent uniform \(a\)-subsets. They must cover every vertex outside the second part on the other shore. Generate each subset by independent choices of probability \(a/N\), conditioning on exactly \(a\) successes. As \(a\) is a binomial mode, each conditioning event has probability at least \(1/(N+1)\). Dropping the conditioning costs a factor at most \((N+1)^d\), giving the probability bound\par
+\[ (N+1)^d[1-(1-a/N)^d]^{N-b}  \le (N+1)^d\exp[-N(1-2\varepsilon)(1-\varepsilon)^d]. \]
+The binomial entropy bound gives at most \(\exp(2NH(\varepsilon))\) candidate sets. The first strict inequality thus excludes all of them with probability tending to one. The second ensures the desired edge excess for large \(N\).\par
+\section*{Parameters}
+Choose \(d=2s-4\), \(\varepsilon=65/(32s)\). Then \(2s\varepsilon=65/16>4\). For \(s\ge2048\) we have \(\varepsilon<0.001\), so \(2H(\varepsilon)\le0.002(1+\log1000)<0.016\), whereas\par
+\[ (1-2\varepsilon)(1-\varepsilon)^d  \ge0.998\exp[-65/(16\cdot0.999)]>0.998/60>0.016 . \]
+Here \(\log(1-x)\ge-x/(1-x)\).\par
+For large \(s\) take \(d=\lceil2s-\log(2s)+4\log\log(2s)\rceil\) and \(\varepsilon=(\log d-3\log\log d)/d\). The left side of the entropy condition is asymptotic to \((\log d)^3/d\), whereas the right side is \(O((\log d)^2/d)\). Also \(d-2s+2s\varepsilon\ge\log\log(2s)+o(1)\).\par
+For the opposite bound use {Alon, McDiarmid and Reed, Star arboricity}\src{2}. A graph of maximum degree \(\Delta\) has star arboricity at most its arboricity plus \(O(\log(\Delta+2))\). By the Nash-Williams formula the arboricity is at most \(\lfloor\Delta/2\rfloor+1\). Hence at maximum degree at most \(2s-C\log s\), for a large constant \(C\), the edges can be partitioned into \(s\) star forests, as required.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://math.wvu.edu/~kgmilans/research/degram/degram.pdf#page=19}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://doi.org/10.1007/BF01305230}\par
+\endgroup
+\end{document}

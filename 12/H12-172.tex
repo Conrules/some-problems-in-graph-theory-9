@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H12-172}
+\hypersetup{pdftitle={Linear clique dimension with an unrestricted number of rounds}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Linear clique dimension with an unrestricted number of rounds}{Füredi’s worst-case clique dimension is linear when the number of rounds is free. A shared family of stars gives an upper bound of n plus a squared logarithm, and counting gives a lower bound of half the order up to an additive constant. For interval graphs we determine the exponent at every fixed number of rounds.}
+\section*{The unrestricted problem}
+In one round choose a family of subsets of the vertex set. A pair passes the round if some member contains both endpoints. A representation of \(G\) in \(t\) rounds requires that a pair be an edge precisely when it passes every round. Its cost is the total number of subsets used, with multiplicity. Write \(cd_t(G)\) for the least such cost and \(cd(G)=\min_{t\ge1}cd_t(G)\).\par
+Z. Füredi, {Competition Graphs and Clique Dimensions, p. 188, Problem 5.4}\src{1}, asks for estimates on \(cd(n)=\max_{|V(G)|=n}cd(G)\). The minimization over the number of rounds takes place separately for each graph.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem 1.} For \(n\ge2\) and \(L=\lceil\log_2 n\rceil\),\par
+\[ n/2-O(1)\le cd(n)\le n-1+L(L+1). \]
+The lower bound holds with probability tending to one for \(G(n,1/2)\). The leading constant is undetermined.\par
+\section*{Sharing sets between unrelated blocks}
+Start with a single block containing all vertices. At each of \(L\) levels split every current block \(P\) into \(A_P,B_P\) as evenly as possible, taking \(A_P\) to be the smaller side if unequal. Retain a singleton as \(B_P\) with \(A_P\) empty. In this round we wish to enforce adjacency only for pairs separated by the current split within a common parent.\par
+Order each \(A_P\) locally. For each index \(j\) up to the largest \(|A_P|\), use one set obtained as follows. In every parent having a \(j\)-th vertex of \(A_P\), include that vertex and its neighbours in \(B_P\). Take the union of these contributions over all parents. These sets cover all edges crossing each split and no nonedges crossing that split.\par
+At depth \(h\) starting from zero, assign distinct \(h\)-bit strings to the at most \(2^h\) parents. Use the union of all first sides and the union of all second sides. For each bit also use two sets. One selects the first side in all parents with bit zero and the second side in all others. Its companion reverses the choices. These sets contain at most one side in each parent, so preserve the required exclusions. They cover every pair in the same child and every pair in different parents, since parents with different codes differ in some bit.\par
+\Needspace{9\baselineskip}
+Every edge passes each round and every nonedge fails at its first separation. The maximum parent size at depth \(h\) is \(m_h=\lceil n/2^h\rceil\). The number of shared star sets at that level is at most \(\lfloor m_h/2\rfloor=m_h-m_{h+1}\). These costs telescope to \(n-1\), and the auxiliary sets contribute at most \(\sum_{h=0}^{L-1}(2h+2)=L(L+1)\).\par
+\section*{Counting all choices of round boundaries}
+For a nonempty graph there is no empty round. A representation of cost \(r\ge1\) is encoded by \(r\) ordered subsets of a labelled \(n\)-set and one separator bit at each of the \(r-1\) gaps. Allowing also the edgeless graph, the number of represented graphs of cost at most \(R\) is at most\par
+\[ 1+\sum_{r=1}^R2^{nr+r-1}\le 2^{(n+1)R+1}. \]
+For \(R=\lfloor n/2-2\rfloor\) the ratio to \(2^{\binom n2}\) tends to zero exponentially. This proves Theorem 1.\par
+\section*{A fixed number of rounds for interval graphs}
+Füredi's Problem 5.3 asks also about special classes. For every fixed \(t\ge2\) we obtain\par
+\[ \Omega_t(n^{1/t})\le  \max_{G\text{ interval},\,|V(G)|=n}cd_t(G)  \le O_t\big(n^{1/t}(\log n)^{1-1/t}\big). \]
+Thus the exponent for interval graphs is \(1/t\). We leave the logarithmic gap open.\par
+For the lower bound take a matching with \(\lfloor n/2\rfloor\) edges and at most one isolate. From each round choose a witnessing set for each edge. Two edges with identical tuples of witnesses would force every pair of their endpoints to be adjacent. The product of the round sizes is therefore at least the number of edges. Apply the arithmetic-geometric mean inequality.\par
+For the upper bound replace interval endpoints by distinct ranks from 1 through \(2n\), taking left endpoints before right endpoints at ties. First divide this order into \(b_1\) nearly equal consecutive blocks. Use one set per block containing all intervals meeting that block. An intersecting pair passes. For a disjoint pair to pass, the right endpoint of the earlier interval and the left endpoint of the later one must occupy the same block.\par
+At each subsequent level \(j\) split every block into \(b_j\) nearly equal consecutive children, allowing empty children. Number them from 1 to \(b_j\). A set is specified by an integer threshold in each parent. Include an interval when the threshold in its left endpoint's parent is at least the child index of that endpoint and the threshold in its right endpoint's parent is at most its child index. Whenever the two facing endpoints of a surviving disjoint pair are separated into distinct children, no such set contains both intervals.\par
+To retain the edges, choose thresholds independently in the parents. Use 0 or \(b_j+1\) with probability \(1/4\) each and otherwise choose a uniform child index. For an intersecting pair, both left endpoints precede both right endpoints. Among at most four involved parent blocks at most one contains both types of endpoint. If there is such a block, some child index satisfies all its requirements, and in every other involved block one of the extreme thresholds works. The probability of joint inclusion is thus at least \(1/(128b_j)\) in the mixed case and \(1/256\) otherwise. By a union bound \(O(b_j\log n)\) sets suffice in the round.\par
+Take \(b_1=\lceil (2n)^{1/t}(\log n)^{1-1/t}\rceil\) and \(b_j=\lceil (2n/\log n)^{1/t}\rceil\) for \(j\ge2\). The product is at least \(2n\), so every final block has size at most one. Every nonedge has therefore failed some round. Adding the round costs proves the upper bound.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://old.renyi.hu/~furedi/PUBS3/furedi_099_Competition-graphs-and-clique-dimensions.pdf#page=6}\par
+\endgroup
+\end{document}

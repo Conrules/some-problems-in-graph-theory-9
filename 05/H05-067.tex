@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H05-067}
+\hypersetup{pdftitle={A finite test for the group-magic spectrum}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{A finite test for the group-magic spectrum}{We count constant-sum edge labellings with nonzero labels over a finite abelian group. For cyclic groups the count is an effective quasipolynomial in the modulus. A finite obstruction test in terms of subgroup data also applies to arbitrary abelian groups.}
+\section*{The forward spectrum problem}
+Fix a finite simple graph \(G=(V,E)\) of order \(n\ge1\) and size \(m\). Problem 2 of S. Lee, I. Wen and H. Sun, {On Group-Magic Graphs, p. 205}\src{1}, asks which abelian groups admit a labelling of \(E\) by nonzero elements with a common incident sum at all vertices. We give a finite criterion, without a polynomial running time claim. The inverse problem of realizing prescribed spectra is separate.\par
+\section*{Counting over a finite group}
+Write \(A[d]=\{a\in A:da=0\}\) and put \(B_0=A,\ B_1=2A\). For each spanning subgraph \((V,F)\), let \(b,t\) count bipartite and nonbipartite components, respectively. Let \(s\) be the greatest common divisor of the absolute differences of side sizes of the bipartite components, taking zero for an empty list. An isolate has difference one. Let \(\eta\) be one if a nonbipartite component has odd order, and zero otherwise.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} The number of admissible labellings is\par
+\[ \sum_{F\subseteq E}(-1)^{m-|F|}  |A|^{|F|-n+b}|A[2]|^t\,|A[s]\cap B_\eta|. \]
+All four component parameters in a summand refer to \(F\).\par
+Fix the common sum \(c\), allowing zero labels on \(F\) and forcing zero off \(F\). In a bipartite component with sides \(U,W\), summation gives \((|U|-|W|)c=0\). This suffices. Choose arbitrary values off a spanning tree, then solve each leaf equation and remove its vertex. The last equation follows from the signed sum of the equations. There are \(|A|^{e-v+1}\) choices in a component of size \(e\) and order \(v\).\par
+For a nonbipartite component fix a spanning tree and a further edge joining vertices on the same side of the tree. Choose arbitrary values on all other edges outside the tree. Leaf elimination now leaves a signed equation \(\pm2x=z\) for that further edge. Modulo \(2A\) the right side equals \(vc\), since each predetermined label occurs twice. Thus \(vc\in2A\) suffices and is necessary, and the number of choices is \(|A|^{e-v}|A[2]|\). The simultaneous condition on \(c\) is exactly \(c\in A[s]\cap B_\eta\). Every labelling determines its sum uniquely. Inclusion-exclusion over zero edges proves the formula.\par
+For \(A=\mathbb Z/k\mathbb Z\), the last factor is \(\gcd(k,s)\) for \(\eta=0\) and \(\gcd(k/\gcd(k,2),s)\) otherwise. Hence the count is a quasipolynomial of period dividing \(2\operatorname{lcm}(1,\ldots,n)\). Here \(\gcd(x,0)=x\). On each residue class the resulting polynomial is either identically zero or positive beyond the largest absolute root, since the values are nonnegative counts. A Cauchy root bound and a finite check below it give the exact cyclic spectrum. If index one stands for the integers rather than a cyclic group, use the following criterion instead.\par
+\section*{Arbitrary abelian groups}
+Subtract one fixed row of the unsigned vertex-edge incidence matrix from every other row and discard the fixed row. Call the resulting matrix \(M\). Apply Smith reduction \(UMV=D\), with nonzero diagonal entries \(d_1,\ldots,d_r\). The constant-sum solutions are \(x=Vy\) with \(y\in K=\prod_{j=1}^m H_j\), where \(H_j=A[d_j]\) for \(j\le r\) and \(H_j=A\) otherwise. Integer unimodular transformations act invertibly on every abelian group.\par
+For each edge \(i\) let \(\phi_i(y)=(Vy)_i\). Let \(J\) consist of the indices with finite image \(\sum_j V_{ij}H_j\). Put \(g_j=\gcd_{i\in J}|V_{ij}|\), again allowing zero. The group \(L_j=g_jH_j\) is finite by the integer Bézout identity. For \(i\in J\), put \(b_{ij}=V_{ij}/g_j\) if \(g_j>0\), and zero otherwise.\par
+\textbf{Criterion.} There exists a valid labelling if and only if some \(z\in\prod_jL_j\) satisfies \(\sum_j b_{ij}z_j\ne0\) for every \(i\in J\).\par
+Necessity follows by setting \(z_j=g_jy_j\). Conversely lift a passing tuple to \(y^0\in K\). The kernel \(K_0\) of \(y\mapsto(g_jy_j)_j\) has finite index and is annihilated by all \(\phi_i\) with \(i\in J\). Each remaining \(\phi_i\) still has infinite image on \(K_0\). For each such \(i\), independently choose \(u_i\) uniformly among \(m+1\) elements of \(K_0\) with distinct images under \(\phi_i\). Conditional on all other choices, the probability that \(\phi_i(y^0+\sum u_j)=0\) is at most \(1/(m+1)\). The union bound proves existence. For an abstract group the test presupposes the stated finiteness information and operations in the finite images. It requires no enumeration of an infinite group.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://combinatorialpress.com/article/jcmcc/Volume%20038/vol-038-paper%2018.pdf#page=9}\par
+\endgroup
+\end{document}

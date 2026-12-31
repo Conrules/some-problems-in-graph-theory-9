@@ -1,0 +1,77 @@
+\documentclass[10pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H11-155}
+\hypersetup{pdftitle={Large diameter with few induced subgraph types}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\linespread{1.04}\selectfont\setlength{\parskip}{2pt plus .5pt}\setlength{\textheight}{705pt}\titlespacing*{\section}{0pt}{9pt}{3pt}
+\papertitle{Large diameter with few induced subgraph types}{We refute Huynh’s diameter-seven conjecture. Integer partitions give the sharp leading term of the maximum diameter as a function of the order at which few types occur.}
+\section*{The diameter question}
+Let \(p_G(i)\) count isomorphism types of induced subgraphs of order \(i\). In the {2011 discussion of graphs with few induced subgraphs}\src{1}, T. Huynh conjectured that if \(G\) and its complement are connected and nonbipartite and \(p_G(i)\le i\) for some \(3<i<|G|/2\), then the diameter is at most seven. We use the finite-core idea in D. S. Stones's answer there. {Cameron's question with transitivity conditions}\src{2} has a different scope.\par
+\textbf{Counterexample.} Take a path \(v_1,\ldots,v_7\), add two vertices forming a triangle with \(v_7\), and attach 1016 leaves to \(v_1\). The diameter is eight. The complement contains a clique of leaves and is connected, since a disconnected complement forces diameter at most two in the original graph. For \(i=512\), a choice on the nine core vertices specifies the induced type, the remaining chosen vertices being interchangeable. Thus \(p_G(i)\le2^9=i\) and the order is \(1025>2i\).\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} Under the stated hypotheses the largest possible diameter at fixed \(i\) is \((3/(2\pi^2)+o(1))(\log i)^2\), with natural logarithms.\par
+\section*{Upper bound}
+First \(p_G(r)\le p_G(s)\) when \(r\le s\le n-r\). Map a real function on \(r\)-sets to its sum over the \(r\)-subsets of each \(s\)-set. This preserves functions constant on induced types. It is injective even on all functions. Indeed, if all sums vanish, compare two \(s\)-sets differing by \(x,y\). For each \((s-1)\)-set off this pair the sum of \(f(A+x)-f(A+y)\) over its \((r-1)\)-sets is zero. Induction starting at \(r=0\) applies because \(n-2\ge r+s-2\). Hence \(f\) is invariant under single exchanges and is constant, thus zero. Comparing dimensions proves the assertion.\par
+A geodesic of length \(d\) contains every induced linear forest on \(r\) vertices with at most \(d+2-r\) components. Separate successive path components by one unused vertex. Thus \(p_G(r)\) is at least the number of partitions of \(r\) into at most \(d+2-r\) parts. For \(4\le r\le r_0=\lfloor(d+2)/2\rfloor\) this gives the full partition number \(p(r)>r\), starting at \(p(4)=5\). Consequently \(i>r_0\).\par
+For unbounded \(d\) put \(s=d-\lfloor d^{3/4}\rfloor\). If \(i<s\), monotonicity gives \(i\ge p(r_0)>s\) for large \(d\) by the Hardy-Ramanujan partition asymptotic, a contradiction. Therefore \(i\ge s\). By conjugating partitions and removing the largest part, at most \(s p(s-L-1)\) partitions have more than \(L=d+2-s\) parts. Since \(\log p(u)=\pi\sqrt{2u/3}+O(\log u)\), this loss is \(o(p(s))\). Taking logarithms of \(i\ge p_G(i)\ge p_G(s)\) gives the upper bound.\par
+\section*{Lower bound}
+Use the same construction on a path of order \(d\), with \(N=2i+1-(d+2)\) leaves. Record the lengths of the selected initial and final runs on the path, the partition of the remaining selected path vertices into run lengths, and the number selected from the two added triangle vertices. Handle the entire path separately. These data determine the leaf count and the type. Hence at most \(3(d+1)^3p(d)+3\) types occur. Take the largest \(d\) for which this bound is at most \(i\). The same partition asymptotic at \(d\) and \(d+1\) yields \(d\sim3(\log i)^2/(2\pi^2)\), so \(N\ge i\) eventually. The diameter is \(d+1\), as required.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://mathoverflow.net/questions/72161/graphs-with-few-induced-subgraphs}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://cameroncounts.github.io/web/QM/oldprob.html}\par
+\endgroup
+\end{document}

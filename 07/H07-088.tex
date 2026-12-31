@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H07-088}
+\hypersetup{pdftitle={Maximum minimal capacitated domination on trees}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Maximum minimal capacitated domination on trees}{A tree algorithm tracks every feasible subchoice of a proposed centre set using eight Boolean entries. It handles individual capacities and weights, runs in linear time for bounded capacities and contrasts with NP-completeness on planar subcubic graphs.}
+\section*{Minimality under capacity constraints}
+Let \(G\) be a finite simple graph. A centre set \(S\) is feasible if each vertex outside \(S\) can be assigned to one adjacent centre and at most \(r_v\) vertices are assigned to centre \(v\). Minimality means that no proper subset is feasible, even after reassignment. With uniform capacity \(r\), denote the maximum cardinality of a minimal feasible set by \(\kappa^r(G)\).\par
+S. T. Hedetniemi asks for the decision complexity and a tree algorithm in {Unsolved Algorithmic Problems on Trees, Section 5.9, NP-problem 28 and Algorithm 36}\src{1}.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} Testing \(\kappa^r(G)\ge k\) is NP-complete for input \(r\) and for every fixed \(r\ge3\), even on planar subcubic graphs. On trees, maximum weight among minimal feasible sets with individual capacities can be computed in\par
+\[ O\left(\sum_v (1+\deg v)(2+\min(r_v,\deg v))^2\right) \]
+arithmetic operations. This is linear for bounded capacities and at most cubic in general.\par
+For the decision statement, test feasibility by a flow from unit demands outside \(S\) to adjacent centres with sink capacities \(r_v\). Adding a centre preserves feasibility by dropping its previous demand. Hence it suffices to test \(S\) and each one-vertex deletion. For hardness use the NP-hardness of upper domination on planar subcubic graphs proved by {Bazgan et al., Upper Domination: Complexity and Approximation}\src{2}. On these graphs capacity at least three imposes no restriction. The reduction makes no assertion about fixed capacities one and two.\par
+\section*{A table over all subsets}
+Root the tree. For a fixed primary set \(S_v\) in the subtree at \(v\), record all possibilities for a candidate \(S'_v\subseteq S_v\). A flag \(e\) equals one exactly for a strict deletion. For each flag record four possible interfaces with the parent.\par
+\entry{\(C_0,C_1\) mean that \(v\) is a candidate centre, respectively without or with service to its parent. Reserving this service consumes one unit.}
+\entry{\(N_0,N_1\) mean that \(v\) is a noncentre served respectively by a child or by its parent.}
+All other vertices of the subtree must be served internally if required. The eight truth values form a profile. For each of at most 256 profiles keep the greatest weight of a primary set producing exactly that profile. Distinguishing the complete set of possibilities prevents using incompatible deletion tests from different primary sets.\par
+Fix \(x=1_{v\in S_v}\), truncate the capacity to \(R=\min(r_v,\deg v)\), and merge children successively. For a given selection of child profiles keep one combined key containing both of the following data.\par
+\textbf{Candidate centre.} If \(x=1\), maintain for each deletion flag the minimum number of children requiring service from \(v\). Initialize the two minima at \(0,\infty\). A child may use \(C_0,N_0,N_1\). Add one exactly for \(N_1\), combine flags by logical OR, and minimize for each resulting flag. Values above \(R\) become infinite. If \(x=0\) both minima remain infinite.\par
+\textbf{Candidate noncentre.} Maintain the possible pairs \((c,e)\) of the number of children serving \(v\) and the combined child deletion flag. Initially only \((0,0)\) occurs. A child may use \(C_0,N_0,C_1\). Only \(C_1\) increments \(c\). Discard sums above one and combine flags by OR.\par
+For each input key try every stored profile of the next child and compute both updates with that same profile. Add its stored weight, keeping the greatest sum for each updated key. At the end a minimum \(m_e\le R\) allows \(C_0\) and \(m_e+1\le R\) allows \(C_1\). A pair \((c,e)\) allows \(N_{1-c}\) with flag \(e\lor x\), since omitting a primary centre deletes it. Add the weight of \(v\) if \(x=1\).\par
+\section*{Correctness and running time}
+For a fixed primary set the child assignments interact only through service on their parent edges. The centre case has only an upper constraint, so retaining the minimum demand separately for each flag is exact. The noncentre case records every possible count up to one. These observations inductively give every interface and no spurious one, including at leaves via the initial keys. Equal keys admit identical continuations, justifying maximization.\par
+At the root accept a zero-flag \(C_0\) or \(N_0\) and prohibit both one-flag versions. This is precisely feasibility without any feasible proper subset. Each merge has at most \(16(R+2)^2\) keys per primary bit and a constant number of profiles per child. This proves the time bound. Storing the choices recovers an optimal primary set. A final flow supplies its assignment.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://doi.org/10.1080/09728600.2006.12088803}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://hpi.de/friedrich/docs/publications/2016/IWOCA.pdf}\par
+\endgroup
+\end{document}

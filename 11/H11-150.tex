@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H11-150}
+\hypersetup{pdftitle={Completing the nexus description of equality in the Guo bound}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Completing the nexus description of equality in the Guo bound}{Two graph templates with semidefinite conditions on the edges outside the nexus describe equality at every level at least two. The tests follow from the inertia of a Schur complement.}
+\section*{Statement}
+Order the Laplacian eigenvalues \(\mu_i\) and degrees \(d_i\) of a finite simple graph in descending order. The inequality of Guo was established by {Brouwer and Haemers}\src{1} with its stated exceptions. We consider equality, using the nexus classification of {Greaves, Munemasa and Peng, Theorem 2.4}\src{2}. They also handle equality at levels at most one. Write \(L_F\) for a Laplacian and use the positive semidefinite order.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} For \(m\ge2,\ t\ge2\), equality \(\mu_m=d_m-m+2=t\) holds precisely in the following families.\par
+\entry{Take \(K_m\) and give each centre \(a=t-1\) private neighbours. On these groups of size \(a\) add a graph \(H\) satisfying \((m-1)L_H\preceq L_{K_{a,\ldots,a}}\). Add any disjoint graph with largest Laplacian eigenvalue at most \(t\).}
+\entry{For \(m=2\), take two independent centres with identical neighbourhood \(A\) of size \(t\). Allow a further set \(B\) missing both centres. On \(A\cup B\) add a graph \(H\) such that for \(z=\mathbf1_A\),}
+\[ x^{\mathsf T}(L_H+2\operatorname{diag}z)x\le t x^{\mathsf T}x\qquad(x\perp z). \]
+These conditions use only the exterior graph and the specified groups. In the second test one can use differences from one fixed coordinate of \(A\) and the coordinate vectors of \(B\) as a rational basis.\par
+\section*{Reduction}
+Choose \(m\) vertices of highest degree. Delete every edge missing them, and set aside isolated vertices. Their degrees are unchanged, so the new \(m\)-th degree is still \(m+t-2\ge m\). In particular the exceptional clique with isolates is excluded. Laplacian monotonicity and the lower bound force equality on this graph as well. The selected vertices form an \(m\)-nexus, a set of highest-degree vertices meeting all edges. The cited theorem gives precisely the two cores above. In the four-cycle case either shore can be the nexus. We must determine which edges can be restored.\par
+\Needspace{9\baselineskip}
+\section*{The clique core}
+First omit the extra isolates. Let \(D\) be the group incidence matrix with one row per centre. With \(J\) the all-ones matrix of the required size, the centre block of \(L-tI\) is \(C=(m-1)I-J\), with \(m-1\) positive and one negative eigenvalue. Its inverse is \((I-J)/(m-1)\). The cross block is \(-D\), so the Schur complement is\par
+\[ L_H-aI-(D^{\mathsf T}D-J)/(m-1)=L_H-L_{K_{a,\ldots,a}}/(m-1). \]
+It always kills the all-ones vector. By inertia, equality holds exactly when this complement is negative semidefinite. Its diagonal gives \(\deg_H\le a\), ensuring the required degree order.\par
+Before restoration the eigenvalue \(t\) is simple, with vector equal to \(-a\) on the centres, one on the private neighbours and zero on extra isolates. Indeed the complete multipartite Laplacian has a one-dimensional kernel. Adding any edge between a private neighbour and an extra vertex increases the quadratic form strictly on this vector. On the span of the top \(m\) eigenvectors the shifted form had just this null direction. It becomes positive definite there, violating equality by the minimax principle. Thus the extra graph is disjoint and must have largest eigenvalue at most \(t\), since the core already has \(m-1\) eigenvalues above \(t\). Conversely that condition suffices, and its degrees are at most \(t\) by the diagonal bound.\par
+\section*{The two independent centres}
+The antisymmetric centre direction is in the kernel of \(L-tI\). In the symmetric centre direction and exterior coordinates the remaining matrix is\par
+\[ \begin{pmatrix}0&-\sqrt2 z^{\mathsf T}\\-\sqrt2 z&R\end{pmatrix},\qquad  R=L_H+2\operatorname{diag}z-tI. \]
+Separate \(z/\sqrt t\) from its orthogonal complement. The leading two by two block has determinant \(-2t\), and its inverse has zero lower-right entry. Only the second coordinate couples to the remainder. Hence the positive index is one plus the positive index of \(R\) restricted to \(z^\perp\). This gives the second test. For \(b\in B\), testing \(e_b\) bounds its degree by \(t\). For distinct \(p,q\in A\), testing \(e_p-e_q\) gives\par
+\[ \deg_H(p)+\deg_H(q)+2\mathbf1_{pq\in E(H)}\le2t-4. \]
+At most one exterior vertex has total degree above \(t\), and the two centres have degree \(t\). Thus \(d_2=t\), completing both directions.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://doi.org/10.1016/j.laa.2008.06.008}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://arxiv.org/abs/1707.03221}\par
+\endgroup
+\end{document}

@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H08-109}
+\hypersetup{pdftitle={Super edge-magic total labellings of mixed square and triangle books}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Super edge-magic total labellings of mixed square and triangle books}{Inserting new triangle pages into signed-permutation constructions settles every positive even square count. For odd square counts an arithmetic obstruction gives finite lists, which are exact for one, three, five and seven squares.}
+\section*{Mixed books}
+Form \(H_{m,n}\) from the edge \(XY\), \(m\) private three-edge paths \(X a_i b_i Y\) and \(n\) private two-edge paths \(X z_j Y\). There are \(p=2m+n+2\) vertices and \(q=3m+2n+1\) edges. A super edge-magic total labelling bijectively labels the vertices by \(1,\ldots,p\) and the edges by \(p+1,\ldots,p+q\) so that the sum on each edge and its endpoints is constant. Equivalently the \(q\) endpoint sums run through \(s,\ldots,s+q-1\). Indeed assign to an edge of sum \(w\) the label \(p+q+s-w\).\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} For every even \(m\ge2\) and every \(n\ge1\), \(H_{m,n}\) has a super edge-magic total labelling.\par
+This answers Problem 1 in {B. Swita et al., A Partial Solution to an Open Problem on Super Edge-Magic Total Labelings of (4, 3)-Cycle Books Graphs}\src{1}. They gave the first two triangle counts. We also obtain a necessary condition for Problem 2 and settle the first four odd values of \(m\).\par
+\section*{Inserting arbitrarily many triangles}
+Start with central labels \(x<y\). Suppose \(x<L\le y\) and for every existing pair of adjacent labels \(u,v\),\par
+\[ [u\ge L]+[v\ge L]=[u+v\ge x+L]+[u+v\ge y+L]. \]
+Here brackets denote indicators. In our applications both cuts lie in the original sum interval. Increase each old label at least \(L\) by \(t\), and give \(t\) new triangle vertices labels \(L,\ldots,L+t-1\). The old sums in the three consecutive ranges separated at \(x+L,y+L\) shift by \(0,t,2t\). The new sums fill the gaps of length \(t\) starting at \(x+L\) and \(y+L+t\). The vertex labels are again consecutive, so the extension works for every \(t\ge0\).\par
+\section*{Signed sums}
+Put \(A_h=\{-h,\ldots,-1,1,\ldots,h\}\). For \(h=0\) or \(h\ge3\) there is a permutation \(\pi\) of \(A_h\) such that the sums \(a+\pi(a)\) also permute \(A_h\).\par
+To prove this, use {Simpson's perfect Langford theorem}\src{2}. For \(k\ge2d-1\), with \(k\equiv0,1\pmod4\) for odd \(d\) or \(k\equiv0,3\pmod4\) for even \(d\), one may pair positions \(1,\ldots,2k\) so that the differences are \(i=d,\ldots,d+k-1\). For the pair \(a_i<b_i\) of difference \(i\), take\par
+\[ (i,\ d+k-1+a_i,\ d+k-1+b_i). \]
+These triples partition \([d,d+3k-1]\) and each has form \((a,b,c)\) with \(a+b=c\). The cycles \((a,b,-c)\) and \((-a,-b,c)\) give a permutation on the six signed symbols with the required sum property.\par
+For \(h\ge73\) take \(b\) from the following row, \(d=b+1\), \(k=(h-b)/3\).\par
+\[ \begin{array}{c|rrrrrrrrrrrr}  h\bmod 12&0&1&2&3&4&5&6&7&8&9&10&11\\ \hline  b&3&10&5&3&4&5&6&4&8&6&10&8  \end{array} \]
+Each column satisfies the stated congruences and \(h\ge7b+3\) ensures the density condition. Apply the triples to the new symbols beyond a solution on \(A_b\). The empty solution and the triple \((1,2,3)\) give the cases 0 and 3.\par
+For reproducibility the finite part uses the Stage 08 A109 file signed\_bases.json. Each of its 37 arrays has rows \((a,b,c)\). Verify \(a+b=c\) throughout and sort each column separately to check that it equals the ordered \(A_h\) for the indicated key \(h\). Mark 0 and the verified keys. For \(h=3,\ldots,72\) mark \(h\) also whenever a marked \(b<h\) gives integral \(k\) satisfying the three Langford tests above. This marks every required \(h\), including the bases in the table. These are positive certificates, so completeness of the search that found them is immaterial.\par
+\section*{The even construction}
+Write \(m=2r\). For \(r=1\) or \(r\ge4\), start with no triangles and put\par
+\[ x=r+1,\qquad y=3r+2,\qquad L=2r+2,\qquad s=r+3. \]
+Use the following ordered internal labels along the square pages from \(X\) to \(Y\) as follows.\par
+\[ (2r+1,1),\quad(4r+2,L),\quad  (x+a,y+\pi(a))\quad(a\in A_{r-1}). \]
+The ordinary first entries run from 2 through \(2r\) except \(x\), and their second entries from \(2r+3\) through \(4r+1\) except \(y\). Together the labels exhaust \(1,\ldots,4r+2\).\par
+Group the edges by the number of endpoints at or above \(L\).\par
+\entry{Zero. The low neighbours of \(X\) give \([r+3,3r+2]\) except \(2r+2\), supplied by the first special middle edge.}
+\entry{One. The ordinary middle edges and the central edge give \([3r+4,5r+2]\) by the sum permutation. The edge from \(Y\) to label 1 and that from \(X\) to label \(4r+2\) supply \(3r+3,5r+3\).}
+\entry{Two. The high neighbours of \(Y\) give \([5r+4,7r+3]\) except \(6r+4\), supplied by the second special middle edge.}
+These intervals meet the insertion condition. For \(m=4,6\) start with one triangle. The following seeds specify \((x,y,L,s)\), the triangle label and the square pairs.\par
+\entry{For \(m=4\) use \((3,9,6,5)\), label 4, and \((2,7),(5,1),(8,10),(11,6)\).}
+\entry{For \(m=6\) use \((4,12,8,6)\), label 11, and \((2,10),(3,14),(5,13),(6,8),(7,1),(15,9)\).}
+Substitution gives consecutive sums cut respectively at \(9,15\) and \(12,20\). Insertion proves the theorem.\par
+\section*{Odd square counts}
+Let \(D=m+n-1\) and \(h=(m+3)/2\) for odd \(m\). Summing endpoint sums by degrees gives\par
+\[ D(x+y)=qs+q(q-1)/2-p(p+1),\quad  x+y=D+2s-2+\frac{h(2s-m-6)}D . \]
+The minimum sum is at least 3 and the maximum at most \(2p-1\), giving \(3\le s\le m+3\). Hence \(2s-m-6\) is odd of absolute value at most \(m\). In particular \(D/\gcd(D,h)\) must be odd and at most \(m\), and \(n\le mh-m+1\).\par
+Testing the last divisibility condition over this finite interval gives the following complete lists of positive \(n\) in four cases.\par
+\[ \begin{array}{c|l} m&n\\ \hline 1&1,2\\ 3&1,7\\ 5&1,2,6,8,16\\ 7&1,9,19,29 \end{array} \]
+For sufficiency use the thirteen accompanying odd-page JSON witnesses, one per displayed pair. For each file read the central labels and ordered page pairs, interpreting a null second entry as a triangle. Check that the vertex labels sort to \(1,\ldots,p\), that page counts match, and that sorting the central sum together with all two or three path sums gives \(s,\ldots,s+q-1\). Both verification procedures are implemented in the accompanying checks. No sufficiency claim is made for general odd \(m\).\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://doi.org/10.1155/ijmm/5582258}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://doi.org/10.1016/0012-365X%2883%2990008-0}\par
+\endgroup
+\end{document}

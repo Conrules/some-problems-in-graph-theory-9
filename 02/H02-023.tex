@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H02-023}
+\hypersetup{pdftitle={The mixed-parity threshold for two bounded-degree colour classes}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{The mixed-parity threshold for two bounded-degree colour classes}{For odd k and positive even l we determine the minimum number of vertices of degree k plus l in an obstruction to splitting the edges into parts of maximum degrees k and l. A count of odd components in a factor obstruction also characterizes equality.}
+\section*{Saturated vertices}
+Let \(k\) be odd and positive, let \(\ell\) be even and positive, and put \(d=k+\ell\). In a finite simple graph \(G\) with \(\Delta(G)\le d\) call a vertex saturated if it has degree \(d\). A legal red-blue colouring of the edges has red degrees at most \(k\) and blue degrees at most \(\ell\). Let \(m(k,\ell)\) be the largest number of saturated vertices up to which a legal colouring is guaranteed.\par
+Győri and Schelp, {Two-edge colorings of graphs with bounded degree in both colors}\src{1}, determined the cases of equal parity. Their Theorem 1(iii) bounds the remaining threshold between \(d\) and \((k+1)(d+2)-1\). We show that the latter value is exact.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} Put \(M=(k+1)(d+2)\). Then \(m(k,\ell)=M-1\). Among graphs with exactly \(M\) saturated vertices, a legal colouring fails to exist precisely when some vertex \(z\) has the following property. There are \(k+1\) components of \(G-z\), each consisting of \(d+2\) saturated vertices of \(G\), with an odd number of edges from each such component to \(z\).\par
+The condition permits additional components. The separate size Ramsey problem for star forests is outside the assertion.\par
+\section*{The factor obstruction}
+A red spanning subgraph must have degrees between \(g(v)=\max(0,d_G(v)-\ell)\) and \(f(v)=\min(k,d_G(v))\). These bounds are sufficient as well. Suppose such a subgraph does not exist. By the {factor theorem of Lovász}\src{2}, there are disjoint sets \(S,T\) such that\par
+\[ q>\phi=\sum_{v\in S} f(v)-\sum_{v\in T}g(v)+\sum_{v\in T}d_{G-S}(v). \]
+Here \(q\) counts the components \(C\) of \(G-(S\cup T)\) on which \(g=f\) everywhere and \(\sum_{v\in C}f(v)+e(C,T)\) is odd. Equality of the bounds requires saturation or degree zero. An isolated vertex fails the parity test. Thus every vertex in a counted component is saturated and \(k|C|+e(C,T)\) is odd.\par
+Choose a violating pair with \(|S|\) minimum. If \(v\in S\) has degree less than \(k\), removing it from \(S\) decreases \(\phi\) by \(d_G(v)-e(\{v\},T)\). At most this many previously counted components touch \(v\), and all others remain counted. The strict inequality persists, a contradiction. Thus the first sum in \(\phi\) equals \(k|S|\).\par
+\Needspace{9\baselineskip}
+Write \(a_C=e(C,S)\), \(b_C=e(C,T)\), with sums \(a,b\) over the counted components. Since \(d\) and \(k\) are odd,\par
+\[ |C|\equiv a_C+b_C,\qquad |C|+b_C\equiv1 \pmod 2. \]
+In particular \(a_C\) is positive and odd, so \(a\ge q\).\par
+Let \(T'\) consist of vertices in \(T\) of degree greater than \(\ell\), and put \(T_0=T\setminus T'\). Write \(s=|S|\), \(t=|T'|\), \(E=e(S,T')\), \(L=\sum_{v\in T_0}d_{G-S}(v)\). Then\par
+\[ \phi=ks+\ell t-E+L,\qquad  \phi\ge\ell(t-s)+a,\qquad \phi\ge k(s-t)+b. \]
+Indeed \(ds-E\ge a\), and \(dt-E\) together with \(L\) covers all edges counted by \(b\).\par
+The first inequality with \(q>\phi\) forces \(h=s-t\ge1\). The second yields \(q-b\ge kh+1\). Hence at least \(kh+1\) counted components have \(b_C=0\), and these components have odd order. Among them let \(j\) have order \(c\le d\). For each of these small components simplicity gives\par
+\[ a_C\ge c(d-c+1)\ge d. \]
+Consequently \(a\ge q+(d-1)j\), and the first inequality implies \((d-1)j<\ell h\le(d-1)h\). Thus \(j\le h-1\). At least\par
+\[ kh+1-(h-1)=(k-1)h+2\ge k+1 \]
+counted components have order at least \(d+2\), proving the required lower bound of \(M\) saturated vertices.\par
+\section*{Equality and sharpness}
+If there are exactly \(M\) saturated vertices, these large components exhaust them. Thus \(q=k+1\), \(b=0\), each has order \(d+2\), and \(q\ge kh+1\) gives \(h=1\). All vertices of \(T'\) now have degree at most \(d-1\), so \(E\le(d-1)t\). Substitution gives \(\phi\ge k+t+L\). Hence \(t=L=0\) and \(S=\{z\}\). Since no counted component meets \(T\) by an edge, they are components of \(G-z\). Each sends an odd number of edges to \(z\).\par
+Conversely each such component must send an odd number of red edges to \(z\), by summing its forced red degrees \(k\) over its odd number of vertices. This exceeds the red capacity of \(z\) across the \(k+1\) components.\par
+For existence use the construction of Győri and Schelp. Take \(k+1\) copies of the complement of \(P_3\sqcup ((d-1)/2)K_2\), each on \(d+2\) vertices. Join a new \(z\) to the middle vertex of the original path in each copy. All vertices in the copies are saturated, and \(z\) has degree \(k+1<d\). The preceding parity obstruction applies, proving sharpness.\par
+\par\Needspace{22\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://doi.org/10.1016/S0012-365X%2801%2900238-2}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://doi.org/10.1016/S0021-9800%2870%2980033-3}\par
+\endgroup
+\end{document}

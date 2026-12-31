@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H08-102}
+\hypersetup{pdftitle={A strict local maximum for Lights Out on unlabelled graphs}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{A strict local maximum for Lights Out on unlabelled graphs}{At the matching threshold and one missing edge beyond it, the complement has exactly one successful isomorphism type for each order at least four. Strict growth of the orbit count proves the local maximum at every order. Labelled sampling reverses the comparison.}
+\section*{The fixed-size probability}
+In Lights Out on a simple graph a move toggles one vertex and its neighbours. Let \(p(n,e)\) be the probability that every initial configuration can be cleared when an unlabelled graph of order \(n\) and size \(e\) is chosen uniformly. Write \(N=\binom n2\), \(r=\lfloor n/2\rfloor\), and \(g(n,j)\) for the number of isomorphism classes of graphs with \(n\) vertices and \(j\) edges.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} For every \(n\ge2\), the sequence \(p(n,e)\) has a strict local maximum at \(e=N-r\), with a one-sided comparison for \(n=2\).\par
+This settles the first question in B. Forrest and R. Goyal, {Lights Out on Nearly Complete Graphs, Sections 1 and 9}\src{1}. Their Theorem 7.1 gives an eventual result. Our comparison is local and makes no assertion about the entire range in their second question.\par
+\section*{A matching criterion}
+Let \(H\) denote the complement of the game graph, with adjacency matrix \(A\). The move matrix over \(\mathbb F_2\) is \(A+J\), where \(J\) is all ones. Universal solvability is equivalent to invertibility. The rank-one determinant identity gives\par
+\[ \det(A+J)=\det A+\mathbf1^{\mathsf T}\operatorname{adj}(A)\mathbf1 . \]
+The adjugate is symmetric, so its off-diagonal terms cancel. A zero-diagonal symmetric adjacency matrix has determinant equal modulo two to the number of perfect matchings. In the expansion, reverse the first cycle of length at least three, ordered by least element, to cancel all terms except products of transpositions. Thus invertibility is equivalent to odd parity of the number of size-\(r\) matchings of \(H\). For odd \(n\) this counts each near-perfect matching by its unique missed vertex.\par
+With fewer than \(r\) complement edges no graph succeeds. At \(r\) only a matching with the remaining vertex, if any, isolated succeeds. At \(r+1\) an additional edge must link distinct matching edges or join an isolated vertex to a matched one. The first option gives a four-vertex path and a unique size-\(r\) matching. The second gives a three-vertex path and exactly two choices. Thus for \(n\ge4\) exactly one isomorphism class succeeds at each of \(r,r+1\).\par
+\section*{Strict growth of the denominator}
+On the \(N\) pairs of vertices let \(V_j\) be the real vector space with orthonormal basis the \(j\)-subsets. The raising operator \(U\) sends a subset to the sum of its one-element enlargements and \(D\) is its adjoint. Counting the two possible orders of a deletion and an insertion gives \(DU-UD=(N-2j)I\) on \(V_j\). Hence\par
+\[ \|Uv\|^2=\|Dv\|^2+(N-2j)\|v\|^2. \]
+For \(j<N/2\) this is an injection also on the spaces fixed by vertex permutations. Their dimensions are the orbit counts \(g(n,j)\).\par
+Take \(n\ge6\) and \(k=r+1\). Choose \(k\) distinct spokes \(e_i\) at one vertex and \(k\) distinct edges \(f_i\) of a cycle on all the other vertices. Represent subsets by squarefree monomials and form\par
+\[ h=\prod_{i=1}^k(x_{e_i}-x_{f_i}). \]
+All variables used are distinct. Since \(D\) acts by the sum of the partial derivatives, \(Dh=0\). The average of \(h\) over vertex permutations is nonzero. Only the all-spoke term gives a star with \(k\) edges, since every other vertex has degree at most three and \(k\ge4\). The averaged vector is fixed and orthogonal to the image of \(U\). As \(r<N/2\), this proves \(g(n,r+1)>g(n,r)\).\par
+At orders four and five the two-edge graphs have two types, adjacent or disjoint edges. The three-edge types are a triangle, a claw, a four-vertex path and, only at order five, a three-vertex path with a disjoint edge. Therefore\par
+\[ p(n,N-r)=1/g(n,r)>1/g(n,r+1)=p(n,N-r-1) \]
+for every \(n\ge4\). The other neighbour has probability zero. For order three the two-edge complement is a three-vertex path and fails, so both neighbours of the peak have probability zero. Order two follows directly.\par
+\section*{Why unlabelled sampling matters}
+If the complement were sampled uniformly among labelled graphs instead, the successful matching can be extended to the successful path type by choosing two matched edges and one of four links. The unique matching allows reconstruction. The ratio of the two probabilities, at \(r+1\) missing edges relative to \(r\), would be\par
+\[ 4\binom r2\frac{r+1}{N-r}. \]
+For \(n=2r\) this is \(r+1\), and for \(n=2r+1\) it is \((r^2-1)/r\). Both exceed one for \(r\ge2\).\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://arxiv.org/pdf/2508.09341#page=2}\par
+\endgroup
+\end{document}

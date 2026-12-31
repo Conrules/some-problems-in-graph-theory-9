@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H05-072}
+\hypersetup{pdftitle={Sharp matching inequalities across realizations of a degree sequence}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Sharp matching inequalities across realizations of a degree sequence}{The largest matching across realizations has size at most twice the square of the smallest maximal matching across realizations. We attain equality at every positive integer scale, disprove a proposed exact lower bound, and give a polynomial algorithm for the latter minimum.}
+\section*{Two questions about maximal matchings}
+Let \(d\) be a graphic sequence in nonincreasing order. Across all its simple realizations let \(a(d)\) be the largest matching size and \(b(d)\) the least size of a maximal matching. P. L. Erdős, S. R. Kharel, T. R. Mezei and Z. Toroczkai, {New Results on Graph Matching from Degree-Preserving Growth, Section 4}\src{1}, conjecture in (19) that \(a\le b^2/2\) and ask whether the lower bound associated with (14) always equals \(b\). Both suggestions fail. We retain their lower bound as an inequality.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} One has \(a(d)\le 2b(d)^2\), with equality for every prescribed positive value of \(b\), even with both witnesses connected.\par
+Choose a maximal matching of size \(k=b(d)\) in a realization \(G_0\). Its endpoints \(S\) leave an independent set \(U\). For every realization \(G\), using the same degree labels,\par
+\[ e_G(S)-e_G(U)=(d(S)-d(U))/2=e_{G_0}(S)\ge k, \]
+where \(d(X)\) is the degree sum. A matching uses at most \(2k\) edges touching \(S\), and at most \(\binom{2k}2-k\) edges inside \(U\). This proves the bound.\par
+For equality take \(2k\) vertices in \(S\) and \(4k^2-2k\) in \(U\). Join the two parts completely and add a perfect matching inside \(S\). This matching is maximal. In a second realization complete \(S\) to a clique. From each vertex of \(S\) delete \(2k-2\) cross edges, using distinct endpoints in \(U\) for all deletions. Match the \(4k(k-1)\) affected vertices of \(U\) in pairs. Degrees have been restored. The untouched \(2k\) vertices of \(U\) can now be matched bijectively to \(S\), yielding a perfect matching of size \(2k^2\). Each affected vertex retains a neighbour in the clique. The bound forces \(b=k\).\par
+\section*{The lower bound need not be exact}
+For positive degrees the proposed value \(\ell^*\) is the least positive \(\ell\) with \(2\ell\le n\) satisfying\par
+\[ \sum_{i=1}^{2\ell}\min(d_i-1,j)\ \ge\ \sum_{i=2\ell+1}^{2\ell+j}d_i  \qquad(1\le j\le n-2\ell). \]
+Take one entry \(2t\) and \(2t\) entries equal to two, with \(t\ge3\). Deleting the universal vertex leaves a perfect matching. Every maximal matching has size \(t\), since all pairs avoiding the edge at the centre must be matched. The displayed inequality becomes \(j+2\ell-1\ge2j\). Taking the largest \(j\) gives \(\ell^*=\lceil(t+1)/2\rceil\), an unbounded additive shortfall.\par
+\section*{Computing the minimum over realizations}
+To test for a maximal matching of size \(\ell>0\), let \(S\) be the first \(2\ell\) positions and \(U\) the rest. We first justify that these endpoints suffice. In a witnessing graph let a saturated vertex \(u\) be ranked below an unsaturated \(v\). Interchange their labels and the matching roles. The now unsaturated \(u\) has excess degree \(d_v-d_u\), and all its neighbours are saturated. Move that many edges \(uw\) to \(vw\), choosing \(w\ne v\) not adjacent to \(v\). Enough choices exist by comparing the neighbourhood sizes after ignoring a possible mutual edge. These moves preserve the matching and independence of the unsaturated vertices. Repeating decreases the sum of the ranks of the saturated vertices.\par
+Allow only edges meeting \(S\). Process \(U\) in fixed order, joining each \(u\) to the \(d_u\) vertices of \(S\) of highest current residual degree, using fixed tie breaking. Decrease their residuals and reject if there are too few positive choices. Write \(r\) for the final residuals on \(S\). The sequence is realizable with these allowed edges precisely when this procedure succeeds and \(r\) is graphic. Indeed, if a current realization joins \(u\) to \(v\) instead of a preferred \(w\), then \(d_{\rm current}(w)\ge d_{\rm current}(v)\). Since \(u\) neighbours \(v\) only among the two, some \(x\ne v,w\) neighbours \(w\) but not \(v\). Replace \(uv,wx\) by \(uw,vx\), both allowed. Repetition enforces the chosen neighbourhood.\par
+\textbf{Test.} Require both \(r\) and \(r-\mathbf1\) to be nonnegative graphic sequences. Necessity follows by deleting the desired perfect matching on \(S\) before running a second greedy elimination. Both inputs are realizable, and the uniform decrement on \(S\) leaves the entire order of choices unchanged. For sufficiency, Kundu's factor theorem supplies a realization of \(r\) on \(S\) with a perfect matching. Restore the recorded cross edges. The matching is maximal since \(U\) is independent.\par
+Test \(\ell\) in increasing order, handling zero separately for edgeless graphs. Sorting at each elimination and testing graphicality take \(O(n^3\log n)\) time overall. For constructive output one may use {Bar-Noy, Kalinichev, Peleg and Rawitz}\src{2} on the final residual sequence.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://www.mdpi.com/2227-7390/12/22/3518}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://arxiv.org/abs/2610.41810}\par
+\endgroup
+\end{document}

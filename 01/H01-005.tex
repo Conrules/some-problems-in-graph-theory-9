@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H01-005}
+\hypersetup{pdftitle={Local density and the total bar visibility number}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Local density and the total bar visibility number}{The ratio between the maximum and average bar budgets, optimized separately, is determined up to constant factors by arboricity and global density. We characterize when this ratio diverges and when it attains the largest possible order, the square root of the number of vertices.}
+\section*{Two measures of a visibility representation}
+Represent each vertex of a finite simple graph by one or more disjoint horizontal bars. All bars are pairwise disjoint. Distinct vertices are adjacent exactly when a pair of their bars has an unobstructed vertical line of sight of positive width. Write \(b(G)\) for the minimum possible maximum number of bars assigned to one vertex, and \(B(G)\) for the minimum total number of bars. These minima need not arise in the same representation. See {Chang, Hutchinson, Jacobson, Lehel and West}\src{1} for the first parameter.\par
+{Wenger's Question 1}\src{2} asks when \(B(G)\) is significantly smaller than the bound \(nb(G)\). We interpret this as asking when the ratio tends to zero, and also determine the largest order of the reciprocal.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} Let \(n\ge1\), \(m\) and \(a\) denote the order, size and arboricity of \(G\). Put \(a_*=\max(1,a)\). Uniformly over graphs,\par
+\[ B(G)=\Theta(n+m),\qquad b(G)=\Theta(a_*),\qquad  \frac{nb(G)}{B(G)}=\Theta\left(\frac{a_*}{1+m/n}\right). \]
+Thus \(B=o(nb)\) precisely when \(a/(1+m/n)\to\infty\). The largest possible reciprocal ratio \(nb/B\) is of order \(\sqrt n\), even for connected graphs. A graph sequence attains this order exactly when \(m=O(n)\) and some subgraph has \(O(\sqrt n)\) vertices and \(\Omega(n)\) edges.\par
+\section*{From bars to forests and back}
+In a fixed representation take one vertex per bar and one edge per visible pair of bars. This simple graph is planar. Indeed, choose distinct vertical lines inside the sight channels, draw the corresponding vertical segments and contract the bars. Each edge of \(G\) is witnessed by an edge of the planar graph. Hence \(B\ge \max(n,m/3)\). Conversely give each edge a separate horizontal range with one bar for each endpoint. A single bar in its own range suffices for each isolated vertex. Thus \(B\le 2m+n\).\par
+For the local bound, represent a rooted tree with one bar per vertex. Give each child a closed interval strictly inside the parent's interval, disjoint from its siblings' intervals and of positive length. Use depth as height. An intervening ancestor blocks every line of sight between nonconsecutive generations, and unrelated vertices have disjoint intervals. Put different components side by side. Decompose \(G\) into \(a\) forests and give the forests separate horizontal ranges, retaining isolated vertices as needed. This yields \(b\le a_*\), including the edgeless case.\par
+Conversely take a representation attaining \(b\). For any subgraph on \(h\ge2\) vertices with \(e\) edges retain the at most \(hb\) corresponding vertices of the planar graph of bars, keeping only existing edges. Thus \(e\le3hb\). We never have to recompute visibility after removing an obstruction. The {Nash-Williams forest decomposition formula}\src{3} now gives\par
+\[ a=\max_{h\ge2}\left\lceil\frac{e}{h-1}\right\rceil\le 6b, \]
+where the maximum is over subgraphs and an empty maximum is zero. This proves the comparison.\par
+\section*{Largest gaps}
+For any such subgraph,\par
+\[ \frac e{h-1}\le\min\left\{\frac h2,\frac m{h-1}\right\}. \]
+Splitting at \(h=1+\sqrt{2m}\) gives \(a_*\le\sqrt{m/2}+2\). Hence \(nb/B=O(n(1+\sqrt m)/(n+m))=O(\sqrt n)\). The clique of order \(\lfloor\sqrt n\rfloor\) with all remaining vertices attached as leaves at one clique vertex realizes the order of this bound.\par
+If \(nb/B=\Omega(\sqrt n)\), the upper bound just proved forces \(m=O(n)\), and then \(a=\Omega(\sqrt n)\). Take a subgraph witnessing the latter density in the forest formula. Its size is \(O(n)\), so its order is \(O(\sqrt n)\). Simplicity gives \(h/2\ge e/(h-1)=\Omega(\sqrt n)\), whence \(e=\Omega(n)\). Conversely such a subgraph forces arboricity of order at least \(\sqrt n\), giving the desired ratio whenever \(m=O(n)\).\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://doi.org/10.1137/S0895480198343455}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://dwest.web.illinois.edu/regs/totvis.html}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[3]}}\url{https://doi.org/10.1112/jlms/s1-39.1.12}\par
+\endgroup
+\end{document}

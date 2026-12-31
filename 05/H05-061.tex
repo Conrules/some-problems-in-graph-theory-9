@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H05-061}
+\hypersetup{pdftitle={A chain of seven-vertex blocks for the size Ramsey number of two paths}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\linespread{1.005}\selectfont\setlength{\parskip}{2pt plus .5pt}\setlength{\textheight}{705pt}\titlespacing*{\section}{0pt}{9pt}{3pt}
+\papertitle{A chain of seven-vertex blocks for the size Ramsey number of two paths}{A graph with eleven edges retains a prescribed spanning path between two ports after deletion of any matching, with the choice of path depending on the matching. Chaining copies yields an upper bound with leading coefficient 11/6.}
+\section*{The upper-bound question}
+Let \(P_n\) denote a path on \(n\) vertices. Write \(\widehat r(P_3,P_n)\) for the fewest edges of a simple graph such that every red-blue edge colouring yields a red \(P_3\) or a blue \(P_n\). E. T. Baskoro, Y. Nuraeni and A. A. G. Ngurah, {Upper bounds for the size Ramsey numbers for P3 versus C3\textasciicircum{}t or Pn, Theorem 3 and Open Problem 1}\src{1}, give \(2n-1\) and ask for an improvement. See also the {restricted bound for even orders, Corollary 7}\src{2}. We address the path upper bound.\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} For \(n\ge3\),\par
+\[ n-1+\lfloor n/2\rfloor\le\widehat r(P_3,P_n)  \le 11\left\lceil (n-1)/6\right\rceil. \]
+The lower estimate follows immediately. A host contains a path of order \(n\) by the all-blue test. Colour a maximum matching red and the rest blue. The matching has at least \(\lfloor n/2\rfloor\) edges, and the remaining edges still have to support a path of order \(n\).\par
+\section*{The two ports}
+Use vertices \(0,\ldots,6\) and the following edges, written by concatenation.\par
+\[ 01,\ 02,\ 06,\ 13,\ 14,\ 23,\ 24,\ 25,\ 36,\ 46,\ 56 . \]
+The ports are 0 and 5. After any matching is deleted, they are endpoints of a spanning path. Here is a small exhaustive check. For each permutation of \(1,2,3,4,6\), prepend 0 and append 5, retaining the word if every consecutive pair is an edge. For each subset of the eleven edges with disjoint endpoints, mark it covered when some retained word misses all its edges. Only subset sizes zero through three occur. All 60 matchings are covered. Equivalently it suffices to check maximal matchings. The following pseudocode gives the full test without any search heuristic.\par
+\entry{Initialize \(L\) to the sets of six edges of all retained words.}
+\entry{For \(j=0,1,2,3\), run through all \(j\)-subsets \(M\) of the edge list. Skip \(M\) if its endpoints number less than \(2j\).}
+\entry{Check that \(\min_{F\in L}|F\cap M|=0\). There are zero failures at each size.}
+\section*{Concatenation}
+Take \(q=\lceil(n-1)/6\rceil\) disjoint copies and identify port 5 of each nonfinal copy with port 0 of the next. The graph has \(6q+1\) vertices and \(11q\) edges. In the absence of a red two-edge path, the red edges form a matching. The surviving blue port-to-port paths concatenate because consecutive blocks have just their shared port in common. The resulting blue path has at least \(n\) vertices. For \(n\equiv1\pmod 6\) the host has exactly \(n\) vertices. The two bounds leave the optimal leading constant undetermined.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://jprm.sms.edu.pk/media/pdf/jprm/volume_02/jprm5_2.pdf}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://www.ejgta.org/index.php/ejgta/article/download/822/pdf_155}\par
+\endgroup
+\end{document}

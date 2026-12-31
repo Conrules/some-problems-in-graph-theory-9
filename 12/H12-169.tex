@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\RequirePackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,titlesec,needspace,xurl,hyperref}
+\setmainfont{Cambria}
+\newfontfamily\mathtext{Cambria Math}
+\setsansfont{Calibri}
+\setmonofont{Consolas}[Scale=.91]
+\definecolor{sea}{HTML}{00645C}
+\definecolor{ink}{HTML}{16364C}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=ink,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\fancyhead[L]{\color{sea}\sffamily\bfseries GRAPH THEORY\quad IX\quad\textcolor{ink}{/}\quad RESEARCH MANUSCRIPT}
+\fancyhead[R]{\color{sea}\sffamily\bfseries\paperid}
+\fancyfoot[L]{\small\color{ink}\sffamily Manuscript for review}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\color{sea}\sffamily\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.06}
+\raggedbottom\sloppy\emergencystretch=6em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\papertitle}[2]{{\raggedright\color{ink}\fontsize{22}{25}\selectfont\bfseries #1\par}\vspace{6pt}
+\ifdefined\paperbyline\paperbyline\fi
+{\small\advance\leftskip 12pt\advance\rightskip 12pt\textsf{\color{sea}\bfseries ABSTRACT}\quad #2\par}
+\vspace{2pt}\textcolor{sea}{\rule{\linewidth}{.65pt}}\par}
+\newcommand{\parttitle}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\raggedright\color{sea}\sffamily\bfseries\Large #1\par}\vspace{3pt}}
+\newcommand{\entry}[1]{\par\hangindent=1.15em\hangafter=1\noindent\makebox[1.15em][l]{\color{sea}\textbullet}#1\par}
+\newcommand{\displaylineitem}[1]{\par\begingroup\small\leftskip=14pt\rightskip=3pt plus 1fil\relax #1\par\endgroup}
+\newcommand{\src}[1]{\textsuperscript{\sffamily\bfseries\color{sea}[#1]}}
+\usepackage{array,longtable,booktabs}
+\newcommand{\paperid}{H12-169}
+\hypersetup{pdftitle={Deciding competition number one for graphs with a single hole}}
+\hypersetup{pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}
+\newcommand{\paperbyline}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \setlength{\parskip}{0pt}%
+  {\large\color{ink}Chengshuo Qiao\footnotemark,\quad Zhijun Lu\footnotemark[1],\quad Qirui Ying\footnotemark[1]\par}%
+  \footnotetext{\addfontfeatures{Ligatures=NoCommon}Chengshuo Qiao, Zhijun Lu, and Qirui Ying contributed equally to this work and are co-first authors.}%
+  \vspace{2pt}%
+  {\fontsize{9}{11}\selectfont\itshape School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}%
+  \endgroup
+  \vspace{4pt}%
+}
+\begin{document}
+\papertitle{Deciding competition number one for graphs with a single hole}{Three local tests on the rim, its common neighbours and the attached chordal pieces determine the competition number. The criterion applies even when vertices complete to the rim are present.}
+\section*{The criterion}
+For an acyclic digraph join two vertices when they have a common successor. The competition number \(k(G)\) is the minimum number of isolates to add to obtain such a graph. Let \(G\) be connected with exactly one induced cycle \(C\) of length at least four. Write \(X\) for the outside vertices complete to \(C\) and \(U\) for the rest outside \(C\). Let \(\mathcal M\) consist of maximal cliques meeting \(U\), and \(E_U\) of edges meeting \(U\).\par
+\Needspace{3\baselineskip}
+\textbf{Theorem.} The competition number is one if at least one of the following holds, and two otherwise.\par
+\entry{A vertex of \(U\) sees consecutive rim vertices.}
+\entry{\(|\mathcal M|<|U|\), or some member has no edge of \(E_U\) private to it in \(\mathcal M\).}
+\entry{For some \(x\in X\), the rim vertices not sharing any member of \(\mathcal M\) with \(x\) lie in the endpoints of one rim edge.}
+We use the upper bound two and the hole-avoiding path lemma of {Cho and Kim}\src{1}, and the first sufficient condition from {Kim, Theorem 4}\src{2}, who also handles \(X=\varnothing\). A sink requires at least one isolate.\par
+\section*{Eliminating the exterior}
+The core \(H=G[C\cup X]\) is the join of the rim with a clique, since two nonadjacent vertices of \(X\) give another hole with two nonadjacent rim vertices. By the cited path lemma each component \(W\) of \(G[U]\) touches at most two consecutive rim vertices. Its neighbourhood \(S\) in the core is a clique. The graph on \(W\cup S\) is chordal, so it admits a perfect elimination order ending in \(S\). Different maximal cliques meeting \(W\) have different first vertices in this order, since the remaining neighbours of an eliminated vertex are a clique. Hence \(|\mathcal M|\le|U|\).\par
+Process vertices in reverse topological order. Assigning a clique of remaining vertices as the in-neighbourhood of a free successor consumes one slot. A vertex whose incident edges are covered may then be removed and supplies a fresh slot. Start with one added isolate. For any subfamily of \(\mathcal M\) covering \(E_U\), assign each selected clique when its first vertex is removed. At most one slot is needed per step. Every incident edge is covered in time.\par
+The second condition is equivalent to an exterior cover with fewer than \(|U|\) members. Indeed a redundant clique may be omitted, while if all \(|U|\) cliques have a private exterior edge all are needed even after enlarging arbitrary covering cliques. Such a saving leaves at least two slots and realizes \(H\) by the known upper bound. Otherwise use all exterior cliques. With the third condition choose the witnessing edge \(ab\) and assign \(X\cup\{a,b\}\) to the remaining slot. Now remove \(x\). The remaining core with edge \(ab\) omitted is a join of a path and a clique, hence chordal. A perfect elimination order uses the available slot, covering all residual edges.\par
+\section*{Necessity and disconnected graphs}
+Suppose all tests fail but one isolate suffices. Delete its outgoing arcs and place it first in reverse order. Before the first core vertex \(v\), suppose \(t\) exterior vertices have appeared. Their incident edges and those of \(v\) are covered by at most \(t+1\) slots. At least \(t\) must contain nontrivial cliques meeting the exterior. Otherwise the remaining exterior edges could be covered with at most \(|U|-t\) more cliques by eliminating the remaining chordal pieces with \(S\) last. This contradicts failure of the second test.\par
+At most one pure core clique is available. Since the first test fails, exterior cliques cannot cover rim edges. A rim vertex therefore cannot be first, because its two rim neighbours are nonadjacent. For \(v\in X\) all its rim edges absent from the exterior cliques must fit in one pure core clique. This is the third condition, again impossible.\par
+For example, join a rim to two adjacent universal vertices and attach two mutually adjacent vertices seeing only those universal vertices. There is no cut vertex and the first test fails, but one exterior clique suffices for two exterior vertices. For the third test alone, take a single universal vertex and add a degree-two vertex on each spoke, retaining the spoke. All spokes are covered by the exterior triangles.\par
+The tests are polynomial. To find a hole, try two nonadjacent neighbours of each vertex and find a shortest path between them after deleting that vertex and its other neighbours. Enumerate the exterior cliques using the elimination orders. For a disconnected graph let \(G_0\) contain the hole and let \(z\) count isolates. If there is no further nontrivial component the answer is \(\max(0,k(G_0)-z)\). Otherwise an additional chordal component processed first supplies at least two slots from one, since its last vertex needs no new clique. The answer is then one if \(z=0\) and zero otherwise.\par
+\par\Needspace{11\baselineskip}
+\begingroup
+\fontsize{9.1pt}{11.45pt}\selectfont\hyphenpenalty=10000\interlinepenalty=10000
+\titlespacing*{\subsection}{0pt}{7pt}{1pt}
+\titleformat{\subsection}{\color{sea}\sffamily\fontsize{10.5pt}{12.5pt}\selectfont\bfseries}{}{0pt}{}
+\subsection*{Acknowledgment}
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.\par
+\subsection*{Declaration on the Use of Generative AI}
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies and perform some calculations. It was also used to improve the organization and clarity of the manuscript and to address potential inconsistencies or gaps.\par
+\endgroup
+\section*{References and source links}\begingroup\footnotesize
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[1]}}\url{https://doi.org/10.1016/j.disc.2004.12.016}\par
+\hangindent=1.9em\noindent\makebox[1.9em][l]{\textsf{[2]}}\url{https://doi.org/10.4134/JKMS.2005.42.6.1251}\par
+\endgroup
+\end{document}
